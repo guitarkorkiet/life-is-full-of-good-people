@@ -1,7 +1,6 @@
 <!-- Connected to Firebase Project: life-is-full-of-good-people -->
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,9 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -218,17 +215,14 @@
       width: 4px;
       height: 4px;
     }
-
     ::-webkit-scrollbar-track {
       background: #eeeeed;
     }
-
     ::-webkit-scrollbar-thumb {
       background: #141414;
     }
   </style>
 </head>
-
 <body class="bg-[#eeeeed] text-[#141414] min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
@@ -239,33 +233,51 @@
     <div class="hidden lg:grid swiss-grid-4 h-[44px] items-center">
       <!-- Column 1: Wordmark -->
       <div class="min-w-0">
-        <button type="button" onclick="resetAllFilters()"
-          class="brand-handwriting text-[15px] leading-none text-[#141414] text-left truncate max-w-full hover:opacity-75 transition-opacity">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="brand-handwriting text-[15px] leading-none text-[#141414] text-left truncate max-w-full hover:opacity-75 transition-opacity"
+        >
           life is full of good people
         </button>
       </div>
 
       <!-- Column 2: Feed -->
       <div class="flex items-center">
-        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+        <button
+          type="button"
+          data-nav="feed"
+          onclick="switchView('feed')"
+          class="nav-pill active"
+        >
           feed
         </button>
       </div>
 
       <!-- Column 3: Archive Year/Month Filter -->
       <div class="relative flex items-center">
-        <button type="button" data-archive-trigger onclick="toggleArchiveDropdown()" class="nav-pill gap-1">
+        <button
+          type="button"
+          data-archive-trigger
+          onclick="toggleArchiveDropdown()"
+          class="nav-pill gap-1"
+        >
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
 
         <!-- Desktop Year / Month Archive Dropdown -->
-        <div id="archive-dropdown"
-          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
+        <div
+          id="archive-dropdown"
+          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
+        >
           <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
-            <button type="button" onclick="resetArchiveFilter()"
-              class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
+            <button
+              type="button"
+              onclick="resetArchiveFilter()"
+              class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
+            >
               Reset
             </button>
           </div>
@@ -282,18 +294,31 @@
 
       <!-- Column 4: About + Right Controls -->
       <div class="flex items-center justify-between gap-2">
-        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+        <button
+          type="button"
+          data-nav="about"
+          onclick="switchView('about')"
+          class="nav-pill"
+        >
           about
         </button>
         <div class="flex items-center gap-2.5 shrink-0">
-          <button type="button" data-admin-post-btn onclick="openComposerModal()"
-            class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-80">
+          <button
+            type="button"
+            data-admin-post-btn
+            onclick="openComposerModal()"
+            class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-80"
+          >
             + post
           </button>
           <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
-          <button type="button" onclick="toggleSearchDrawer()"
+          <button
+            type="button"
+            onclick="toggleSearchDrawer()"
             class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-            aria-label="Toggle search, tags, and menu" title="Search & Tags (/)">
+            aria-label="Toggle search, tags, and menu"
+            title="Search & Tags (/)"
+          >
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           </button>
@@ -304,33 +329,58 @@
 
     <!-- Tablet / Half-Screen Balanced 3-Zone Bar (640px – 1023px) -->
     <div class="hidden sm:flex lg:hidden h-[44px] px-[18px] items-center justify-between gap-3">
-      <button type="button" onclick="resetAllFilters()"
-        class="brand-handwriting text-[14.5px] leading-none text-[#141414] truncate max-w-[36%] hover:opacity-75">
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="brand-handwriting text-[14.5px] leading-none text-[#141414] truncate max-w-[36%] hover:opacity-75"
+      >
         life is full of good people
       </button>
 
       <nav class="flex items-center justify-center gap-3 shrink-0">
-        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+        <button
+          type="button"
+          data-nav="feed"
+          onclick="switchView('feed')"
+          class="nav-pill active"
+        >
           feed
         </button>
-        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
+        <button
+          type="button"
+          data-archive-trigger
+          onclick="toggleArchiveDropdownMobile()"
+          class="nav-pill gap-1"
+        >
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
-        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+        <button
+          type="button"
+          data-nav="about"
+          onclick="switchView('about')"
+          class="nav-pill"
+        >
           about
         </button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" data-admin-post-btn onclick="openComposerModal()"
-          class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
+        <button
+          type="button"
+          data-admin-post-btn
+          onclick="openComposerModal()"
+          class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
+        >
           + post
         </button>
         <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
-        <button type="button" onclick="toggleSearchDrawer()"
+        <button
+          type="button"
+          onclick="toggleSearchDrawer()"
           class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-          aria-label="Toggle search, tags, and menu">
+          aria-label="Toggle search, tags, and menu"
+        >
           <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
         </button>
@@ -341,48 +391,77 @@
     <!-- Mobile Compact 2-Row Bar (< 640px) -->
     <div class="flex sm:hidden flex-col">
       <div class="h-[40px] px-[14px] flex items-center justify-between gap-2 border-b border-[#eeeeed]">
-        <button type="button" onclick="resetAllFilters()"
-          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75"
+        >
           life is full of good people
         </button>
         <div class="flex items-center gap-2 shrink-0">
-          <button type="button" data-admin-post-btn onclick="openComposerModal()"
-            class="hidden font-mono text-[10.5px] px-1.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
+          <button
+            type="button"
+            data-admin-post-btn
+            onclick="openComposerModal()"
+            class="hidden font-mono text-[10.5px] px-1.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
+          >
             + post
           </button>
           <span class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
-          <button type="button" onclick="toggleSearchDrawer()"
+          <button
+            type="button"
+            onclick="toggleSearchDrawer()"
             class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-            aria-label="Toggle search, tags, and menu">
+            aria-label="Toggle search, tags, and menu"
+          >
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           </button>
-          <span data-scroll-pct
-            class="font-mono text-[10.5px] text-[#141414] w-[28px] text-right tabular-nums">0%</span>
+          <span data-scroll-pct class="font-mono text-[10.5px] text-[#141414] w-[28px] text-right tabular-nums">0%</span>
         </div>
       </div>
 
       <nav class="h-[34px] px-[14px] flex items-center justify-around gap-2">
-        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+        <button
+          type="button"
+          data-nav="feed"
+          onclick="switchView('feed')"
+          class="nav-pill active"
+        >
           feed
         </button>
-        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
+        <button
+          type="button"
+          data-archive-trigger
+          onclick="toggleArchiveDropdownMobile()"
+          class="nav-pill gap-1"
+        >
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
-        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+        <button
+          type="button"
+          data-nav="about"
+          onclick="switchView('about')"
+          class="nav-pill"
+        >
           about
         </button>
       </nav>
     </div>
 
     <!-- Tablet & Mobile Shared Archive Dropdown -->
-    <div id="archive-dropdown-mobile"
-      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
+    <div
+      id="archive-dropdown-mobile"
+      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
+    >
       <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
         <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
-        <button type="button" onclick="resetArchiveFilter()"
-          class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
+        <button
+          type="button"
+          onclick="resetArchiveFilter()"
+          class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
+        >
           Reset
         </button>
       </div>
@@ -400,16 +479,26 @@
   <!-- ===================================================================== -->
   <!-- HIDDEN SEARCH, TAG DIRECTORY & ADMIN THEME DRAWER ('=')               -->
   <!-- ===================================================================== -->
-  <section id="search-drawer"
-    class="hidden sticky top-[75px] sm:top-[45px] z-30 w-full bg-[#ffffff] border-b border-[#141414]">
+  <section
+    id="search-drawer"
+    class="hidden sticky top-[75px] sm:top-[45px] z-30 w-full bg-[#ffffff] border-b border-[#141414]"
+  >
     <div class="px-[14px] sm:px-[18px] py-4 space-y-4">
       <!-- Top Row: Search Input + Match Count + Login -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="relative flex-1 max-w-[520px]">
-          <input id="search-input" type="text" placeholder="ค้นหาข้อความ พาดหัว หรือแท็ก... (Press / to search)"
-            class="w-full bg-[#eeeeed] border border-[#141414] pl-3 pr-16 py-1.5 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
-          <button type="button" id="search-clear-x" onclick="clearSearchInput()"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10.5px] px-1.5 py-0.5 text-[#666664] hover:text-[#141414]">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="ค้นหาข้อความ พาดหัว หรือแท็ก... (Press / to search)"
+            class="w-full bg-[#eeeeed] border border-[#141414] pl-3 pr-16 py-1.5 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+          />
+          <button
+            type="button"
+            id="search-clear-x"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10.5px] px-1.5 py-0.5 text-[#666664] hover:text-[#141414]"
+          >
             clear ×
           </button>
         </div>
@@ -418,16 +507,27 @@
           <span class="text-[#666664]">
             MATCHES: <strong id="drawer-match-count" class="text-[#141414] font-medium">0</strong>
           </span>
-          <button type="button" id="drawer-clear-filters-btn" onclick="resetAllFilters()"
-            class="hidden px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#141414] select-box-hover">
+          <button
+            type="button"
+            id="drawer-clear-filters-btn"
+            onclick="resetAllFilters()"
+            class="hidden px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#141414] select-box-hover"
+          >
             Reset filters
           </button>
-          <button type="button" id="drawer-auth-btn" onclick="handleAuthToggleClick()"
-            class="px-2.5 py-0.5 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
+          <button
+            type="button"
+            id="drawer-auth-btn"
+            onclick="handleAuthToggleClick()"
+            class="px-2.5 py-0.5 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]"
+          >
             Login
           </button>
-          <button type="button" onclick="toggleSearchDrawer(false)"
-            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414]">
+          <button
+            type="button"
+            onclick="toggleSearchDrawer(false)"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414]"
+          >
             [×]
           </button>
         </div>
@@ -448,10 +548,12 @@
             ADMIN THEME // Selecting Box Highlight Color
           </span>
           <div class="flex items-center gap-2 font-mono text-[10.5px]">
-            <span id="select-theme-label"
-              class="px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">rgba(20, 20, 20, 0.11)</span>
-            <button type="button" onclick="resetSelectBoxTheme()"
-              class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+            <span id="select-theme-label" class="px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">rgba(20, 20, 20, 0.11)</span>
+            <button
+              type="button"
+              onclick="resetSelectBoxTheme()"
+              class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
+            >
               Reset
             </button>
           </div>
@@ -460,14 +562,25 @@
         <div class="flex flex-wrap items-center gap-4 font-mono text-[10.5px] text-[#666664]">
           <label class="inline-flex items-center gap-2">
             <span>Base Color:</span>
-            <input id="select-theme-color-input" type="color" value="#141414"
+            <input
+              id="select-theme-color-input"
+              type="color"
+              value="#141414"
               onchange="handleCustomSelectColorChange(this.value)"
-              class="w-7 h-5 p-0 border border-[#141414] bg-transparent cursor-pointer" />
+              class="w-7 h-5 p-0 border border-[#141414] bg-transparent cursor-pointer"
+            />
           </label>
           <label class="inline-flex items-center gap-2">
             <span>Opacity:</span>
-            <input id="select-theme-alpha-input" type="range" min="5" max="45" value="11"
-              oninput="handleCustomSelectAlphaChange(this.value)" class="w-24 accent-[#141414] cursor-pointer" />
+            <input
+              id="select-theme-alpha-input"
+              type="range"
+              min="5"
+              max="45"
+              value="11"
+              oninput="handleCustomSelectAlphaChange(this.value)"
+              class="w-24 accent-[#141414] cursor-pointer"
+            />
             <span id="select-theme-alpha-val" class="text-[#141414]">11%</span>
           </label>
         </div>
@@ -481,11 +594,13 @@
   <main id="view-feed" class="flex-1 w-full pt-[18px] pb-16">
     <!-- Active Filter Indicator Strip -->
     <div id="active-filter-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
-      <div
-        class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+      <div class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
         <span id="active-filter-summary" class="text-[#141414]"></span>
-        <button type="button" onclick="resetAllFilters()"
-          class="px-2 py-0.5 border border-[#141414] select-box-hover text-[#141414]">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-2 py-0.5 border border-[#141414] select-box-hover text-[#141414]"
+        >
           Clear all [×]
         </button>
       </div>
@@ -499,8 +614,11 @@
       <div class="max-w-[440px] mx-auto bg-[#ffffff] border border-[#141414] p-6 text-center space-y-3">
         <p class="font-thai text-[14px] text-[#141414]">ไม่พบโพสต์ที่ตรงกับเงื่อนไขการค้นหา</p>
         <p class="font-mono text-[11px] text-[#666664]">No matching entries found in this filter view.</p>
-        <button type="button" onclick="resetAllFilters()"
-          class="font-mono text-[11px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414]">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="font-mono text-[11px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414]"
+        >
           Show all entries
         </button>
       </div>
@@ -521,28 +639,42 @@
 
       <!-- Columns 2–3: Clean Editable Bio Area -->
       <div class="lg:col-span-2 space-y-4 max-w-[640px]">
-        <div id="about-bio-display"
-          class="font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] whitespace-pre-line"></div>
+        <div
+          id="about-bio-display"
+          class="font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] whitespace-pre-line"
+        ></div>
 
         <!-- Admin-only inline edit trigger -->
         <div id="about-admin-actions" class="hidden pt-1">
-          <button type="button" onclick="toggleAboutBioEditor()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover transition-colors">
+          <button
+            type="button"
+            onclick="toggleAboutBioEditor()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover transition-colors"
+          >
             edit
           </button>
         </div>
 
         <!-- Admin-only inline bio editor -->
         <div id="about-bio-editor" class="hidden space-y-3">
-          <textarea id="about-bio-textarea" rows="6"
-            class="w-full bg-[#ffffff] border border-[#141414] p-3 font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] focus:outline-none"></textarea>
+          <textarea
+            id="about-bio-textarea"
+            rows="6"
+            class="w-full bg-[#ffffff] border border-[#141414] p-3 font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] focus:outline-none"
+          ></textarea>
           <div class="flex items-center justify-end gap-2">
-            <button type="button" onclick="toggleAboutBioEditor(false)"
-              class="font-mono text-[11px] px-3 py-1 border border-[#d6d6d4] hover:border-[#141414]">
+            <button
+              type="button"
+              onclick="toggleAboutBioEditor(false)"
+              class="font-mono text-[11px] px-3 py-1 border border-[#d6d6d4] hover:border-[#141414]"
+            >
               Cancel
             </button>
-            <button type="button" onclick="saveAboutBio()"
-              class="font-mono text-[11px] font-medium px-3.5 py-1 border border-[#141414] select-box-fill text-[#141414]">
+            <button
+              type="button"
+              onclick="saveAboutBio()"
+              class="font-mono text-[11px] font-medium px-3.5 py-1 border border-[#141414] select-box-fill text-[#141414]"
+            >
               Save →
             </button>
           </div>
@@ -554,32 +686,52 @@
   <!-- ===================================================================== -->
   <!-- ADMIN LOGIN MODAL (FIREBASE AUTH)                                     -->
   <!-- ===================================================================== -->
-  <div id="login-modal"
-    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-4" role="dialog"
-    aria-modal="true">
+  <div
+    id="login-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
     <div class="w-full max-w-[380px] bg-[#ffffff] border border-[#141414] overflow-hidden">
       <div class="h-[40px] px-4 border-b border-[#141414] flex items-center justify-between font-mono text-[11px]">
         <span class="font-medium">LOGIN</span>
-        <button type="button" onclick="closeLoginModal()" class="px-2 py-0.5 border border-[#141414] select-box-hover">
+        <button
+          type="button"
+          onclick="closeLoginModal()"
+          class="px-2 py-0.5 border border-[#141414] select-box-hover"
+        >
           [×]
         </button>
       </div>
       <form onsubmit="handleLoginSubmit(event)" class="p-5 space-y-3.5">
         <div>
           <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Admin Email</label>
-          <input id="login-username" type="email" autocomplete="username" required
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
+          <input
+            id="login-username"
+            type="email"
+            autocomplete="username"
+            required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]"
+          />
         </div>
         <div>
           <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Password</label>
-          <input id="login-password" type="password" autocomplete="current-password" required
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
+          <input
+            id="login-password"
+            type="password"
+            autocomplete="current-password"
+            required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]"
+          />
         </div>
         <p id="login-error-msg" class="hidden font-thai text-[12px] text-red-600">
           อีเมลหรือรหัสผ่านไม่ถูกต้อง
         </p>
-        <button id="login-submit-btn" type="submit"
-          class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-90">
+        <button
+          id="login-submit-btn"
+          type="submit"
+          class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-90"
+        >
           Login →
         </button>
       </form>
@@ -589,42 +741,55 @@
   <!-- ===================================================================== -->
   <!-- NEWS-STYLE EDITORIAL POST READER MODAL                                -->
   <!-- ===================================================================== -->
-  <div id="reader-modal"
+  <div
+    id="reader-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog" aria-modal="true">
+    role="dialog"
+    aria-modal="true"
+  >
     <div class="w-full max-w-[740px] max-h-[90vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
-      <div
-        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] shrink-0">
+      <div class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] shrink-0">
         <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
-          <span id="reader-badge"
-            class="px-1.5 py-0.5 select-box-fill text-[#141414] font-medium uppercase shrink-0">NOTE</span>
+          <span id="reader-badge" class="px-1.5 py-0.5 select-box-fill text-[#141414] font-medium uppercase shrink-0">NOTE</span>
           <span id="reader-date" class="text-[#666664] truncate"></span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="stepReaderPost(-1)"
+          <button
+            type="button"
+            onclick="stepReaderPost(-1)"
             class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-            title="Previous post (←)">
+            title="Previous post (←)"
+          >
             ←
           </button>
-          <button type="button" onclick="stepReaderPost(1)"
+          <button
+            type="button"
+            onclick="stepReaderPost(1)"
             class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-            title="Next post (→)">
+            title="Next post (→)"
+          >
             →
           </button>
-          <button type="button" onclick="closeReaderModal()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover ml-1">
+          <button
+            type="button"
+            onclick="closeReaderModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover ml-1"
+          >
             close [×]
           </button>
         </div>
       </div>
 
       <div class="p-4 sm:p-8 overflow-y-auto space-y-5">
-        <h2 id="reader-headline"
-          class="hidden font-thai text-[20px] sm:text-[25px] font-bold leading-[1.35] tracking-[-0.015em] text-[#141414]">
-        </h2>
+        <h2
+          id="reader-headline"
+          class="hidden font-thai text-[20px] sm:text-[25px] font-bold leading-[1.35] tracking-[-0.015em] text-[#141414]"
+        ></h2>
 
-        <div id="reader-body"
-          class="font-thai text-[15px] sm:text-[15.5px] leading-[1.85] text-[#141414] whitespace-pre-line"></div>
+        <div
+          id="reader-body"
+          class="font-thai text-[15px] sm:text-[15.5px] leading-[1.85] text-[#141414] whitespace-pre-line"
+        ></div>
 
         <!-- Attached Photos Gallery -->
         <div id="reader-photos-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
@@ -633,12 +798,20 @@
         <div class="pt-4 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-3">
           <div id="reader-tags" class="flex flex-wrap gap-1.5"></div>
           <div id="reader-admin-actions" class="hidden flex items-center gap-2 ml-auto">
-            <button type="button" id="reader-edit-btn" onclick="handleReaderEditClick()"
-              class="font-mono text-[11px] px-2.5 py-1 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
+            <button
+              type="button"
+              id="reader-edit-btn"
+              onclick="handleReaderEditClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]"
+            >
               Edit post
             </button>
-            <button type="button" id="reader-delete-btn" onclick="handleReaderDeleteClick()"
-              class="font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600">
+            <button
+              type="button"
+              id="reader-delete-btn"
+              onclick="handleReaderDeleteClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600"
+            >
               Delete post
             </button>
           </div>
@@ -650,22 +823,32 @@
   <!-- ===================================================================== -->
   <!-- PHOTO ZOOM LIGHTBOX MODAL                                             -->
   <!-- ===================================================================== -->
-  <div id="photo-zoom-modal" onclick="closePhotoZoom()"
+  <div
+    id="photo-zoom-modal"
+    onclick="closePhotoZoom()"
     class="fixed inset-0 z-[60] bg-[#141414]/80 backdrop-blur-[2px] hidden items-center justify-center p-4 cursor-zoom-out"
-    role="dialog" aria-modal="true">
-    <img id="photo-zoom-img" src="" alt="Zoomed attachment"
-      class="max-w-full max-h-[90vh] object-contain border border-[#ffffff] shadow-lg" />
+    role="dialog"
+    aria-modal="true"
+  >
+    <img
+      id="photo-zoom-img"
+      src=""
+      alt="Zoomed attachment"
+      class="max-w-full max-h-[90vh] object-contain border border-[#ffffff] shadow-lg"
+    />
   </div>
 
   <!-- ===================================================================== -->
   <!-- ARTWORK LIGHTBOX & ADMIN-ONLY SWAP / SOLID COLOR CUSTOMIZER MODAL     -->
   <!-- ===================================================================== -->
-  <div id="artwork-modal"
+  <div
+    id="artwork-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog" aria-modal="true">
+    role="dialog"
+    aria-modal="true"
+  >
     <div class="w-full max-w-[780px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
-      <div
-        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between bg-[#ffffff] shrink-0 gap-2">
+      <div class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between bg-[#ffffff] shrink-0 gap-2">
         <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
           <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] text-[#141414] font-medium shrink-0">
             ART // <span id="art-index">01</span>
@@ -676,26 +859,42 @@
         <div class="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
           <!-- Admin-only Artwork Management Buttons -->
           <div id="art-modal-admin-controls" class="hidden items-center gap-1.5">
-            <button type="button" onclick="swapActiveModalArtwork()"
+            <button
+              type="button"
+              onclick="swapActiveModalArtwork()"
               class="font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
-              title="Replace this artwork slot & reorganize seeds (Admin only)">
+              title="Replace this artwork slot & reorganize seeds (Admin only)"
+            >
               ↻ swap
             </button>
-            <button type="button" onclick="toggleArtworkCatalogDrawer()" id="art-catalog-toggle-btn"
-              class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover">
+            <button
+              type="button"
+              onclick="toggleArtworkCatalogDrawer()"
+              id="art-catalog-toggle-btn"
+              class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover"
+            >
               catalog (34)
             </button>
           </div>
-          <button type="button" onclick="stepArtworkModal(-1)"
-            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+          <button
+            type="button"
+            onclick="stepArtworkModal(-1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
+          >
             ←
           </button>
-          <button type="button" onclick="stepArtworkModal(1)"
-            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+          <button
+            type="button"
+            onclick="stepArtworkModal(1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
+          >
             →
           </button>
-          <button type="button" onclick="closeArtworkModal()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
+          <button
+            type="button"
+            onclick="closeArtworkModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover"
+          >
             close [×]
           </button>
         </div>
@@ -703,15 +902,18 @@
 
       <div class="overflow-y-auto">
         <!-- Stage: Supports Live Canvas (Procedural & Solid Field) and External Open-Source Artwork -->
-        <div id="art-canvas-wrap"
-          class="relative w-full aspect-[16/10] bg-[#e5e5e5] border-b border-[#141414] overflow-hidden flex items-center justify-center">
+        <div id="art-canvas-wrap" class="relative w-full aspect-[16/10] bg-[#e5e5e5] border-b border-[#141414] overflow-hidden flex items-center justify-center">
           <canvas id="art-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-          <img id="art-external-img" src="" alt="" class="hidden w-full h-full object-contain p-3 sm:p-5 select-none" />
+          <img
+            id="art-external-img"
+            src=""
+            alt=""
+            class="hidden w-full h-full object-contain p-3 sm:p-5 select-none"
+          />
         </div>
 
         <!-- Metadata & Reorganized Seed Counter -->
-        <div
-          class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d6d6d4]">
+        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d6d6d4]">
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="art-heading" class="text-[14px] font-bold text-[#141414]"></span>
@@ -733,19 +935,21 @@
             <span class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
               ADMIN SOLID FIELD EDITOR // Muted Pastel &amp; Soft Charcoal Palette
             </span>
-            <span id="art-solid-current-hex"
-              class="font-mono text-[11px] px-2 py-0.5 bg-[#ffffff] border border-[#141414]">
+            <span id="art-solid-current-hex" class="font-mono text-[11px] px-2 py-0.5 bg-[#ffffff] border border-[#141414]">
               #E4E0D8
             </span>
           </div>
-          <div id="art-solid-swatches" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5">
-          </div>
+          <div id="art-solid-swatches" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5"></div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[10.5px]">
             <div class="flex items-center gap-2">
               <label for="art-solid-custom-picker" class="text-[#666664]">Custom Pastel / Charcoal:</label>
-              <input id="art-solid-custom-picker" type="color" value="#e4e0d8"
+              <input
+                id="art-solid-custom-picker"
+                type="color"
+                value="#e4e0d8"
                 onchange="applySlotSolidColor(null, this.value, 'Custom Muted Tone')"
-                class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer" />
+                class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer"
+              />
             </div>
             <span class="text-[#666664]">Saved directly to this feed slot</span>
           </div>
@@ -757,13 +961,15 @@
             <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
               ADMIN CATALOG // Select Replacement Artwork (Reorganizes Feed Seeds &amp; Counts Usage)
             </div>
-            <button type="button" onclick="resetArtworkOverrides()"
-              class="font-mono text-[10px] px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover">
+            <button
+              type="button"
+              onclick="resetArtworkOverrides()"
+              class="font-mono text-[10px] px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover"
+            >
               Reset all swaps
             </button>
           </div>
-          <div id="art-catalog-grid"
-            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+          <div id="art-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
@@ -772,17 +978,23 @@
   <!-- ===================================================================== -->
   <!-- DIRECT WEB POST COMPOSER / EDITOR MODAL ('+ post' — ADMIN ONLY)       -->
   <!-- ===================================================================== -->
-  <div id="composer-modal"
+  <div
+    id="composer-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog" aria-modal="true">
+    role="dialog"
+    aria-modal="true"
+  >
     <div class="w-full max-w-[620px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
       <div class="h-[42px] px-4 border-b border-[#141414] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2 font-mono text-[11px]">
           <span class="w-2 h-2 select-indicator-dot inline-block"></span>
           <span id="composer-modal-title" class="font-medium">NEW ENTRY // ADMIN COMPOSER</span>
         </div>
-        <button type="button" onclick="closeComposerModal()"
-          class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
+        <button
+          type="button"
+          onclick="closeComposerModal()"
+          class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover"
+        >
           close [×]
         </button>
       </div>
@@ -792,12 +1004,20 @@
         <div>
           <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1.5">Entry Format</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button type="button" id="format-btn-note" onclick="setComposerFormat('note')"
-              class="font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left">
+            <button
+              type="button"
+              id="format-btn-note"
+              onclick="setComposerFormat('note')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left"
+            >
               Short Note (ข้อความสั้น)
             </button>
-            <button type="button" id="format-btn-diary" onclick="setComposerFormat('diary')"
-              class="font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]">
+            <button
+              type="button"
+              id="format-btn-diary"
+              onclick="setComposerFormat('diary')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]"
+            >
               Long Diary (ไดอารี่ยาว + รูปภาพ)
             </button>
           </div>
@@ -805,12 +1025,15 @@
 
         <!-- Optional / Diary Headline -->
         <div id="composer-headline-wrap" class="hidden">
-          <label for="composer-headline"
-            class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+          <label for="composer-headline" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             News Headline (พาดหัวเรื่อง)
           </label>
-          <input id="composer-headline" type="text" placeholder="เช่น บันทึกวันผ่าตัดเล็ก หรือ สองชั่วโมงบนทางด่วน..."
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[14px] font-semibold text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <input
+            id="composer-headline"
+            type="text"
+            placeholder="เช่น บันทึกวันผ่าตัดเล็ก หรือ สองชั่วโมงบนทางด่วน..."
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[14px] font-semibold text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+          />
         </div>
 
         <!-- Main Body -->
@@ -818,8 +1041,13 @@
           <label for="composer-body" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             Content (เนื้อหา)
           </label>
-          <textarea id="composer-body" rows="5" required placeholder="เขียนความคิดช่วงนี้ หรือเล่าเรื่องราวในวันนี้..."
-            class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"></textarea>
+          <textarea
+            id="composer-body"
+            rows="5"
+            required
+            placeholder="เขียนความคิดช่วงนี้ หรือเล่าเรื่องราวในวันนี้..."
+            class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+          ></textarea>
         </div>
 
         <!-- News-style Tags -->
@@ -827,8 +1055,12 @@
           <label for="composer-tags" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             Tags (คั่นด้วยเครื่องหมายจุลภาค , เช่น รถติด, ผ่าตัดเล็ก)
           </label>
-          <input id="composer-tags" type="text" placeholder="รถติด, กาแฟเช้า, ความคิดกลางคืน"
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <input
+            id="composer-tags"
+            type="text"
+            placeholder="รถติด, กาแฟเช้า, ความคิดกลางคืน"
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+          />
           <div id="composer-tag-suggestions" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
 
@@ -841,24 +1073,39 @@
             <span id="composer-status-msg" class="font-mono text-[10.5px] text-[#666664]"></span>
           </div>
 
-          <label id="composer-dropzone" for="composer-image-input"
-            class="block border border-dashed border-[#141414] bg-[#eeeeed] hover:bg-[#ffffff] transition-colors p-4 text-center cursor-pointer">
+          <label
+            id="composer-dropzone"
+            for="composer-image-input"
+            class="block border border-dashed border-[#141414] bg-[#eeeeed] hover:bg-[#ffffff] transition-colors p-4 text-center cursor-pointer"
+          >
             <span class="font-thai text-[12.5px] text-[#141414]">
               คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่ (รองรับหลายรูป)
             </span>
-            <input id="composer-image-input" type="file" accept="image/*" multiple class="hidden" />
+            <input
+              id="composer-image-input"
+              type="file"
+              accept="image/*"
+              multiple
+              class="hidden"
+            />
           </label>
 
           <div id="composer-preview-grid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2.5"></div>
         </div>
 
         <div class="pt-2 border-t border-[#d6d6d4] flex items-center justify-end gap-2">
-          <button type="button" onclick="closeComposerModal()"
-            class="font-mono text-[11px] px-3 py-1.5 border border-[#d6d6d4] hover:border-[#141414]">
+          <button
+            type="button"
+            onclick="closeComposerModal()"
+            class="font-mono text-[11px] px-3 py-1.5 border border-[#d6d6d4] hover:border-[#141414]"
+          >
             Cancel
           </button>
-          <button type="submit" id="composer-submit-btn"
-            class="font-mono text-[11px] font-medium px-4 py-1.5 border border-[#141414] select-box-fill text-[#141414] hover:opacity-90">
+          <button
+            type="submit"
+            id="composer-submit-btn"
+            class="font-mono text-[11px] font-medium px-4 py-1.5 border border-[#141414] select-box-fill text-[#141414] hover:opacity-90"
+          >
             Publish entry →
           </button>
         </div>
@@ -867,9 +1114,10 @@
   </div>
 
   <!-- Minimalist Floating Toast Notification -->
-  <div id="toast"
-    class="fixed bottom-5 right-5 z-[70] bg-[#141414] text-[#ffffff] border border-[#666664] px-3.5 py-2 font-mono text-[11px] opacity-0 pointer-events-none transition-opacity duration-200">
-  </div>
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-[70] bg-[#141414] text-[#ffffff] border border-[#666664] px-3.5 py-2 font-mono text-[11px] opacity-0 pointer-events-none transition-opacity duration-200"
+  ></div>
 
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT: FIREBASE CLOUD ENGINE + INFINITE SEEDED ARTWORK ENGINE    -->
@@ -1018,8 +1266,9 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10.5px] border transition-colors ${isCurrent ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
-          }`;
+        btn.className = `inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10.5px] border transition-colors ${
+          isCurrent ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+        }`;
         btn.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${preset.alpha})`;
         btn.innerHTML = `
           <span class="w-2.5 h-2.5 inline-block border border-[#141414]/40" style="background-color: rgba(${r}, ${g}, ${b}, ${Math.min(0.6, preset.alpha + 0.2)})"></span>
@@ -1940,7 +2189,7 @@
             for (let i = 0; i <= pts; i++) {
               const a = (i / pts) * Math.PI * 2;
               const warp = Math.sin(a * 3 + k * 0.4 + r1 * 4) * 0.16
-                + Math.cos(a * 2 - t * 0.7 + seed) * 0.08 * hoverAmt;
+                         + Math.cos(a * 2 - t * 0.7 + seed) * 0.08 * hoverAmt;
               const px = cx + Math.cos(a) * baseR * (1 + warp);
               const py = cy + Math.sin(a) * baseR * (0.85 - warp * 0.6);
               if (i === 0) ctx.moveTo(px, py);
@@ -2219,8 +2468,8 @@
           for (let i = 0; i <= pts; i++) {
             const a = (i / pts) * Math.PI * 2;
             const lobe = Math.cos(a * harmonicA + r1 * 3) * 0.24
-              + Math.sin(a * harmonicB + t * 1.9 + seed) * (0.09 + 0.06 * hoverAmt)
-              + Math.cos(a * 4 - t * 1.4) * 0.05;
+                       + Math.sin(a * harmonicB + t * 1.9 + seed) * (0.09 + 0.06 * hoverAmt)
+                       + Math.cos(a * 4 - t * 1.4) * 0.05;
             const px = cx + Math.cos(a) * rx * (1 + lobe);
             const py = cy + Math.sin(a) * ry * (1 - lobe * 0.55);
             if (i === 0) ctx.moveTo(px, py);
@@ -2273,10 +2522,10 @@
 
           const lobes = [
             { x: -0.52 * unit, y: -0.44 * unit, r: 0.42 * unit },
-            { x: 0.46 * unit, y: -0.48 * unit, r: 0.34 * unit },
-            { x: 0.58 * unit, y: 0.14 * unit, r: 0.42 * unit },
-            { x: -0.34 * unit, y: 0.46 * unit, r: 0.44 * unit },
-            { x: 0.04 * unit, y: -0.05 * unit, r: 0.38 * unit }
+            { x: 0.46 * unit,  y: -0.48 * unit, r: 0.34 * unit },
+            { x: 0.58 * unit,  y: 0.14 * unit,  r: 0.42 * unit },
+            { x: -0.34 * unit, y: 0.46 * unit,  r: 0.44 * unit },
+            { x: 0.04 * unit,  y: -0.05 * unit, r: 0.38 * unit }
           ];
 
           ctx.save();
@@ -2441,7 +2690,7 @@
               const ny = y / h;
               const d = Math.hypot(nx - mx, ny - my);
               const v = Math.sin(nx * freqX + t * 2 + r1 * 4) * Math.cos(ny * freqY - t * 1.5)
-                + Math.sin(d * 14 - t * 3) * (0.4 + hoverAmt * 0.45);
+                      + Math.sin(d * 14 - t * 3) * (0.4 + hoverAmt * 0.45);
               const norm = Math.max(0, Math.min(0.99, (v + 1.4) / 2.8));
               ctx.fillStyle = norm > 0.6 ? '#ffffff' : 'rgba(255,255,255,0.38)';
               ctx.fillText(glyphs[Math.floor(norm * glyphs.length)], x, y);
@@ -2743,7 +2992,7 @@
         {
           id: 'post-seed-2',
           type: 'diary',
-          headline: 'บันทึกวันผ่าตัดเล็ก: ความเงียบในห้องพักฟื้นและพี่พยาบาลที่พูดจาใจดีเกินคาด',
+          headline: '88บันทึกวันผ่าตัดเล็ก: ความเงียบในห้องพักฟื้นและพี่พยาบาลที่พูดจาใจดีเกินคาด',
           body: 'ตอนแรกกังวลเรื่องผ่าตัดเล็กมาทั้งสัปดาห์ เพราะกลัวทั้งเข็มกลัวทั้งบรรยากาศเย็น ๆ ของโรงพยาบาล แต่พอถึงเวลาจริงทุกอย่างผ่านไปไวกว่าที่คิดมาก\n\nพี่พยาบาลที่ดูแลเคสอธิบายทุกขั้นตอนด้วยน้ำเสียงใจเย็น คอยถามตลอดว่าเจ็บไหม หนาวหรือเปล่า จนความตึงเครียดหายไปเกือบหมด\n\nหลังทำเสร็จได้นั่งพักมองแสงแดดบ่ายส่องผ่านมู่ลี่สีขาวลงบนพื้นกระเบื้อง เป็นช่วงเวลาสั้น ๆ ที่รู้สึกขอบคุณความธรรมดาของร่างกายตัวเองขึ้นมาเฉย ๆ',
           tags: ['ผ่าตัดเล็ก', 'บันทึกประจำวัน', 'โรงพยาบาล'],
           images: [
@@ -2812,7 +3061,7 @@
      * APPLICATION STATE, AUTHENTICATION & ARCHIVE FILTERING
      */
     const BIO_STORAGE_KEY = 'jacob_about_bio';
-    const DEFAULT_ABOUT_BIO = `สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
+    const DEFAULT_ABOUT_BIO = `88สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
 
     const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -3617,8 +3866,9 @@
       const isDiary = post.type === 'diary';
       const badgeEl = document.getElementById('reader-badge');
       badgeEl.textContent = isDiary ? 'DIARY' : 'NOTE';
-      badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414]' : 'bg-[#eeeeed] text-[#141414]'
-        }`;
+      badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${
+        isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414]' : 'bg-[#eeeeed] text-[#141414]'
+      }`;
 
       document.getElementById('reader-date').textContent = post.dateLabel;
 
@@ -3724,7 +3974,8 @@
       } catch (err) {
         delBtn.disabled = false;
         delBtn.textContent = 'Delete post';
-        showToast('Delete failed: check Firestore rules');
+        const code = err && err.code ? ` (${err.code})` : '';
+        showToast(`Delete failed${code}: check Firebase Rules`);
       }
     }
 
@@ -3811,10 +4062,11 @@
         const usedCount = artworkReplacementCounts[item.id] || 0;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 ${isCurrent
+        btn.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 ${
+          isCurrent
             ? 'select-box-fill border-[#141414] text-[#141414] font-medium'
             : 'bg-[#ffffff] border-[#d6d6d4] hover:border-[#141414] text-[#141414]'
-          }`;
+        }`;
 
         const swatchDot = item.source === 'solid'
           ? `<span class="w-2.5 h-2.5 inline-block border border-[#141414]/40 mr-1" style="background-color: ${item.solidColor}"></span>`
@@ -3844,8 +4096,9 @@
         const isSelected = swatch.hex.toLowerCase() === String(activeHex || '').toLowerCase();
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `p-2 border text-left transition-colors flex items-center gap-2 bg-[#ffffff] ${isSelected ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
-          }`;
+        btn.className = `p-2 border text-left transition-colors flex items-center gap-2 bg-[#ffffff] ${
+          isSelected ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+        }`;
         btn.innerHTML = `
           <span class="w-4 h-4 shrink-0 border border-[#141414]/35" style="background-color: ${swatch.hex}"></span>
           <span class="font-mono text-[10px] truncate">${swatch.name}</span>
@@ -4210,7 +4463,8 @@
         showToast(composerFormat === 'diary' ? 'Diary entry published' : 'Note published');
       } catch (err) {
         console.error('Publish error:', err);
-        showToast('Error saving post: check Firebase Rules');
+        const code = err && err.code ? ` (${err.code})` : '';
+        showToast(`Error saving post${code}: check Firebase Rules`);
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = editingPostId ? 'Save changes →' : 'Publish entry →';
@@ -4306,7 +4560,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2200);
+      }, 2800);
     }
 
     /**
@@ -4491,5 +4745,4 @@
     };
   </script>
 </body>
-
 </html>
