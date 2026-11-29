@@ -1,10 +1,17 @@
-<!-- Connected to Firebase Project: life-is-full-of-good-people -->
+<!-- Production Build | Connected to Firebase Project: life-is-full-of-good-people | Domain: https://lifeisfullofgoodpeople.com -->
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>life is full of good people — Personal Micro-Blog &amp; Editorial Diary</title>
+  <title>life is full of good people</title>
+  <meta name="description" content="Personal micro-blog, fleeting notes, and editorial diary archive — life is full of good people." />
+  <meta property="og:title" content="life is full of good people" />
+  <meta property="og:description" content="สมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lifeisfullofgoodpeople.com" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eeeeed'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23141414'/%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,8 +25,6 @@
             stone: '#eeeeed',
             ink: '#141414',
             muted: '#666664',
-            neon: '#19e600',
-            neonPure: '#00ff00',
             hairline: '#d6d6d4',
           },
           fontFamily: {
@@ -606,14 +611,21 @@
       </div>
     </div>
 
+    <!-- Initial Cloud Sync Loading State -->
+    <div id="feed-loading-state" class="px-[14px] sm:px-[18px] py-16">
+      <div class="max-w-[320px] mx-auto bg-[#ffffff] border border-[#d6d6d4] p-5 text-center font-mono text-[11px] text-[#666664]">
+        Loading archive...
+      </div>
+    </div>
+
     <!-- Responsive Masonry Feed Grid (1 col mobile / 2 cols tablet / 4 cols desktop) -->
     <div id="masonry-container" class="swiss-masonry-grid"></div>
 
-    <!-- Empty Filter State -->
+    <!-- Empty Filter / Archive State -->
     <div id="empty-feed-state" class="hidden px-[14px] sm:px-[18px] py-16">
       <div class="max-w-[440px] mx-auto bg-[#ffffff] border border-[#141414] p-6 text-center space-y-3">
-        <p class="font-thai text-[14px] text-[#141414]">ไม่พบโพสต์ที่ตรงกับเงื่อนไขการค้นหา</p>
-        <p class="font-mono text-[11px] text-[#666664]">No matching entries found in this filter view.</p>
+        <p class="font-thai text-[14px] text-[#141414]">ยังไม่มีโพสต์ที่ตรงกับเงื่อนไขนี้</p>
+        <p class="font-mono text-[11px] text-[#666664]">No matching entries found in this view.</p>
         <button
           type="button"
           onclick="resetAllFilters()"
@@ -684,7 +696,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- ADMIN LOGIN MODAL (FIREBASE AUTH)                                     -->
+  <!-- ADMIN LOGIN MODAL (FIREBASE EMAIL / PASSWORD AUTH)                    -->
   <!-- ===================================================================== -->
   <div
     id="login-modal"
@@ -705,7 +717,7 @@
       </div>
       <form onsubmit="handleLoginSubmit(event)" class="p-5 space-y-3.5">
         <div>
-          <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Admin Email</label>
+          <label for="login-username" class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Email</label>
           <input
             id="login-username"
             type="email"
@@ -715,7 +727,7 @@
           />
         </div>
         <div>
-          <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Password</label>
+          <label for="login-password" class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Password</label>
           <input
             id="login-password"
             type="password"
@@ -951,7 +963,7 @@
                 class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer"
               />
             </div>
-            <span class="text-[#666664]">Saved directly to this feed slot</span>
+            <span class="text-[#666664]">Synced directly to Firestore</span>
           </div>
         </div>
 
@@ -1185,7 +1197,7 @@
     /**
      * ADMIN-CUSTOMIZABLE TRANSPARENT GRAY SELECTING BOX THEME
      */
-    const SELECT_THEME_KEY = 'jacob_select_theme_v1';
+    const SELECT_THEME_KEY = 'lifgp_select_theme_v1';
     const SELECT_THEME_PRESETS = [
       { name: 'Transparent Gray', hex: '#141414', alpha: 0.11 },
       { name: 'Warm Stone Tint', hex: '#787166', alpha: 0.18 },
@@ -1246,7 +1258,7 @@
         try {
           localStorage.setItem(SELECT_THEME_KEY, JSON.stringify(selectThemeState));
         } catch (_) {
-          // Ignore storage error
+          // Ignore localStorage quota error
         }
         saveCloudPreferences();
       }
@@ -1763,17 +1775,22 @@
     /**
      * ARTWORK OVERRIDE, SOLID COLOR SLOT CUSTOMIZER & SEED REORGANIZATION ENGINE
      */
-    const ART_OVERRIDES_KEY = 'jacob_artwork_overrides_v2';
-    const ART_STATS_KEY = 'jacob_artwork_stats_v2';
+    const ART_OVERRIDES_KEY = 'lifgp_artwork_overrides_v2';
+    const ART_STATS_KEY = 'lifgp_artwork_stats_v2';
+    const BIO_STORAGE_KEY = 'lifgp_about_bio_v1';
+    const DEFAULT_ABOUT_BIO = `สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
 
     let artworkOverrides = {};
     let artworkReplacementCounts = {};
     let currentFeedSlotAssignments = [];
+    let cloudHasSeededOnce = false;
+    let firstCloudLoadCompleted = false;
+    let hasReceivedCloudPosts = false;
 
     try {
       artworkOverrides = JSON.parse(localStorage.getItem(ART_OVERRIDES_KEY) || '{}') || {};
       artworkReplacementCounts = JSON.parse(localStorage.getItem(ART_STATS_KEY) || '{}') || {};
-    } catch (err) {
+    } catch (_) {
       artworkOverrides = {};
       artworkReplacementCounts = {};
     }
@@ -1782,13 +1799,13 @@
       try {
         localStorage.setItem(ART_OVERRIDES_KEY, JSON.stringify(artworkOverrides));
         localStorage.setItem(ART_STATS_KEY, JSON.stringify(artworkReplacementCounts));
-      } catch (err) {
+      } catch (_) {
         // Ignore storage errors
       }
       saveCloudPreferences();
     }
 
-    async function saveCloudPreferences() {
+    async function saveCloudPreferences(extraFields = {}) {
       if (!isAdmin) return;
       try {
         const currentBio = localStorage.getItem(BIO_STORAGE_KEY) || DEFAULT_ABOUT_BIO;
@@ -1799,12 +1816,16 @@
             selectTheme: selectThemeState,
             artworkOverrides,
             artworkReplacementCounts,
+            seededOnce: cloudHasSeededOnce,
+            ...extraFields,
             updatedAt: Date.now()
           },
           { merge: true }
         );
       } catch (err) {
         console.warn('Cloud preferences sync skipped:', err);
+        const code = err && err.code ? ` (${err.code})` : '';
+        showToast(`Settings sync failed${code}`);
       }
     }
 
@@ -2880,7 +2901,7 @@
     }
 
     /**
-     * PROCEDURAL MINIMALIST PHOTO GENERATOR FOR SAMPLE DIARY ENTRIES
+     * PROCEDURAL MINIMALIST PHOTO GENERATOR FOR FIRST-TIME SAMPLE ENTRIES
      */
     function generateSeedPhotoDataURL(variant) {
       const c = document.createElement('canvas');
@@ -2975,7 +2996,7 @@
     }
 
     /**
-     * BUILD 7 REALISTIC THAI SAMPLE POSTS ACROSS NOVEMBER 2026 & OCTOBER 2026
+     * INITIAL SAMPLE POSTS (ONLY USED WHEN DATABASE IS COMPLETELY UNINITIALIZED)
      */
     function createInitialThaiPosts() {
       return [
@@ -2992,7 +3013,7 @@
         {
           id: 'post-seed-2',
           type: 'diary',
-          headline: '88บันทึกวันผ่าตัดเล็ก: ความเงียบในห้องพักฟื้นและพี่พยาบาลที่พูดจาใจดีเกินคาด',
+          headline: 'บันทึกวันผ่าตัดเล็ก: ความเงียบในห้องพักฟื้นและพี่พยาบาลที่พูดจาใจดีเกินคาด',
           body: 'ตอนแรกกังวลเรื่องผ่าตัดเล็กมาทั้งสัปดาห์ เพราะกลัวทั้งเข็มกลัวทั้งบรรยากาศเย็น ๆ ของโรงพยาบาล แต่พอถึงเวลาจริงทุกอย่างผ่านไปไวกว่าที่คิดมาก\n\nพี่พยาบาลที่ดูแลเคสอธิบายทุกขั้นตอนด้วยน้ำเสียงใจเย็น คอยถามตลอดว่าเจ็บไหม หนาวหรือเปล่า จนความตึงเครียดหายไปเกือบหมด\n\nหลังทำเสร็จได้นั่งพักมองแสงแดดบ่ายส่องผ่านมู่ลี่สีขาวลงบนพื้นกระเบื้อง เป็นช่วงเวลาสั้น ๆ ที่รู้สึกขอบคุณความธรรมดาของร่างกายตัวเองขึ้นมาเฉย ๆ',
           tags: ['ผ่าตัดเล็ก', 'บันทึกประจำวัน', 'โรงพยาบาล'],
           images: [
@@ -3060,9 +3081,6 @@
     /**
      * APPLICATION STATE, AUTHENTICATION & ARCHIVE FILTERING
      */
-    const BIO_STORAGE_KEY = 'jacob_about_bio';
-    const DEFAULT_ABOUT_BIO = `88สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
-
     const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     let allPosts = [];
@@ -3139,6 +3157,10 @@
     }
 
     function refreshFeedAndUI() {
+      const loadingEl = document.getElementById('feed-loading-state');
+      if (loadingEl && firstCloudLoadCompleted) {
+        loadingEl.classList.add('hidden');
+      }
       syncArchiveTriggerLabel();
       renderTagDirectory();
       renderMasonryFeed();
@@ -3190,7 +3212,7 @@
         try {
           await signOut(fbAuth);
           showToast('Logged out (Visitor mode)');
-        } catch (err) {
+        } catch (_) {
           showToast('Logout failed');
         }
       } else {
@@ -3231,7 +3253,8 @@
         toggleSearchDrawer(false);
         showToast('Signed in as Admin');
       } catch (err) {
-        errEl.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง (หรือยังไม่ได้เปิด Email/Password ใน Firebase)';
+        const code = err && err.code ? ` (${err.code})` : '';
+        errEl.textContent = `อีเมลหรือรหัสผ่านไม่ถูกต้อง${code}`;
         errEl.classList.remove('hidden');
       } finally {
         submitBtn.disabled = false;
@@ -3304,15 +3327,15 @@
       }
     }
 
-    function saveAboutBio() {
+    async function saveAboutBio() {
       if (!isAdmin) return;
       const updated = document.getElementById('about-bio-textarea').value.trim();
       const finalText = updated || DEFAULT_ABOUT_BIO;
       localStorage.setItem(BIO_STORAGE_KEY, finalText);
-      saveCloudPreferences();
       toggleAboutBioEditor(false);
       renderAboutView();
-      showToast('About biography updated');
+      await saveCloudPreferences();
+      showToast('About biography saved');
     }
 
     /**
@@ -3344,7 +3367,7 @@
     }
 
     function renderArchiveDropdownOptions() {
-      const yearSet = new Set([2026]);
+      const yearSet = new Set([new Date().getFullYear()]);
       allPosts.forEach((p) => yearSet.add(new Date(p.createdAt).getFullYear()));
       const years = Array.from(yearSet).sort((a, b) => b - a);
 
@@ -3556,6 +3579,11 @@
       container.innerHTML = '';
       activeTileStates = [];
 
+      if (!firstCloudLoadCompleted) {
+        if (emptyState) emptyState.classList.add('hidden');
+        return;
+      }
+
       if (filtered.length === 0) {
         if (emptyState) emptyState.classList.remove('hidden');
         updateScrollPercentage();
@@ -3630,7 +3658,7 @@
       const thumbHTML = hasImages
         ? `<div class="pt-0.5">
              <div class="relative aspect-[16/10] w-full overflow-hidden border border-[#d6d6d4] bg-[#eeeeed]">
-               <img src="${post.images[0]}" alt="" class="w-full h-full object-cover block" />
+               <img src="${post.images[0]}" alt="" loading="lazy" class="w-full h-full object-cover block" />
                ${post.images.length > 1 ? `<span class="absolute bottom-1.5 right-1.5 bg-[#141414] text-[#ffffff] font-mono text-[10px] px-1.5 py-0.5">+${post.images.length - 1}</span>` : ''}
              </div>
            </div>`
@@ -3830,7 +3858,7 @@
         toggleAboutBioEditor(false);
       }
 
-      if (allPosts.length > 0) {
+      if (firstCloudLoadCompleted) {
         renderMasonryFeed();
       }
     }
@@ -3966,7 +3994,9 @@
       try {
         delBtn.disabled = true;
         delBtn.textContent = 'Deleting...';
+        cloudHasSeededOnce = true;
         await deletePostFromDB(idToDelete);
+        await saveCloudPreferences({ seededOnce: true });
         allPosts = allPosts.filter((p) => p.id !== idToDelete);
         closeReaderModal();
         refreshFeedAndUI();
@@ -4308,7 +4338,7 @@
         try {
           const compressed = await compressImageFileToDataURL(file);
           composerUploadedImages.push(compressed);
-        } catch (err) {
+        } catch (_) {
           // Skip unreadable image file
         }
       }
@@ -4404,6 +4434,8 @@
       );
 
       try {
+        cloudHasSeededOnce = true;
+
         if (editingPostId) {
           const targetIndex = allPosts.findIndex((p) => p.id === editingPostId);
           if (targetIndex !== -1) {
@@ -4424,6 +4456,7 @@
             };
 
             await savePostToDB(updatedPost);
+            await saveCloudPreferences({ seededOnce: true });
             allPosts[targetIndex] = updatedPost;
             closeComposerModal();
             refreshFeedAndUI();
@@ -4451,7 +4484,10 @@
         };
 
         await savePostToDB(newPost);
-        allPosts.unshift(newPost);
+        await saveCloudPreferences({ seededOnce: true });
+        if (!allPosts.some((p) => p.id === newPost.id)) {
+          allPosts.unshift(newPost);
+        }
 
         closeComposerModal();
         selectedYear = null;
@@ -4560,7 +4596,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2800);
+      }, 3000);
     }
 
     /**
@@ -4595,7 +4631,7 @@
 
     window.addEventListener('resize', () => {
       const nextCols = getMasonryColumnCount();
-      if (nextCols !== lastMasonryColumnCount && allPosts.length > 0 && currentView === 'feed') {
+      if (nextCols !== lastMasonryColumnCount && firstCloudLoadCompleted && currentView === 'feed') {
         renderMasonryFeed();
       } else {
         resizeCanvases();
@@ -4668,27 +4704,44 @@
       const wasAdmin = isAdmin;
       isAdmin = Boolean(user);
 
-      // Seed initial sample entries into Firestore on first Admin login if database is empty
-      if (isAdmin && allPosts.length === 0) {
+      // Seed initial sample entries into Firestore once on first Admin login ONLY if DB has never been seeded
+      if (isAdmin && firstCloudLoadCompleted && !hasReceivedCloudPosts && !cloudHasSeededOnce) {
         try {
+          cloudHasSeededOnce = true;
           const seeded = createInitialThaiPosts();
           for (const post of seeded) {
             await savePostToDB(post);
           }
-          await saveCloudPreferences();
+          await saveCloudPreferences({ seededOnce: true });
         } catch (err) {
           console.warn('Initial seed sync skipped:', err);
         }
       }
 
-      if (wasAdmin !== isAdmin) {
+      if (wasAdmin !== isAdmin || firstCloudLoadCompleted) {
         syncAuthUI();
       }
     });
 
-    window.onload = async function () {
+    let appInitialized = false;
+    function initApp() {
+      if (appInitialized) return;
+      appInitialized = true;
+
       applySelectBoxTheme(false);
       requestAnimationFrame(animate);
+
+      // Safety fallback if Firestore takes too long or client is offline
+      const offlineGuard = setTimeout(() => {
+        if (!firstCloudLoadCompleted) {
+          firstCloudLoadCompleted = true;
+          if (allPosts.length === 0) {
+            allPosts = createInitialThaiPosts();
+          }
+          syncAuthUI();
+          refreshFeedAndUI();
+        }
+      }, 4500);
 
       // Real-time listener for shared site preferences (About Bio, Selecting Box Theme, Artwork Swaps)
       onSnapshot(
@@ -4709,7 +4762,12 @@
             if (data.artworkReplacementCounts) {
               artworkReplacementCounts = data.artworkReplacementCounts;
             }
-            refreshFeedAndUI();
+            if (data.seededOnce === true) {
+              cloudHasSeededOnce = true;
+            }
+            if (firstCloudLoadCompleted) {
+              refreshFeedAndUI();
+            }
           }
         },
         (err) => {
@@ -4721,20 +4779,29 @@
       onSnapshot(
         POSTS_COL,
         (snap) => {
+          clearTimeout(offlineGuard);
+          firstCloudLoadCompleted = true;
+
           const cloudPosts = [];
           snap.forEach((docSnap) => {
             cloudPosts.push({ id: docSnap.id, ...docSnap.data() });
           });
 
           if (cloudPosts.length > 0) {
+            hasReceivedCloudPosts = true;
+            cloudHasSeededOnce = true;
             allPosts = cloudPosts;
-          } else if (allPosts.length === 0) {
-            allPosts = createInitialThaiPosts();
+          } else {
+            hasReceivedCloudPosts = false;
+            allPosts = cloudHasSeededOnce ? [] : createInitialThaiPosts();
           }
+
           syncAuthUI();
           refreshFeedAndUI();
         },
         async (err) => {
+          clearTimeout(offlineGuard);
+          firstCloudLoadCompleted = true;
           console.warn('Posts snapshot fallback:', err);
           const fallback = await getAllPostsFromDB();
           allPosts = fallback.length > 0 ? fallback : createInitialThaiPosts();
@@ -4742,7 +4809,13 @@
           refreshFeedAndUI();
         }
       );
-    };
+    }
+
+    if (document.readyState === 'complete') {
+      initApp();
+    } else {
+      window.addEventListener('load', initApp);
+    }
   </script>
 </body>
 </html>
