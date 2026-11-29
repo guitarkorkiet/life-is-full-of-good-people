@@ -1,0 +1,4495 @@
+<!-- Connected to Firebase Project: life-is-full-of-good-people -->
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>life is full of good people — Personal Micro-Blog &amp; Editorial Diary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            stone: '#eeeeed',
+            ink: '#141414',
+            muted: '#666664',
+            neon: '#19e600',
+            neonPure: '#00ff00',
+            hairline: '#d6d6d4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'IBM Plex Sans Thai', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+            thai: ['IBM Plex Sans Thai', 'Inter', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'IBM Plex Sans Thai', 'monospace'],
+            hand: ['Gloria Hallelujah', 'Patrick Hand', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #eeeeed;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #666664;
+      --hairline: #d6d6d4;
+      --select-bg: rgba(20, 20, 20, 0.11);
+      --select-border: rgba(20, 20, 20, 0.42);
+      --select-solid: rgba(20, 20, 20, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: var(--select-bg);
+      color: #141414;
+    }
+
+    /* Exact 4-column Swiss grid shared by Headbar and Desktop Masonry Feed */
+    .swiss-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 18px;
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+
+    /* Responsive Masonry Grid: 1 col (<640px), 2 cols (640px-1023px), 4 cols (>=1024px) */
+    .swiss-masonry-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 18px;
+      row-gap: 18px;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .swiss-masonry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .swiss-masonry-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .brand-handwriting {
+      font-family: 'Gloria Hallelujah', 'Patrick Hand', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    /* Navigation item pill styling (Transparent Gray Selecting Box — No Outline) */
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      line-height: 1.15;
+      color: #141414;
+      padding: 2px 6px;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      background-color: var(--select-bg);
+      color: #141414;
+    }
+
+    .nav-pill.active {
+      background-color: var(--select-bg);
+      color: #141414;
+      font-weight: 500;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .nav-pill:focus,
+    .nav-pill:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Editorial Post Card styling */
+    .post-card {
+      background-color: #ffffff;
+      border: 1px solid #d6d6d4;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .post-card:hover {
+      border-color: #141414;
+    }
+
+    .diary-card {
+      background-color: #ffffff;
+      border: 1px solid #d6d6d4;
+      border-top: 3px solid #141414;
+      transition: border-color 0.16s ease;
+    }
+
+    .diary-card:hover {
+      border-color: #141414;
+    }
+
+    /* News-style Tag Pill */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'IBM Plex Mono', 'IBM Plex Sans Thai', monospace;
+      font-size: 11px;
+      line-height: 1.25;
+      padding: 2px 6px;
+      background-color: #eeeeed;
+      color: #141414;
+      border: 1px solid transparent;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      cursor: pointer;
+    }
+
+    .tag-chip:hover {
+      background-color: var(--select-bg);
+      border-color: var(--select-border);
+    }
+
+    .tag-chip.active {
+      background-color: var(--select-bg);
+      border-color: var(--select-border);
+      font-weight: 500;
+    }
+
+    /* Admin-customizable Selecting Box utility classes */
+    .select-box-fill {
+      background-color: var(--select-bg);
+    }
+
+    .select-box-hover {
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .select-box-hover:hover {
+      background-color: var(--select-bg);
+    }
+
+    .select-indicator-dot {
+      background-color: var(--select-solid);
+    }
+
+    /* Subtle hover pill & admin swap button on artwork tiles */
+    .masonry-tile .tile-caption,
+    .masonry-tile .tile-swap-btn {
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.14s ease;
+    }
+
+    .masonry-tile:hover .tile-caption,
+    .masonry-tile:hover .tile-swap-btn,
+    .masonry-tile:focus-within .tile-caption,
+    .masonry-tile:focus-within .tile-swap-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom minimal scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #eeeeed;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #141414;
+    }
+  </style>
+</head>
+
+<body class="bg-[#eeeeed] text-[#141414] min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- RESPONSIVE SWISS HEADBAR (DESKTOP 4-COL / TABLET 3-ZONE / MOBILE 2-ROW)-->
+  <!-- ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full bg-[#ffffff] border-b border-[#141414]">
+    <!-- Desktop 4-Column Aligned Bar (>= 1024px) -->
+    <div class="hidden lg:grid swiss-grid-4 h-[44px] items-center">
+      <!-- Column 1: Wordmark -->
+      <div class="min-w-0">
+        <button type="button" onclick="resetAllFilters()"
+          class="brand-handwriting text-[15px] leading-none text-[#141414] text-left truncate max-w-full hover:opacity-75 transition-opacity">
+          life is full of good people
+        </button>
+      </div>
+
+      <!-- Column 2: Feed -->
+      <div class="flex items-center">
+        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+          feed
+        </button>
+      </div>
+
+      <!-- Column 3: Archive Year/Month Filter -->
+      <div class="relative flex items-center">
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdown()" class="nav-pill gap-1">
+          <span data-archive-label>archive: all</span>
+          <span class="text-[9px] opacity-70">▾</span>
+        </button>
+
+        <!-- Desktop Year / Month Archive Dropdown -->
+        <div id="archive-dropdown"
+          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
+            <button type="button" onclick="resetArchiveFilter()"
+              class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
+              Reset
+            </button>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] uppercase text-[#666664] mb-1.5">Year</div>
+            <div id="archive-year-list" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="font-mono text-[10px] uppercase text-[#666664] mb-1.5">Month</div>
+            <div id="archive-month-list" class="grid grid-cols-3 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4: About + Right Controls -->
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+          about
+        </button>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" data-admin-post-btn onclick="openComposerModal()"
+            class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-80">
+            + post
+          </button>
+          <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+          <button type="button" onclick="toggleSearchDrawer()"
+            class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
+            aria-label="Toggle search, tags, and menu" title="Search & Tags (/)">
+            <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+            <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+          </button>
+          <span data-scroll-pct class="font-mono text-[11px] text-[#141414] w-[30px] text-right tabular-nums">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tablet / Half-Screen Balanced 3-Zone Bar (640px – 1023px) -->
+    <div class="hidden sm:flex lg:hidden h-[44px] px-[18px] items-center justify-between gap-3">
+      <button type="button" onclick="resetAllFilters()"
+        class="brand-handwriting text-[14.5px] leading-none text-[#141414] truncate max-w-[36%] hover:opacity-75">
+        life is full of good people
+      </button>
+
+      <nav class="flex items-center justify-center gap-3 shrink-0">
+        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+          feed
+        </button>
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
+          <span data-archive-label>archive: all</span>
+          <span class="text-[9px] opacity-70">▾</span>
+        </button>
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+          about
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-admin-post-btn onclick="openComposerModal()"
+          class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
+          + post
+        </button>
+        <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+        <button type="button" onclick="toggleSearchDrawer()"
+          class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
+          aria-label="Toggle search, tags, and menu">
+          <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+          <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+        </button>
+        <span data-scroll-pct class="font-mono text-[11px] text-[#141414] w-[30px] text-right tabular-nums">0%</span>
+      </div>
+    </div>
+
+    <!-- Mobile Compact 2-Row Bar (< 640px) -->
+    <div class="flex sm:hidden flex-col">
+      <div class="h-[40px] px-[14px] flex items-center justify-between gap-2 border-b border-[#eeeeed]">
+        <button type="button" onclick="resetAllFilters()"
+          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75">
+          life is full of good people
+        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" data-admin-post-btn onclick="openComposerModal()"
+            class="hidden font-mono text-[10.5px] px-1.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
+            + post
+          </button>
+          <span class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+          <button type="button" onclick="toggleSearchDrawer()"
+            class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
+            aria-label="Toggle search, tags, and menu">
+            <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+            <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
+          </button>
+          <span data-scroll-pct
+            class="font-mono text-[10.5px] text-[#141414] w-[28px] text-right tabular-nums">0%</span>
+        </div>
+      </div>
+
+      <nav class="h-[34px] px-[14px] flex items-center justify-around gap-2">
+        <button type="button" data-nav="feed" onclick="switchView('feed')" class="nav-pill active">
+          feed
+        </button>
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
+          <span data-archive-label>archive: all</span>
+          <span class="text-[9px] opacity-70">▾</span>
+        </button>
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
+          about
+        </button>
+      </nav>
+    </div>
+
+    <!-- Tablet & Mobile Shared Archive Dropdown -->
+    <div id="archive-dropdown-mobile"
+      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
+        <button type="button" onclick="resetArchiveFilter()"
+          class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
+          Reset
+        </button>
+      </div>
+      <div>
+        <div class="font-mono text-[10px] uppercase text-[#666664] mb-1.5">Year</div>
+        <div id="archive-year-list-mobile" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div>
+        <div class="font-mono text-[10px] uppercase text-[#666664] mb-1.5">Month</div>
+        <div id="archive-month-list-mobile" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HIDDEN SEARCH, TAG DIRECTORY & ADMIN THEME DRAWER ('=')               -->
+  <!-- ===================================================================== -->
+  <section id="search-drawer"
+    class="hidden sticky top-[75px] sm:top-[45px] z-30 w-full bg-[#ffffff] border-b border-[#141414]">
+    <div class="px-[14px] sm:px-[18px] py-4 space-y-4">
+      <!-- Top Row: Search Input + Match Count + Login -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-[520px]">
+          <input id="search-input" type="text" placeholder="ค้นหาข้อความ พาดหัว หรือแท็ก... (Press / to search)"
+            class="w-full bg-[#eeeeed] border border-[#141414] pl-3 pr-16 py-1.5 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <button type="button" id="search-clear-x" onclick="clearSearchInput()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10.5px] px-1.5 py-0.5 text-[#666664] hover:text-[#141414]">
+            clear ×
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 font-mono text-[11px]">
+          <span class="text-[#666664]">
+            MATCHES: <strong id="drawer-match-count" class="text-[#141414] font-medium">0</strong>
+          </span>
+          <button type="button" id="drawer-clear-filters-btn" onclick="resetAllFilters()"
+            class="hidden px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#141414] select-box-hover">
+            Reset filters
+          </button>
+          <button type="button" id="drawer-auth-btn" onclick="handleAuthToggleClick()"
+            class="px-2.5 py-0.5 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
+            Login
+          </button>
+          <button type="button" onclick="toggleSearchDrawer(false)"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414]">
+            [×]
+          </button>
+        </div>
+      </div>
+
+      <!-- News-Style Tag Directory -->
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-2">
+          Tag Directory // Filter by Keyword
+        </div>
+        <div id="tag-directory-list" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Admin-Only Selecting Box Theme Customizer -->
+      <div id="admin-theme-customizer" class="hidden pt-3 border-t border-[#d6d6d4] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-[#141414]">
+            ADMIN THEME // Selecting Box Highlight Color
+          </span>
+          <div class="flex items-center gap-2 font-mono text-[10.5px]">
+            <span id="select-theme-label"
+              class="px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">rgba(20, 20, 20, 0.11)</span>
+            <button type="button" onclick="resetSelectBoxTheme()"
+              class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+              Reset
+            </button>
+          </div>
+        </div>
+        <div id="select-theme-presets" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex flex-wrap items-center gap-4 font-mono text-[10.5px] text-[#666664]">
+          <label class="inline-flex items-center gap-2">
+            <span>Base Color:</span>
+            <input id="select-theme-color-input" type="color" value="#141414"
+              onchange="handleCustomSelectColorChange(this.value)"
+              class="w-7 h-5 p-0 border border-[#141414] bg-transparent cursor-pointer" />
+          </label>
+          <label class="inline-flex items-center gap-2">
+            <span>Opacity:</span>
+            <input id="select-theme-alpha-input" type="range" min="5" max="45" value="11"
+              oninput="handleCustomSelectAlphaChange(this.value)" class="w-24 accent-[#141414] cursor-pointer" />
+            <span id="select-theme-alpha-val" class="text-[#141414]">11%</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW 1: STAGGERED EDITORIAL MASONRY FEED                         -->
+  <!-- ===================================================================== -->
+  <main id="view-feed" class="flex-1 w-full pt-[18px] pb-16">
+    <!-- Active Filter Indicator Strip -->
+    <div id="active-filter-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
+      <div
+        class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <span id="active-filter-summary" class="text-[#141414]"></span>
+        <button type="button" onclick="resetAllFilters()"
+          class="px-2 py-0.5 border border-[#141414] select-box-hover text-[#141414]">
+          Clear all [×]
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Masonry Feed Grid (1 col mobile / 2 cols tablet / 4 cols desktop) -->
+    <div id="masonry-container" class="swiss-masonry-grid"></div>
+
+    <!-- Empty Filter State -->
+    <div id="empty-feed-state" class="hidden px-[14px] sm:px-[18px] py-16">
+      <div class="max-w-[440px] mx-auto bg-[#ffffff] border border-[#141414] p-6 text-center space-y-3">
+        <p class="font-thai text-[14px] text-[#141414]">ไม่พบโพสต์ที่ตรงกับเงื่อนไขการค้นหา</p>
+        <p class="font-mono text-[11px] text-[#666664]">No matching entries found in this filter view.</p>
+        <button type="button" onclick="resetAllFilters()"
+          class="font-mono text-[11px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414]">
+          Show all entries
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN VIEW 2: MINIMALIST CLEAN WHITE ABOUT VIEW                        -->
+  <!-- ===================================================================== -->
+  <section id="view-about" class="hidden flex-1 w-full bg-[#ffffff] pt-12 sm:pt-20 pb-24 px-[14px] sm:px-[18px]">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-x-[18px] gap-y-5 items-start">
+      <!-- Column 1: ABOUT Label -->
+      <div class="flex items-center justify-between lg:block">
+        <h1 class="font-sans text-[14px] sm:text-[15px] font-normal tracking-[0.01em] text-[#141414]">
+          ABOUT
+        </h1>
+      </div>
+
+      <!-- Columns 2–3: Clean Editable Bio Area -->
+      <div class="lg:col-span-2 space-y-4 max-w-[640px]">
+        <div id="about-bio-display"
+          class="font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] whitespace-pre-line"></div>
+
+        <!-- Admin-only inline edit trigger -->
+        <div id="about-admin-actions" class="hidden pt-1">
+          <button type="button" onclick="toggleAboutBioEditor()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover transition-colors">
+            edit
+          </button>
+        </div>
+
+        <!-- Admin-only inline bio editor -->
+        <div id="about-bio-editor" class="hidden space-y-3">
+          <textarea id="about-bio-textarea" rows="6"
+            class="w-full bg-[#ffffff] border border-[#141414] p-3 font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] focus:outline-none"></textarea>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" onclick="toggleAboutBioEditor(false)"
+              class="font-mono text-[11px] px-3 py-1 border border-[#d6d6d4] hover:border-[#141414]">
+              Cancel
+            </button>
+            <button type="button" onclick="saveAboutBio()"
+              class="font-mono text-[11px] font-medium px-3.5 py-1 border border-[#141414] select-box-fill text-[#141414]">
+              Save →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN LOGIN MODAL (FIREBASE AUTH)                                     -->
+  <!-- ===================================================================== -->
+  <div id="login-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-4" role="dialog"
+    aria-modal="true">
+    <div class="w-full max-w-[380px] bg-[#ffffff] border border-[#141414] overflow-hidden">
+      <div class="h-[40px] px-4 border-b border-[#141414] flex items-center justify-between font-mono text-[11px]">
+        <span class="font-medium">LOGIN</span>
+        <button type="button" onclick="closeLoginModal()" class="px-2 py-0.5 border border-[#141414] select-box-hover">
+          [×]
+        </button>
+      </div>
+      <form onsubmit="handleLoginSubmit(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Admin Email</label>
+          <input id="login-username" type="email" autocomplete="username" required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
+        </div>
+        <p id="login-error-msg" class="hidden font-thai text-[12px] text-red-600">
+          อีเมลหรือรหัสผ่านไม่ถูกต้อง
+        </p>
+        <button id="login-submit-btn" type="submit"
+          class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-90">
+          Login →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NEWS-STYLE EDITORIAL POST READER MODAL                                -->
+  <!-- ===================================================================== -->
+  <div id="reader-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
+    role="dialog" aria-modal="true">
+    <div class="w-full max-w-[740px] max-h-[90vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
+      <div
+        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] shrink-0">
+        <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
+          <span id="reader-badge"
+            class="px-1.5 py-0.5 select-box-fill text-[#141414] font-medium uppercase shrink-0">NOTE</span>
+          <span id="reader-date" class="text-[#666664] truncate"></span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="stepReaderPost(-1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
+            title="Previous post (←)">
+            ←
+          </button>
+          <button type="button" onclick="stepReaderPost(1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
+            title="Next post (→)">
+            →
+          </button>
+          <button type="button" onclick="closeReaderModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover ml-1">
+            close [×]
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-8 overflow-y-auto space-y-5">
+        <h2 id="reader-headline"
+          class="hidden font-thai text-[20px] sm:text-[25px] font-bold leading-[1.35] tracking-[-0.015em] text-[#141414]">
+        </h2>
+
+        <div id="reader-body"
+          class="font-thai text-[15px] sm:text-[15.5px] leading-[1.85] text-[#141414] whitespace-pre-line"></div>
+
+        <!-- Attached Photos Gallery -->
+        <div id="reader-photos-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+
+        <!-- Footer Tags & Admin Edit / Delete -->
+        <div class="pt-4 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-3">
+          <div id="reader-tags" class="flex flex-wrap gap-1.5"></div>
+          <div id="reader-admin-actions" class="hidden flex items-center gap-2 ml-auto">
+            <button type="button" id="reader-edit-btn" onclick="handleReaderEditClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
+              Edit post
+            </button>
+            <button type="button" id="reader-delete-btn" onclick="handleReaderDeleteClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600">
+              Delete post
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO ZOOM LIGHTBOX MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="photo-zoom-modal" onclick="closePhotoZoom()"
+    class="fixed inset-0 z-[60] bg-[#141414]/80 backdrop-blur-[2px] hidden items-center justify-center p-4 cursor-zoom-out"
+    role="dialog" aria-modal="true">
+    <img id="photo-zoom-img" src="" alt="Zoomed attachment"
+      class="max-w-full max-h-[90vh] object-contain border border-[#ffffff] shadow-lg" />
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ARTWORK LIGHTBOX & ADMIN-ONLY SWAP / SOLID COLOR CUSTOMIZER MODAL     -->
+  <!-- ===================================================================== -->
+  <div id="artwork-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
+    role="dialog" aria-modal="true">
+    <div class="w-full max-w-[780px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
+      <div
+        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between bg-[#ffffff] shrink-0 gap-2">
+        <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
+          <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] text-[#141414] font-medium shrink-0">
+            ART // <span id="art-index">01</span>
+          </span>
+          <span id="art-title" class="font-medium text-[#141414] truncate"></span>
+          <span id="art-seed-badge" class="text-[#666664] hidden sm:inline shrink-0"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
+          <!-- Admin-only Artwork Management Buttons -->
+          <div id="art-modal-admin-controls" class="hidden items-center gap-1.5">
+            <button type="button" onclick="swapActiveModalArtwork()"
+              class="font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
+              title="Replace this artwork slot & reorganize seeds (Admin only)">
+              ↻ swap
+            </button>
+            <button type="button" onclick="toggleArtworkCatalogDrawer()" id="art-catalog-toggle-btn"
+              class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover">
+              catalog (34)
+            </button>
+          </div>
+          <button type="button" onclick="stepArtworkModal(-1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+            ←
+          </button>
+          <button type="button" onclick="stepArtworkModal(1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
+            →
+          </button>
+          <button type="button" onclick="closeArtworkModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
+            close [×]
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-y-auto">
+        <!-- Stage: Supports Live Canvas (Procedural & Solid Field) and External Open-Source Artwork -->
+        <div id="art-canvas-wrap"
+          class="relative w-full aspect-[16/10] bg-[#e5e5e5] border-b border-[#141414] overflow-hidden flex items-center justify-center">
+          <canvas id="art-canvas" class="w-full h-full block cursor-crosshair"></canvas>
+          <img id="art-external-img" src="" alt="" class="hidden w-full h-full object-contain p-3 sm:p-5 select-none" />
+        </div>
+
+        <!-- Metadata & Reorganized Seed Counter -->
+        <div
+          class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d6d6d4]">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="art-heading" class="text-[14px] font-bold text-[#141414]"></span>
+              <span id="art-tag" class="font-mono text-[10.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#666664]"></span>
+            </div>
+            <p id="art-desc" class="font-thai text-[12.5px] text-[#666664] mt-1 leading-relaxed"></p>
+          </div>
+          <div class="flex flex-col sm:items-end gap-1 shrink-0 font-mono text-[10.5px]">
+            <span id="art-usage-badge" class="hidden px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">
+              swapped in: 0×
+            </span>
+            <span id="art-hint-text" class="text-[#666664]">Move cursor over canvas to interact</span>
+          </div>
+        </div>
+
+        <!-- Admin-Only Solid Color Pastel / Charcoal Palette Editor -->
+        <div id="art-solid-editor-panel" class="hidden p-4 sm:p-5 bg-[#f7f7f6] border-b border-[#d6d6d4] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
+              ADMIN SOLID FIELD EDITOR // Muted Pastel &amp; Soft Charcoal Palette
+            </span>
+            <span id="art-solid-current-hex"
+              class="font-mono text-[11px] px-2 py-0.5 bg-[#ffffff] border border-[#141414]">
+              #E4E0D8
+            </span>
+          </div>
+          <div id="art-solid-swatches" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5">
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[10.5px]">
+            <div class="flex items-center gap-2">
+              <label for="art-solid-custom-picker" class="text-[#666664]">Custom Pastel / Charcoal:</label>
+              <input id="art-solid-custom-picker" type="color" value="#e4e0d8"
+                onchange="applySlotSolidColor(null, this.value, 'Custom Muted Tone')"
+                class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer" />
+            </div>
+            <span class="text-[#666664]">Saved directly to this feed slot</span>
+          </div>
+        </div>
+
+        <!-- Admin-Only Expandable 34-Artwork Catalog Picker -->
+        <div id="art-catalog-panel" class="hidden p-4 sm:p-5 bg-[#eeeeed] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
+              ADMIN CATALOG // Select Replacement Artwork (Reorganizes Feed Seeds &amp; Counts Usage)
+            </div>
+            <button type="button" onclick="resetArtworkOverrides()"
+              class="font-mono text-[10px] px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover">
+              Reset all swaps
+            </button>
+          </div>
+          <div id="art-catalog-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DIRECT WEB POST COMPOSER / EDITOR MODAL ('+ post' — ADMIN ONLY)       -->
+  <!-- ===================================================================== -->
+  <div id="composer-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
+    role="dialog" aria-modal="true">
+    <div class="w-full max-w-[620px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
+      <div class="h-[42px] px-4 border-b border-[#141414] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+          <span class="w-2 h-2 select-indicator-dot inline-block"></span>
+          <span id="composer-modal-title" class="font-medium">NEW ENTRY // ADMIN COMPOSER</span>
+        </div>
+        <button type="button" onclick="closeComposerModal()"
+          class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
+          close [×]
+        </button>
+      </div>
+
+      <form id="composer-form" onsubmit="handlePublishPost(event)" class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+        <!-- Format Selector -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1.5">Entry Format</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="format-btn-note" onclick="setComposerFormat('note')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left">
+              Short Note (ข้อความสั้น)
+            </button>
+            <button type="button" id="format-btn-diary" onclick="setComposerFormat('diary')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]">
+              Long Diary (ไดอารี่ยาว + รูปภาพ)
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional / Diary Headline -->
+        <div id="composer-headline-wrap" class="hidden">
+          <label for="composer-headline"
+            class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+            News Headline (พาดหัวเรื่อง)
+          </label>
+          <input id="composer-headline" type="text" placeholder="เช่น บันทึกวันผ่าตัดเล็ก หรือ สองชั่วโมงบนทางด่วน..."
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[14px] font-semibold text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+        </div>
+
+        <!-- Main Body -->
+        <div>
+          <label for="composer-body" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+            Content (เนื้อหา)
+          </label>
+          <textarea id="composer-body" rows="5" required placeholder="เขียนความคิดช่วงนี้ หรือเล่าเรื่องราวในวันนี้..."
+            class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"></textarea>
+        </div>
+
+        <!-- News-style Tags -->
+        <div>
+          <label for="composer-tags" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+            Tags (คั่นด้วยเครื่องหมายจุลภาค , เช่น รถติด, ผ่าตัดเล็ก)
+          </label>
+          <input id="composer-tags" type="text" placeholder="รถติด, กาแฟเช้า, ความคิดกลางคืน"
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <div id="composer-tag-suggestions" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+
+        <!-- Photo Attachment Dropzone -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">
+              Attach Photos (อัปโหลดรูปประกอบไดอารี่)
+            </span>
+            <span id="composer-status-msg" class="font-mono text-[10.5px] text-[#666664]"></span>
+          </div>
+
+          <label id="composer-dropzone" for="composer-image-input"
+            class="block border border-dashed border-[#141414] bg-[#eeeeed] hover:bg-[#ffffff] transition-colors p-4 text-center cursor-pointer">
+            <span class="font-thai text-[12.5px] text-[#141414]">
+              คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่ (รองรับหลายรูป)
+            </span>
+            <input id="composer-image-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+
+          <div id="composer-preview-grid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2.5"></div>
+        </div>
+
+        <div class="pt-2 border-t border-[#d6d6d4] flex items-center justify-end gap-2">
+          <button type="button" onclick="closeComposerModal()"
+            class="font-mono text-[11px] px-3 py-1.5 border border-[#d6d6d4] hover:border-[#141414]">
+            Cancel
+          </button>
+          <button type="submit" id="composer-submit-btn"
+            class="font-mono text-[11px] font-medium px-4 py-1.5 border border-[#141414] select-box-fill text-[#141414] hover:opacity-90">
+            Publish entry →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Minimalist Floating Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-[70] bg-[#141414] text-[#ffffff] border border-[#666664] px-3.5 py-2 font-mono text-[11px] opacity-0 pointer-events-none transition-opacity duration-200">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: FIREBASE CLOUD ENGINE + INFINITE SEEDED ARTWORK ENGINE    -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import {
+      getStorage,
+      ref,
+      uploadString,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAHdXfos4ktyM9lWlidJ-HrkVIzoXzHeAE",
+      authDomain: "life-is-full-of-good-people.firebaseapp.com",
+      projectId: "life-is-full-of-good-people",
+      storageBucket: "life-is-full-of-good-people.firebasestorage.app",
+      messagingSenderId: "313170236634",
+      appId: "1:313170236634:web:02a2d943fc858e6ae741e3",
+      measurementId: "G-EB48NGMDXP"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const fbAuth = getAuth(firebaseApp);
+    const fbDb = getFirestore(firebaseApp);
+    const fbStorage = getStorage(firebaseApp);
+
+    const POSTS_COL = collection(fbDb, 'posts');
+    const SETTINGS_DOC = doc(fbDb, 'site_config', 'preferences');
+
+    /**
+     * MUTED PASTEL & SOFT CHARCOAL SOLID COLOR PALETTE (NO HARSH/NEON COLORS)
+     */
+    const SOLID_PASTEL_PALETTE = [
+      { name: 'Warm Stone', hex: '#e4e0d8' },
+      { name: 'Oat Sand', hex: '#e5dec9' },
+      { name: 'Muted Sage', hex: '#cdd5cc' },
+      { name: 'Soft Lichen', hex: '#bec7bd' },
+      { name: 'Dusty Clay', hex: '#ddd0cb' },
+      { name: 'Rose Ash', hex: '#dfd4d4' },
+      { name: 'Pale Slate', hex: '#ccd3db' },
+      { name: 'Mist Blue', hex: '#cfd8df' },
+      { name: 'Lavender Dust', hex: '#d7d3de' },
+      { name: 'Warm Pewter', hex: '#9a9893' },
+      { name: 'Soft Charcoal', hex: '#48494b' },
+      { name: 'Deep Graphite', hex: '#2c2d2f' }
+    ];
+
+    /**
+     * ADMIN-CUSTOMIZABLE TRANSPARENT GRAY SELECTING BOX THEME
+     */
+    const SELECT_THEME_KEY = 'jacob_select_theme_v1';
+    const SELECT_THEME_PRESETS = [
+      { name: 'Transparent Gray', hex: '#141414', alpha: 0.11 },
+      { name: 'Warm Stone Tint', hex: '#787166', alpha: 0.18 },
+      { name: 'Muted Sage Tint', hex: '#5c705e', alpha: 0.18 },
+      { name: 'Slate Mist Tint', hex: '#566778', alpha: 0.18 },
+      { name: 'Dusty Clay Tint', hex: '#85635b', alpha: 0.18 },
+      { name: 'Soft Charcoal', hex: '#2c2d2f', alpha: 0.22 }
+    ];
+
+    let selectThemeState = { hex: '#141414', alpha: 0.11 };
+    try {
+      const savedTheme = JSON.parse(localStorage.getItem(SELECT_THEME_KEY) || 'null');
+      if (savedTheme && savedTheme.hex && typeof savedTheme.alpha === 'number') {
+        selectThemeState = savedTheme;
+      }
+    } catch (_) {
+      selectThemeState = { hex: '#141414', alpha: 0.11 };
+    }
+
+    function hexToRgbTuple(hex) {
+      const clean = String(hex || '#141414').replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map((c) => c + c).join('')
+        : clean.padEnd(6, '0');
+      const num = parseInt(full, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function applySelectBoxTheme(persist = false) {
+      const { r, g, b } = hexToRgbTuple(selectThemeState.hex);
+      const alpha = Math.max(0.05, Math.min(0.45, Number(selectThemeState.alpha) || 0.11));
+      const borderAlpha = Math.min(0.75, alpha + 0.28);
+      const solidAlpha = Math.min(0.65, alpha + 0.15);
+
+      const rgbaBg = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`;
+      const rgbaBorder = `rgba(${r}, ${g}, ${b}, ${borderAlpha.toFixed(2)})`;
+      const rgbaSolid = `rgba(${r}, ${g}, ${b}, ${solidAlpha.toFixed(2)})`;
+
+      document.documentElement.style.setProperty('--select-bg', rgbaBg);
+      document.documentElement.style.setProperty('--select-border', rgbaBorder);
+      document.documentElement.style.setProperty('--select-solid', rgbaSolid);
+
+      const labelEl = document.getElementById('select-theme-label');
+      const colorInp = document.getElementById('select-theme-color-input');
+      const alphaInp = document.getElementById('select-theme-alpha-input');
+      const alphaVal = document.getElementById('select-theme-alpha-val');
+
+      if (labelEl) labelEl.textContent = rgbaBg;
+      if (colorInp) colorInp.value = selectThemeState.hex;
+      if (alphaInp) alphaInp.value = String(Math.round(alpha * 100));
+      if (alphaVal) alphaVal.textContent = `${Math.round(alpha * 100)}%`;
+
+      if (persist) {
+        try {
+          localStorage.setItem(SELECT_THEME_KEY, JSON.stringify(selectThemeState));
+        } catch (_) {
+          // Ignore storage error
+        }
+        saveCloudPreferences();
+      }
+      renderSelectThemePresets();
+    }
+
+    function renderSelectThemePresets() {
+      const container = document.getElementById('select-theme-presets');
+      if (!container) return;
+      container.innerHTML = '';
+
+      SELECT_THEME_PRESETS.forEach((preset) => {
+        const { r, g, b } = hexToRgbTuple(preset.hex);
+        const isCurrent =
+          preset.hex.toLowerCase() === selectThemeState.hex.toLowerCase() &&
+          Math.abs(preset.alpha - selectThemeState.alpha) < 0.02;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10.5px] border transition-colors ${isCurrent ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+          }`;
+        btn.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${preset.alpha})`;
+        btn.innerHTML = `
+          <span class="w-2.5 h-2.5 inline-block border border-[#141414]/40" style="background-color: rgba(${r}, ${g}, ${b}, ${Math.min(0.6, preset.alpha + 0.2)})"></span>
+          <span>${preset.name}</span>
+        `;
+        btn.onclick = () => {
+          selectThemeState = { hex: preset.hex, alpha: preset.alpha };
+          applySelectBoxTheme(true);
+          showToast(`Selecting box → ${preset.name}`);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function handleCustomSelectColorChange(hexVal) {
+      selectThemeState.hex = hexVal;
+      applySelectBoxTheme(true);
+    }
+
+    function handleCustomSelectAlphaChange(pctVal) {
+      selectThemeState.alpha = Number(pctVal) / 100;
+      applySelectBoxTheme(true);
+    }
+
+    function resetSelectBoxTheme() {
+      selectThemeState = { hex: '#141414', alpha: 0.11 };
+      applySelectBoxTheme(true);
+      showToast('Selecting box reset to Transparent Gray');
+    }
+
+    /**
+     * UNIFIED ARTWORK CATALOG (34 CURATED WORKS: GENERATIVE, ABSTRACT & PASTEL SOLID FIELDS)
+     */
+    const ARTWORK_CATALOG = [
+      {
+        id: 'stone-focus',
+        index: '01',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Stone Focus',
+        tag: '3D / Motion Interlude',
+        aspect: '1 / 1.32',
+        widthClass: 'w-full',
+        bg: '#e5e5e5',
+        mode: 'stoneFocusBird',
+        desc: 'Crisp white silhouette of a soaring bird suspended over a grainy radial gradient field with subtle atmospheric parallax.'
+      },
+      {
+        id: 'pastel-stone-field',
+        index: '02',
+        source: 'solid',
+        category: 'Solid Pastel',
+        title: 'Solid Field: Warm Stone',
+        tag: 'Solid / Muted Pastel (#E4E0D8)',
+        aspect: '1 / 0.86',
+        widthClass: 'w-full',
+        bg: '#e4e0d8',
+        solidColor: '#e4e0d8',
+        mode: 'solidField',
+        desc: 'Monochrome matte archival field in muted warm stone pastel with subtle tactile paper grain.'
+      },
+      {
+        id: 'soft-substance',
+        index: '03',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Soft Substance',
+        tag: '3D / Material Study',
+        aspect: '1 / 0.96',
+        widthClass: 'w-full',
+        bg: '#eaeaea',
+        mode: 'softSubstanceSculpture',
+        desc: 'Tactile 3D-shaded white stippled and porous multi-lobed sculpture with directional studio lighting and seeded lobe geometry.'
+      },
+      {
+        id: 'kandinsky-circles',
+        index: '04',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Circles in a Circle (1923)',
+        tag: 'Geometric Abstract · Wassily Kandinsky',
+        aspect: '1 / 1.02',
+        widthClass: 'w-full',
+        bg: '#f2efe9',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vassily_Kandinsky,_1923_-_Circles_in_a_Circle.jpg?width=900',
+        fallbackMode: 'metalNetwork',
+        desc: 'ผลงานนามธรรมเรขาคณิตของ Wassily Kandinsky (1923) การตัดกันของเส้นสายและวงกลมหลากสีในกรอบวงกลม — Public Domain'
+      },
+      {
+        id: 'torus-sculpture',
+        index: '05',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Porcelain Torus',
+        tag: '3D / Sculptural Ring',
+        aspect: '1 / 1.06',
+        widthClass: 'w-full',
+        bg: '#e4e4e2',
+        mode: 'torusSculpture',
+        desc: 'Smooth matte porcelain torus floating above a soft directional studio shadow with subtle perspective tilt.'
+      },
+      {
+        id: 'pastel-sage-field',
+        index: '06',
+        source: 'solid',
+        category: 'Solid Pastel',
+        title: 'Solid Field: Muted Sage',
+        tag: 'Solid / Muted Pastel (#CDD5CC)',
+        aspect: '1 / 0.94',
+        widthClass: 'w-full',
+        bg: '#cdd5cc',
+        solidColor: '#cdd5cc',
+        mode: 'solidField',
+        desc: 'Calm muted sage pastel color study finished with fine mineral grain texture.'
+      },
+      {
+        id: 'ceramic-vessel',
+        index: '07',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Ceramic Vessel',
+        tag: '3D / Specular Form',
+        aspect: '1 / 1.38',
+        widthClass: 'w-full',
+        bg: '#dcdcdc',
+        mode: 'ceramicVessel',
+        desc: 'Smooth glossy white sculptural form with specular rim highlights, organic central dimple, and floating micro-sphere.'
+      },
+      {
+        id: 'malevich-suprematism',
+        index: '08',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Supremus No. 56 (1916)',
+        tag: 'Pure Abstract · Kazimir Malevich',
+        aspect: '1 / 1.14',
+        widthClass: 'w-full',
+        bg: '#f5f4f0',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Kazimir_Malevich_-_Suprematism_-_Google_Art_Project.jpg?width=900',
+        fallbackMode: 'monolithCutout',
+        desc: 'งานนามธรรมมินิมอลของ Kazimir Malevich (1916) สี่เหลี่ยมและเส้นสายเรขาคณิตที่ลอยตัวในพื้นที่ว่าง — Public Domain'
+      },
+      {
+        id: 'stacked-cairns',
+        index: '09',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Balanced Cairns',
+        tag: '3D / Equilibrium Study',
+        aspect: '1 / 1.22',
+        widthClass: 'w-full',
+        bg: '#eae9e6',
+        mode: 'stackedCairns',
+        desc: 'Three smooth 3D-shaded river stones balanced in quiet vertical equilibrium, swaying gently with cursor motion.'
+      },
+      {
+        id: 'morph',
+        index: '10',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Morph',
+        tag: 'Shader / Motion',
+        aspect: '1 / 0.92',
+        widthClass: 'w-full',
+        bg: '#ffffff',
+        mode: 'neonMorph',
+        desc: 'Organic liquid harmonic metaball form that undulates smoothly toward cursor proximity.'
+      },
+      {
+        id: 'pastel-charcoal-field',
+        index: '11',
+        source: 'solid',
+        category: 'Solid Charcoal',
+        title: 'Solid Field: Soft Charcoal',
+        tag: 'Solid / Muted Charcoal (#48494B)',
+        aspect: '1 / 0.88',
+        widthClass: 'w-full',
+        bg: '#48494b',
+        solidColor: '#48494b',
+        mode: 'solidField',
+        desc: 'Soft matte charcoal monochrome study balancing high-contrast white editorial cards.'
+      },
+      {
+        id: 'another-archive',
+        index: '12',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Another Archive',
+        tag: 'Design / Orbital Index',
+        aspect: '1 / 1.24',
+        widthClass: 'w-full',
+        bg: '#ffffff',
+        mode: 'anotherArchiveRing',
+        desc: 'Circular orbital index of miniature archival garment and object cards rotating gently around a central editorial frame.'
+      },
+      {
+        id: 'hilma-ten-largest',
+        index: '13',
+        source: 'external',
+        category: 'Abstract',
+        title: 'The Ten Largest, No. 3 (1907)',
+        tag: 'Spiritual Abstract · Hilma af Klint',
+        aspect: '1 / 1.32',
+        widthClass: 'w-full',
+        bg: '#efe9dc',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hilma_af_Klint_-_The_Ten_Largest_No._3_-_Youth_-_1907.jpg?width=900',
+        fallbackMode: 'neonMorph',
+        desc: 'จิตรกรรมนามธรรมยุคบุกเบิกของ Hilma af Klint (1907) เส้นเกลียวออร์แกนิกและสัญลักษณ์ทางปรัชญา — Public Domain'
+      },
+      {
+        id: 'kinetic-pendulum',
+        index: '14',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Harmonic Pendulum',
+        tag: 'Physics / Ink Trace',
+        aspect: '1 / 1.04',
+        widthClass: 'w-full',
+        bg: '#f4f3f0',
+        mode: 'kineticPendulum',
+        desc: 'Fine black ink Lissajous pendulum oscillations traced continuously onto warm archival paper.'
+      },
+      {
+        id: 'mondrian-composition',
+        index: '15',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Composition II in Red, Blue & Yellow (1930)',
+        tag: 'Neoplasticism · Piet Mondrian',
+        aspect: '1 / 1.0',
+        widthClass: 'w-full',
+        bg: '#f5f5f3',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg?width=900',
+        fallbackMode: 'byteMarks',
+        desc: 'งานนามธรรมเส้นสายและสัดส่วนของ Piet Mondrian (1930) ความสมดุลของเส้นตั้งฉากและพื้นที่สี — Public Domain'
+      },
+      {
+        id: 'monolith-cutout',
+        index: '16',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Monolith Cutout',
+        tag: 'Architecture / Form',
+        aspect: '1 / 0.88',
+        widthClass: 'w-full',
+        bg: '#dedede',
+        mode: 'monolithCutout',
+        desc: 'Matte architectural form with seeded negative-space notches and subtle vertical breathing.'
+      },
+      {
+        id: 'pastel-clay-field',
+        index: '17',
+        source: 'solid',
+        category: 'Solid Pastel',
+        title: 'Solid Field: Dusty Clay',
+        tag: 'Solid / Muted Pastel (#DDD0CB)',
+        aspect: '1 / 0.90',
+        widthClass: 'w-full',
+        bg: '#ddd0cb',
+        solidColor: '#ddd0cb',
+        mode: 'solidField',
+        desc: 'Muted dusty clay pastel surface designed as a quiet visual pause between diary entries.'
+      },
+      {
+        id: 'moire-ripples',
+        index: '18',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Moiré Interference',
+        tag: 'Optics / Hairline Rings',
+        aspect: '1 / 1.02',
+        widthClass: 'w-full',
+        bg: '#f2f2f0',
+        mode: 'moireRipples',
+        desc: 'Dual concentric hairline ring systems producing live optical moiré interference patterns.'
+      },
+      {
+        id: 'van-doesburg-counter',
+        index: '19',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Counter-Composition XIII (1925)',
+        tag: 'De Stijl · Theo van Doesburg',
+        aspect: '1 / 1.0',
+        widthClass: 'w-full',
+        bg: '#f0efeb',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Theo_van_Doesburg_Counter-Composition_XIII.jpg?width=900',
+        fallbackMode: 'monolithCutout',
+        desc: 'งานองค์ประกอบทแยงมุมของ Theo van Doesburg (1925) การเคลื่อนไหวของระนาบเรขาคณิต — Public Domain'
+      },
+      {
+        id: 'nocturne-blur',
+        index: '20',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Nocturne Blur',
+        tag: 'Optics / Chiaroscuro',
+        aspect: '1 / 1.06',
+        widthClass: 'w-full',
+        bg: '#181818',
+        mode: 'nocturneBlur',
+        desc: 'Soft-focus chiaroscuro radial light bloom paired with feathery light filaments.'
+      },
+      {
+        id: 'architectural-arch',
+        index: '21',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Brutalist Arch',
+        tag: 'Architecture / Shadow Study',
+        aspect: '1 / 1.18',
+        widthClass: 'w-full',
+        bg: '#e6e5e1',
+        mode: 'architecturalArch',
+        desc: 'Minimalist concrete archway with shifting afternoon sunlight and soft cast architectural shadow.'
+      },
+      {
+        id: 'el-lissitzky-proun',
+        index: '22',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Proun 19D (1920)',
+        tag: 'Constructivism · El Lissitzky',
+        aspect: '1 / 1.16',
+        widthClass: 'w-full',
+        bg: '#eae6dc',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/El_Lissitzky_-_Proun_19D_-_Google_Art_Project.jpg?width=900',
+        fallbackMode: 'architecturalArch',
+        desc: 'งานสถาปัตยกรรมนามธรรม Proun 19D ของ El Lissitzky (1920) รูปทรงสามมิติลอยตัวในที่ว่าง — Public Domain'
+      },
+      {
+        id: 'pastel-slate-field',
+        index: '23',
+        source: 'solid',
+        category: 'Solid Pastel',
+        title: 'Solid Field: Pale Slate',
+        tag: 'Solid / Muted Pastel (#CCD3DB)',
+        aspect: '1 / 0.88',
+        widthClass: 'w-full',
+        bg: '#ccd3db',
+        solidColor: '#ccd3db',
+        mode: 'solidField',
+        desc: 'Cool pale slate pastel monochrome block with subtle matte surface texture.'
+      },
+      {
+        id: 'byte-marks',
+        index: '24',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Byte-Marks',
+        tag: 'Typography / Matrix',
+        aspect: '1 / 1.04',
+        widthClass: 'w-full',
+        bg: '#f3f3f3',
+        mode: 'byteMarks',
+        desc: 'Seeded Swiss typographic micro-grid plotter cycling geometric glyphs and hairline coordinates.'
+      },
+      {
+        id: 'topo-contours',
+        index: '25',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Topographic Contours',
+        tag: 'Cartography / Elevation',
+        aspect: '1 / 1.12',
+        widthClass: 'w-full',
+        bg: '#f3f2ee',
+        mode: 'topoContours',
+        desc: 'Continuous elevation isolines tracing an organic synthetic terrain across a warm stone field.'
+      },
+      {
+        id: 'klee-polyphony',
+        index: '26',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Polyphony (1932)',
+        tag: 'Chromatic Rhythm · Paul Klee',
+        aspect: '1 / 0.78',
+        widthClass: 'w-full',
+        bg: '#ebe8e0',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Paul_Klee_-_Polyphony_-_Google_Art_Project.jpg?width=900',
+        fallbackMode: 'byteMarks',
+        desc: 'งานจิตรกรรมจังหวะสีของ Paul Klee (1932) การซ้อนทับของช่องแสงโปร่งใสคล้ายเสียงประสาน — Public Domain'
+      },
+      {
+        id: 'glass-prism',
+        index: '27',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Refractive Monolith',
+        tag: '3D / Frosted Glass',
+        aspect: '1 / 1.26',
+        widthClass: 'w-full',
+        bg: '#e5e6e8',
+        mode: 'glassPrism',
+        desc: 'Frosted translucent vertical prism diffusing soft ambient light gradients and crisp specular edges.'
+      },
+      {
+        id: 'root-structure',
+        index: '28',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Root Structure',
+        tag: 'Recursion / Botany',
+        aspect: '1 / 1.15',
+        widthClass: 'w-full',
+        bg: '#ebebeb',
+        mode: 'rootStructure',
+        desc: 'Recursive generative ink branching system seeded per feed slot with wind-driven angular deflection.'
+      },
+      {
+        id: 'moholy-nagy-a19',
+        index: '29',
+        source: 'external',
+        category: 'Abstract',
+        title: 'Composition A.XIX (1927)',
+        tag: 'Light & Space · László Moholy-Nagy',
+        aspect: '1 / 1.24',
+        widthClass: 'w-full',
+        bg: '#e8e7e3',
+        imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/L%C3%A1szl%C3%B3_Moholy-Nagy_-_A_XIX_-_Google_Art_Project.jpg?width=900',
+        fallbackMode: 'glassPrism',
+        desc: 'งานนามธรรมแสงและระนาบโปร่งแสงของ László Moholy-Nagy (1927) — Public Domain'
+      },
+      {
+        id: 'magnetic-filings',
+        index: '30',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Dipole Field',
+        tag: 'Simulation / Vector Grid',
+        aspect: '1 / 0.98',
+        widthClass: 'w-full',
+        bg: '#f2f2f1',
+        mode: 'magneticFilings',
+        desc: 'Matrix of fine iron-ink micro-needles orienting fluidly along a magnetic dipole vector field.'
+      },
+      {
+        id: 'ascii-touchdesigner',
+        index: '31',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'ASCII TouchDesigner',
+        tag: 'GLSL / Monospace',
+        aspect: '1 / 0.95',
+        widthClass: 'w-full',
+        bg: '#141414',
+        mode: 'asciiField',
+        desc: 'High-contrast monospace luminance field converting harmonic interference waves into crisp typographic density.'
+      },
+      {
+        id: 'voronoi-cells',
+        index: '32',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Cellular Membrane',
+        tag: 'Biology / Tessellation',
+        aspect: '1 / 1.08',
+        widthClass: 'w-full',
+        bg: '#eae9e5',
+        mode: 'voronoiCells',
+        desc: 'Organic stone-toned cellular tessellation breathing subtly like microscopic mineral tissue.'
+      },
+      {
+        id: 'folded-ribbon',
+        index: '33',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Spatial Ribbon',
+        tag: '3D / Continuous Form',
+        aspect: '1 / 1.12',
+        widthClass: 'w-full',
+        bg: '#e8e8e6',
+        mode: 'foldedRibbon',
+        desc: 'Continuous 3D-shaded matte white paper ribbon curving gracefully through negative space.'
+      },
+      {
+        id: 'metal-network',
+        index: '34',
+        source: 'procedural',
+        category: 'Generative',
+        title: 'Metal Network',
+        tag: '3D / Simulation',
+        aspect: '1 / 1.05',
+        widthClass: 'w-full',
+        bg: '#e5e5e5',
+        mode: 'metalNetwork',
+        desc: 'Reflective chrome node-link lattice suspended in equilibrium with seeded spring topology.'
+      }
+    ];
+
+    /**
+     * ARTWORK OVERRIDE, SOLID COLOR SLOT CUSTOMIZER & SEED REORGANIZATION ENGINE
+     */
+    const ART_OVERRIDES_KEY = 'jacob_artwork_overrides_v2';
+    const ART_STATS_KEY = 'jacob_artwork_stats_v2';
+
+    let artworkOverrides = {};
+    let artworkReplacementCounts = {};
+    let currentFeedSlotAssignments = [];
+
+    try {
+      artworkOverrides = JSON.parse(localStorage.getItem(ART_OVERRIDES_KEY) || '{}') || {};
+      artworkReplacementCounts = JSON.parse(localStorage.getItem(ART_STATS_KEY) || '{}') || {};
+    } catch (err) {
+      artworkOverrides = {};
+      artworkReplacementCounts = {};
+    }
+
+    function persistArtworkPreferences() {
+      try {
+        localStorage.setItem(ART_OVERRIDES_KEY, JSON.stringify(artworkOverrides));
+        localStorage.setItem(ART_STATS_KEY, JSON.stringify(artworkReplacementCounts));
+      } catch (err) {
+        // Ignore storage errors
+      }
+      saveCloudPreferences();
+    }
+
+    async function saveCloudPreferences() {
+      if (!isAdmin) return;
+      try {
+        const currentBio = localStorage.getItem(BIO_STORAGE_KEY) || DEFAULT_ABOUT_BIO;
+        await setDoc(
+          SETTINGS_DOC,
+          {
+            aboutBio: currentBio,
+            selectTheme: selectThemeState,
+            artworkOverrides,
+            artworkReplacementCounts,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn('Cloud preferences sync skipped:', err);
+      }
+    }
+
+    function computeReorganizedSlotAssignments(totalSlots) {
+      const assignments = [];
+      let prevArtworkId = null;
+      let rollingCursor = 0;
+
+      for (let slot = 0; slot < totalSlots; slot++) {
+        const override = artworkOverrides[String(slot)];
+        let chosen = null;
+
+        if (override && override.artworkId) {
+          chosen = ARTWORK_CATALOG.find((a) => a.id === override.artworkId) || null;
+        }
+
+        if (!chosen) {
+          let candidate = ARTWORK_CATALOG[rollingCursor % ARTWORK_CATALOG.length];
+          if (candidate.id === prevArtworkId && ARTWORK_CATALOG.length > 1) {
+            rollingCursor++;
+            candidate = ARTWORK_CATALOG[rollingCursor % ARTWORK_CATALOG.length];
+          }
+          chosen = candidate;
+          rollingCursor++;
+        } else {
+          const foundIdx = ARTWORK_CATALOG.findIndex((a) => a.id === chosen.id);
+          if (foundIdx !== -1) {
+            rollingCursor = foundIdx + 1;
+          }
+        }
+
+        const swapGen = override ? (override.swapCount || 1) : 0;
+        const catalogIdx = ARTWORK_CATALOG.findIndex((a) => a.id === chosen.id);
+        const reorganizedSeed = slot * 11 + swapGen * 17 + Math.max(0, catalogIdx);
+        const customSolidColor = override && override.customSolidColor
+          ? override.customSolidColor
+          : (chosen.solidColor || null);
+
+        assignments.push({
+          slot,
+          artwork: chosen,
+          seed: reorganizedSeed,
+          customSolidColor,
+          isSwapped: Boolean(override),
+          slotSwapCount: swapGen,
+          totalUsedAsReplacement: artworkReplacementCounts[chosen.id] || 0
+        });
+
+        prevArtworkId = chosen.id;
+      }
+
+      currentFeedSlotAssignments = assignments;
+      return assignments;
+    }
+
+    function replaceSlotArtwork(slot, targetArtworkId = null) {
+      if (!isAdmin) return;
+      const currentAssignment = currentFeedSlotAssignments[slot];
+      const currentArtId = currentAssignment
+        ? currentAssignment.artwork.id
+        : ARTWORK_CATALOG[slot % ARTWORK_CATALOG.length].id;
+
+      let nextArt = null;
+      if (targetArtworkId) {
+        nextArt = ARTWORK_CATALOG.find((a) => a.id === targetArtworkId);
+      } else {
+        const curIdx = ARTWORK_CATALOG.findIndex((a) => a.id === currentArtId);
+        nextArt = ARTWORK_CATALOG[(curIdx + 1) % ARTWORK_CATALOG.length];
+      }
+      if (!nextArt) return;
+
+      const prevSlotOverride = artworkOverrides[String(slot)];
+      const nextSlotSwapCount = (prevSlotOverride ? prevSlotOverride.swapCount : 0) + 1;
+
+      artworkOverrides[String(slot)] = {
+        artworkId: nextArt.id,
+        swapCount: nextSlotSwapCount,
+        customSolidColor: nextArt.source === 'solid' ? (nextArt.solidColor || '#e4e0d8') : null,
+        updatedAt: Date.now()
+      };
+
+      artworkReplacementCounts[nextArt.id] = (artworkReplacementCounts[nextArt.id] || 0) + 1;
+      persistArtworkPreferences();
+
+      renderMasonryFeed();
+
+      const updatedSlot = currentFeedSlotAssignments[slot];
+      const newSeed = updatedSlot ? updatedSlot.seed : slot;
+      const totalCount = artworkReplacementCounts[nextArt.id];
+
+      if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === slot) {
+        activeArtworkIdx = ARTWORK_CATALOG.findIndex((a) => a.id === nextArt.id);
+        activeArtworkSeed = newSeed;
+        syncArtworkModalUI();
+        renderArtworkCatalogGrid();
+      }
+
+      showToast(`Swapped → ${nextArt.title} · Seed #${String(newSeed + 1).padStart(2, '0')} (Used ${totalCount}×)`);
+    }
+
+    function applySlotSolidColor(slot, hexColor, colorName = '') {
+      if (!isAdmin) return;
+      const targetSlot = (slot === null || slot === undefined) ? activeArtworkSlot : slot;
+      const currentAssignment = currentFeedSlotAssignments[targetSlot];
+      const currentArt = currentAssignment ? currentAssignment.artwork : ARTWORK_CATALOG[activeArtworkIdx];
+      if (!currentArt) return;
+
+      const prevSlotOverride = artworkOverrides[String(targetSlot)];
+      artworkOverrides[String(targetSlot)] = {
+        artworkId: currentArt.id,
+        swapCount: prevSlotOverride ? (prevSlotOverride.swapCount || 1) : 1,
+        customSolidColor: hexColor,
+        updatedAt: Date.now()
+      };
+      persistArtworkPreferences();
+      renderMasonryFeed();
+
+      if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === targetSlot) {
+        syncArtworkModalUI();
+      }
+      showToast(`Solid color updated → ${colorName ? `${colorName} (${hexColor.toUpperCase()})` : hexColor.toUpperCase()}`);
+    }
+
+    function resetArtworkOverrides() {
+      if (!isAdmin) return;
+      artworkOverrides = {};
+      artworkReplacementCounts = {};
+      persistArtworkPreferences();
+      renderMasonryFeed();
+
+      if (!document.getElementById('artwork-modal').classList.contains('hidden')) {
+        const slot = Math.max(0, activeArtworkSlot);
+        const restored = currentFeedSlotAssignments[slot];
+        if (restored) {
+          activeArtworkIdx = ARTWORK_CATALOG.findIndex((a) => a.id === restored.artwork.id);
+          activeArtworkSeed = restored.seed;
+        }
+        syncArtworkModalUI();
+        renderArtworkCatalogGrid();
+      }
+      showToast('Artwork sequence & seeds reset to default');
+    }
+
+    function seededRand(seed, salt = 1) {
+      const x = Math.sin((seed + 1) * 127.1 + salt * 311.7) * 43758.5453123;
+      return x - Math.floor(x);
+    }
+
+    const grainCanvas = document.createElement('canvas');
+    grainCanvas.width = 160;
+    grainCanvas.height = 160;
+    const gCtx = grainCanvas.getContext('2d');
+    const gImg = gCtx.createImageData(160, 160);
+    for (let i = 0; i < gImg.data.length; i += 4) {
+      const v = Math.random() * 255;
+      gImg.data[i] = v;
+      gImg.data[i + 1] = v;
+      gImg.data[i + 2] = v;
+      gImg.data[i + 3] = 22;
+    }
+    gCtx.putImageData(gImg, 0, 0);
+
+    function drawArtwork(ctx, w, h, t, mode, mouse, isHovered, seed = 0, customSolidColor = null) {
+      const hoverAmt = isHovered ? 1.0 : 0.25;
+      const mx = mouse.x;
+      const my = mouse.y;
+      const r1 = seededRand(seed, 1);
+      const r2 = seededRand(seed, 2);
+      const r3 = seededRand(seed, 3);
+
+      ctx.save();
+
+      switch (mode) {
+        case 'solidField': {
+          const fillHex = customSolidColor || '#e4e0d8';
+          ctx.fillStyle = fillHex;
+          ctx.fillRect(0, 0, w, h);
+
+          const sheen = ctx.createRadialGradient(
+            w * (0.35 + (mx - 0.5) * 0.2 * hoverAmt),
+            h * (0.35 + (my - 0.5) * 0.2 * hoverAmt),
+            w * 0.05,
+            w * 0.5,
+            h * 0.5,
+            Math.max(w, h) * 0.85
+          );
+          sheen.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+          sheen.addColorStop(1, 'rgba(0, 0, 0, 0.06)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(0, 0, w, h);
+
+          const pat = ctx.createPattern(grainCanvas, 'repeat');
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.fillRect(0, 0, w, h);
+          }
+          break;
+        }
+
+        case 'torusSculpture': {
+          ctx.fillStyle = '#e4e4e2';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5 + (mx - 0.5) * 10 * hoverAmt;
+          const cy = h * 0.48 + (my - 0.5) * 10 * hoverAmt;
+          const R = Math.min(w, h) * 0.28;
+          const tube = R * 0.36;
+
+          ctx.save();
+          ctx.filter = 'blur(12px)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+          ctx.beginPath();
+          ctx.ellipse(cx + 8, cy + R * 0.92, R * 0.95, R * 0.26, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          const ringGrad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+          ringGrad.addColorStop(0, '#ffffff');
+          ringGrad.addColorStop(0.5, '#dcdad5');
+          ringGrad.addColorStop(1, '#9e9c97');
+
+          ctx.strokeStyle = ringGrad;
+          ctx.lineWidth = tube;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R, R * (0.82 + Math.sin(t * 0.9 + seed) * 0.04), (r1 - 0.5) * 0.3, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, R + tube * 0.14, (R + tube * 0.14) * 0.82, (r1 - 0.5) * 0.3, Math.PI * 1.1, Math.PI * 1.65);
+          ctx.stroke();
+          break;
+        }
+
+        case 'stackedCairns': {
+          ctx.fillStyle = '#eae9e6';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const baseY = h * 0.78;
+          const unit = Math.min(w, h) * 0.24;
+          const sway = Math.sin(t * 1.3 + seed) * 3 * hoverAmt + (mx - 0.5) * 10 * hoverAmt;
+
+          const stones = [
+            { y: baseY - unit * 0.36, rx: unit * 0.85, ry: unit * 0.38, dx: 0 },
+            { y: baseY - unit * 0.96, rx: unit * 0.62, ry: unit * 0.29, dx: sway * 0.55 },
+            { y: baseY - unit * 1.44, rx: unit * 0.40, ry: unit * 0.22, dx: sway }
+          ];
+
+          stones.forEach((st, idx) => {
+            const sx = cx + st.dx;
+            ctx.save();
+            ctx.filter = 'blur(7px)';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+            ctx.beginPath();
+            ctx.ellipse(sx + 4, st.y + st.ry * 0.85, st.rx * 0.9, st.ry * 0.4, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            const g = ctx.createRadialGradient(
+              sx - st.rx * 0.3,
+              st.y - st.ry * 0.35,
+              st.rx * 0.08,
+              sx,
+              st.y,
+              st.rx * 1.1
+            );
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.6, idx === 1 ? '#d5d3cd' : '#e0ded8');
+            g.addColorStop(1, '#8c8a84');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(sx, st.y, st.rx, st.ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          break;
+        }
+
+        case 'kineticPendulum': {
+          ctx.fillStyle = '#f4f3f0';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.5;
+          const rx = w * 0.34;
+          const ry = h * 0.34;
+          const f1 = 2 + (seed % 3);
+          const f2 = 3 + ((seed + 1) % 3);
+
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.55)';
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          const steps = 260;
+          for (let i = 0; i <= steps; i++) {
+            const u = (i / steps) * Math.PI * 2;
+            const decay = 1 - (i / steps) * 0.18;
+            const px = cx + Math.sin(u * f1 + t * 0.6 + r1 * 3) * rx * decay + (mx - 0.5) * 8 * hoverAmt;
+            const py = cy + Math.sin(u * f2 + r2 * 2) * ry * decay + (my - 0.5) * 8 * hoverAmt;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          break;
+        }
+
+        case 'moireRipples': {
+          ctx.fillStyle = '#f2f2f0';
+          ctx.fillRect(0, 0, w, h);
+
+          const c1x = w * 0.46;
+          const c1y = h * 0.5;
+          const c2x = w * 0.54 + Math.sin(t * 1.1 + seed) * 14 + (mx - 0.5) * 26 * hoverAmt;
+          const c2y = h * 0.5 + Math.cos(t * 0.9 + seed) * 10 + (my - 0.5) * 26 * hoverAmt;
+          const maxR = Math.min(w, h) * 0.42;
+
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.34)';
+          ctx.lineWidth = 0.9;
+          for (let r = 8; r < maxR; r += 7) {
+            ctx.beginPath();
+            ctx.arc(c1x, c1y, r, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(c2x, c2y, r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          break;
+        }
+
+        case 'architecturalArch': {
+          ctx.fillStyle = '#e6e5e1';
+          ctx.fillRect(0, 0, w, h);
+
+          const archW = w * 0.52;
+          const archH = h * 0.66;
+          const ax = (w - archW) * 0.5;
+          const ay = h - archH;
+
+          ctx.fillStyle = 'rgba(20, 20, 20, 0.12)';
+          ctx.beginPath();
+          ctx.moveTo(ax, h);
+          ctx.lineTo(ax - w * (0.14 + (mx - 0.5) * 0.1 * hoverAmt), h);
+          ctx.lineTo(ax + archW * 0.3, ay + archH * 0.25);
+          ctx.lineTo(ax + archW, h);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#cac8c1';
+          ctx.fillRect(ax, ay, archW, archH);
+
+          const voidW = archW * 0.46;
+          const voidH = archH * 0.62;
+          const vx = ax + (archW - voidW) * 0.5;
+          const vy = h - voidH;
+
+          ctx.fillStyle = '#3a3a38';
+          ctx.beginPath();
+          ctx.arc(vx + voidW / 2, vy + voidW / 2, voidW / 2, Math.PI, 0);
+          ctx.lineTo(vx + voidW, h);
+          ctx.lineTo(vx, h);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+
+        case 'topoContours': {
+          ctx.fillStyle = '#f3f2ee';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * (0.48 + r1 * 0.08);
+          const cy = h * (0.48 + r2 * 0.08);
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.36)';
+          ctx.lineWidth = 1;
+
+          const rings = 11;
+          for (let k = 1; k <= rings; k++) {
+            const baseR = (k / rings) * Math.min(w, h) * 0.44;
+            ctx.beginPath();
+            const pts = 80;
+            for (let i = 0; i <= pts; i++) {
+              const a = (i / pts) * Math.PI * 2;
+              const warp = Math.sin(a * 3 + k * 0.4 + r1 * 4) * 0.16
+                + Math.cos(a * 2 - t * 0.7 + seed) * 0.08 * hoverAmt;
+              const px = cx + Math.cos(a) * baseR * (1 + warp);
+              const py = cy + Math.sin(a) * baseR * (0.85 - warp * 0.6);
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+          break;
+        }
+
+        case 'glassPrism': {
+          ctx.fillStyle = '#e5e6e8';
+          ctx.fillRect(0, 0, w, h);
+
+          const pw = w * 0.36;
+          const ph = h * 0.64;
+          const px = (w - pw) * 0.5 + (mx - 0.5) * 12 * hoverAmt;
+          const py = (h - ph) * 0.5 + (my - 0.5) * 12 * hoverAmt;
+
+          const grad = ctx.createLinearGradient(px, py, px + pw, py + ph);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+          grad.addColorStop(0.5, 'rgba(205, 212, 220, 0.48)');
+          grad.addColorStop(1, 'rgba(130, 138, 148, 0.36)');
+
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(px + pw * 0.28, py + 12);
+          ctx.lineTo(px + pw * 0.28, py + ph - 12);
+          ctx.stroke();
+          break;
+        }
+
+        case 'magneticFilings': {
+          ctx.fillStyle = '#f2f2f1';
+          ctx.fillRect(0, 0, w, h);
+
+          const cols = 11;
+          const rows = 11;
+          const pad = w * 0.12;
+          const cw = (w - pad * 2) / (cols - 1);
+          const ch = (h - pad * 2) / (rows - 1);
+          const targetX = isHovered ? mx * w : w * (0.5 + Math.cos(t * 0.8 + seed) * 0.25);
+          const targetY = isHovered ? my * h : h * (0.5 + Math.sin(t * 0.8 + seed) * 0.25);
+
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.25;
+          ctx.lineCap = 'round';
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = pad + c * cw;
+              const y = pad + r * ch;
+              const ang = Math.atan2(targetY - y, targetX - x);
+              const len = Math.min(cw, ch) * 0.34;
+              ctx.beginPath();
+              ctx.moveTo(x - Math.cos(ang) * len, y - Math.sin(ang) * len);
+              ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+              ctx.stroke();
+            }
+          }
+          break;
+        }
+
+        case 'voronoiCells': {
+          ctx.fillStyle = '#eae9e5';
+          ctx.fillRect(0, 0, w, h);
+
+          const centers = [];
+          const count = 9;
+          for (let i = 0; i < count; i++) {
+            centers.push({
+              x: w * (0.18 + seededRand(seed + i, 4) * 0.64) + Math.sin(t * 0.8 + i) * 6 * hoverAmt,
+              y: h * (0.18 + seededRand(seed + i, 5) * 0.64) + Math.cos(t * 0.8 + i) * 6 * hoverAmt,
+              r: Math.min(w, h) * (0.12 + seededRand(seed + i, 6) * 0.08)
+            });
+          }
+
+          centers.forEach((c, idx) => {
+            const g = ctx.createRadialGradient(c.x - c.r * 0.25, c.y - c.r * 0.25, 2, c.x, c.y, c.r);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.75, idx % 2 === 0 ? '#dcdad3' : '#d2d0c8');
+            g.addColorStop(1, 'rgba(20, 20, 20, 0.14)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          break;
+        }
+
+        case 'foldedRibbon': {
+          ctx.fillStyle = '#e8e8e6';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.lineCap = 'round';
+          const passes = 18;
+          for (let p = 0; p < passes; p++) {
+            const shade = Math.round(255 - (p / passes) * 95);
+            ctx.strokeStyle = `rgb(${shade}, ${shade}, ${shade - 2})`;
+            ctx.lineWidth = Math.min(w, h) * 0.11;
+            ctx.beginPath();
+            for (let i = 0; i <= 40; i++) {
+              const u = i / 40;
+              const x = w * 0.18 + u * w * 0.64;
+              const y = h * 0.5
+                + Math.sin(u * Math.PI * 2 + t * 0.9 + p * 0.04 + r1 * 2) * h * 0.22
+                + (my - 0.5) * 14 * hoverAmt;
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+          break;
+        }
+
+        case 'monolithCutout': {
+          ctx.fillStyle = '#dedede';
+          ctx.fillRect(0, 0, w, h);
+
+          const bw = w * (0.32 + r1 * 0.14);
+          const bh = h * (0.24 + r2 * 0.16) + Math.sin(t * 1.4 + seed) * 4 * hoverAmt;
+          const bx = (w - bw) * (0.35 + r3 * 0.3) + (mx - 0.5) * 10 * hoverAmt;
+          const by = h - bh;
+
+          ctx.fillStyle = '#0c0c0c';
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh + 10, [4, 4, 0, 0]);
+          ctx.fill();
+
+          ctx.fillStyle = '#dedede';
+          const nw = bw * (0.22 + r2 * 0.1);
+          const nh = bh * (0.3 + r1 * 0.14);
+          ctx.beginPath();
+          ctx.roundRect(bx + bw * (0.18 + r3 * 0.35), by - 2, nw, nh, [0, 0, 3, 3]);
+          ctx.fill();
+          break;
+        }
+
+        case 'byteMarks': {
+          ctx.fillStyle = '#f3f3f3';
+          ctx.fillRect(0, 0, w, h);
+
+          const cols = 6 + (seed % 4);
+          const rows = 7 + (seed % 4);
+          const pad = w * 0.12;
+          const cw = (w - pad * 2) / cols;
+          const ch = (h - pad * 2) / rows;
+          const step = Math.floor(t * (isHovered ? 3.5 : 1.1)) + seed * 3;
+
+          ctx.strokeStyle = '#141414';
+          ctx.fillStyle = '#141414';
+          ctx.lineWidth = 1.25;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const x = pad + c * cw + cw / 2;
+              const y = pad + r * ch + ch / 2;
+              const code = (r * (9 + (seed % 5)) + c * (5 + (seed % 4)) + step) % 6;
+              const rad = Math.min(cw, ch) * 0.24;
+
+              if (code === 0) {
+                ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+              } else if (code === 1) {
+                ctx.beginPath();
+                ctx.arc(x, y, rad, 0, Math.PI * 2);
+                ctx.stroke();
+              } else if (code === 2) {
+                ctx.beginPath();
+                ctx.moveTo(x - rad, y);
+                ctx.lineTo(x + rad, y);
+                ctx.moveTo(x, y - rad);
+                ctx.lineTo(x, y + rad);
+                ctx.stroke();
+              } else if (code === 3) {
+                ctx.beginPath();
+                ctx.moveTo(x - rad, y - rad);
+                ctx.lineTo(x + rad, y + rad);
+                ctx.stroke();
+              } else {
+                ctx.fillRect(x - 1.5, y - 1.5, 3, 3);
+              }
+            }
+          }
+          break;
+        }
+
+        case 'stoneFocusBird': {
+          const grad = ctx.createRadialGradient(
+            w * (0.45 + (mx - 0.5) * 0.1),
+            h * (0.38 + (my - 0.5) * 0.1),
+            w * 0.05,
+            w * 0.5,
+            h * 0.5,
+            Math.max(w, h) * 0.78
+          );
+          grad.addColorStop(0, '#f4f4f4');
+          grad.addColorStop(0.55, '#e2e2e2');
+          grad.addColorStop(1, '#d2d2d2');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          const pat = ctx.createPattern(grainCanvas, 'repeat');
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          const bx = w * (0.58 + r1 * 0.14) + Math.sin(t * 1.1 + seed) * 5 + (mx - 0.5) * 14 * hoverAmt;
+          const by = h * (0.5 + r2 * 0.12) + Math.cos(t * 1.3 + seed) * 4 + (my - 0.5) * 14 * hoverAmt;
+          const bs = Math.min(w, h) * 0.0029;
+          const flap = Math.sin(t * 2.4 + r3 * 3) * 8 * hoverAmt;
+
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.rotate((r3 - 0.5) * 0.25);
+          ctx.scale(bs, bs);
+
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.14)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetX = -3;
+          ctx.shadowOffsetY = 5;
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.moveTo(-88, -14);
+          ctx.lineTo(-64, -18);
+          ctx.quadraticCurveTo(-50, -24, -36, -10);
+          ctx.quadraticCurveTo(-18, -56, 8, -108 - flap);
+          ctx.quadraticCurveTo(22, -102 - flap, 26, -84 - flap * 0.7);
+          ctx.lineTo(34, -88 - flap * 0.7);
+          ctx.lineTo(35, -70);
+          ctx.lineTo(42, -72);
+          ctx.quadraticCurveTo(36, -34, 24, -4);
+          ctx.lineTo(66, 18);
+          ctx.lineTo(54, 44);
+          ctx.lineTo(14, 28);
+          ctx.quadraticCurveTo(-12, 62 + flap * 0.5, -56, 68 + flap);
+          ctx.lineTo(-68, 56 + flap);
+          ctx.lineTo(-56, 48 + flap * 0.8);
+          ctx.lineTo(-74, 42 + flap * 0.8);
+          ctx.lineTo(-60, 32);
+          ctx.lineTo(-72, 26);
+          ctx.quadraticCurveTo(-48, 8, -42, -2);
+          ctx.quadraticCurveTo(-62, -6, -88, -14);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+          break;
+        }
+
+        case 'neonMorph': {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5 + (mx - 0.5) * 14 * hoverAmt;
+          const cy = h * (0.52 + (r1 - 0.5) * 0.12) + (my - 0.5) * 14 * hoverAmt;
+          const rx = w * (0.25 + r2 * 0.05);
+          const ry = h * (0.2 + r3 * 0.05);
+          const harmonicA = 2 + (seed % 2);
+          const harmonicB = 3 + (seed % 3);
+
+          ctx.fillStyle = '#00ff00';
+          ctx.beginPath();
+          const pts = 72;
+          for (let i = 0; i <= pts; i++) {
+            const a = (i / pts) * Math.PI * 2;
+            const lobe = Math.cos(a * harmonicA + r1 * 3) * 0.24
+              + Math.sin(a * harmonicB + t * 1.9 + seed) * (0.09 + 0.06 * hoverAmt)
+              + Math.cos(a * 4 - t * 1.4) * 0.05;
+            const px = cx + Math.cos(a) * rx * (1 + lobe);
+            const py = cy + Math.sin(a) * ry * (1 - lobe * 0.55);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          break;
+        }
+
+        case 'rootStructure': {
+          ctx.fillStyle = '#ebebeb';
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = '#141414';
+          ctx.lineWidth = 1.05;
+          const baseSpread = 0.26 + r1 * 0.16;
+          const asym = (r2 - 0.5) * 0.14;
+
+          function branch(x, y, len, ang, d) {
+            if (d === 0) return;
+            const x2 = x + Math.cos(ang) * len;
+            const y2 = y + Math.sin(ang) * len;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+
+            const delta = baseSpread + Math.sin(t * 1.1 + d + seed) * 0.06 + (mx - 0.5) * 0.22 * hoverAmt;
+            branch(x2, y2, len * 0.75, ang - delta + asym, d - 1);
+            branch(x2, y2, len * 0.75, ang + delta + asym, d - 1);
+          }
+
+          branch(w * (0.45 + r3 * 0.1), h * 0.9, h * 0.21, -Math.PI / 2, 6);
+          break;
+        }
+
+        case 'softSubstanceSculpture': {
+          ctx.fillStyle = '#eaeaea';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5 + (mx - 0.5) * 10 * hoverAmt;
+          const cy = h * 0.49 + (my - 0.5) * 10 * hoverAmt;
+          const unit = Math.min(w, h) * 0.34;
+          const rot = r1 * Math.PI * 0.6 + Math.sin(t * 0.7) * 0.08 + (mx - 0.5) * 0.18 * hoverAmt;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+
+          const lobes = [
+            { x: -0.52 * unit, y: -0.44 * unit, r: 0.42 * unit },
+            { x: 0.46 * unit, y: -0.48 * unit, r: 0.34 * unit },
+            { x: 0.58 * unit, y: 0.14 * unit, r: 0.42 * unit },
+            { x: -0.34 * unit, y: 0.46 * unit, r: 0.44 * unit },
+            { x: 0.04 * unit, y: -0.05 * unit, r: 0.38 * unit }
+          ];
+
+          ctx.save();
+          ctx.filter = 'blur(14px)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+          lobes.forEach((l) => {
+            ctx.beginPath();
+            ctx.arc(l.x + 8, l.y + 18, l.r * 0.96, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+
+          ctx.beginPath();
+          const steps = 120;
+          const freqA = 3 + (seed % 3);
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const rMod = 1
+              + 0.26 * Math.cos(a * freqA + 0.6 + r2 * 2)
+              + 0.14 * Math.sin(a * 3 - 0.4)
+              + 0.04 * Math.sin(a * 5 + t * 1.5) * hoverAmt;
+            const px = Math.cos(a) * unit * 0.88 * rMod;
+            const py = Math.sin(a) * unit * 0.86 * rMod;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+
+          const bodyGrad = ctx.createLinearGradient(-unit, -unit, unit, unit);
+          bodyGrad.addColorStop(0, '#ffffff');
+          bodyGrad.addColorStop(0.45, '#dcdcdc');
+          bodyGrad.addColorStop(0.8, '#6e6e6e');
+          bodyGrad.addColorStop(1, '#1c1c1c');
+          ctx.fillStyle = bodyGrad;
+          ctx.fill();
+
+          ctx.clip();
+          const pat = ctx.createPattern(grainCanvas, 'repeat');
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.fillRect(-unit * 1.5, -unit * 1.5, unit * 3, unit * 3);
+            ctx.fillRect(-unit * 1.5, -unit * 1.5, unit * 3, unit * 3);
+          }
+
+          lobes.forEach((l) => {
+            const lg = ctx.createRadialGradient(
+              l.x - l.r * 0.35,
+              l.y - l.r * 0.35,
+              l.r * 0.05,
+              l.x,
+              l.y,
+              l.r * 1.1
+            );
+            lg.addColorStop(0, 'rgba(255,255,255,0.65)');
+            lg.addColorStop(0.65, 'rgba(200,200,200,0.08)');
+            lg.addColorStop(1, 'rgba(20,20,20,0.38)');
+            ctx.fillStyle = lg;
+            ctx.beginPath();
+            ctx.arc(l.x, l.y, l.r * 1.05, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.restore();
+          break;
+        }
+
+        case 'anotherArchiveRing': {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.44;
+          const ringR = Math.min(w, h) * 0.37;
+          const count = 16 + (seed % 5);
+          const spin = t * 0.14 + r1 * Math.PI + (mx - 0.5) * 0.35 * hoverAmt;
+
+          const cardW = Math.max(14, w * 0.068);
+          const cardH = cardW * 1.25;
+
+          const swatches = [
+            '#b8a992', '#3d4836', '#c5b8a5', '#7b8471', '#d6cfc4', '#4e4b47',
+            '#a29582', '#646d59', '#cfc7ba', '#8a7d6b', '#52594a', '#dfd9cf'
+          ];
+
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 - Math.PI / 2 + spin;
+            const x = cx + Math.cos(ang) * ringR;
+            const y = cy + Math.sin(ang) * ringR;
+
+            ctx.fillStyle = '#f6f6f5';
+            ctx.strokeStyle = '#e2e2e0';
+            ctx.lineWidth = 0.75;
+            ctx.fillRect(x - cardW / 2, y - cardH / 2, cardW, cardH);
+            ctx.strokeRect(x - cardW / 2, y - cardH / 2, cardW, cardH);
+
+            ctx.fillStyle = swatches[(i + seed) % swatches.length];
+            const innerW = cardW * 0.56;
+            const innerH = cardH * 0.56;
+            if ((i + seed) % 3 === 0) {
+              ctx.fillRect(x - innerW / 2, y - innerH * 0.42, innerW, innerH * 0.84);
+            } else if ((i + seed) % 3 === 1) {
+              ctx.beginPath();
+              ctx.roundRect(x - innerW * 0.35, y - innerH * 0.45, innerW * 0.7, innerH * 0.9, 2);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(x - innerW * 0.24, y, innerW * 0.2, 0, Math.PI * 2);
+              ctx.arc(x + innerW * 0.24, y, innerW * 0.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          const featW = w * 0.31;
+          const featH = featW * 1.24;
+          const fx = cx - featW / 2;
+          const fy = cy + ringR * 0.32;
+
+          ctx.fillStyle = '#f2f1ed';
+          ctx.fillRect(fx, fy, featW, featH);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(fx, fy, featW, featH);
+          ctx.clip();
+
+          ctx.fillStyle = '#8b9467';
+          ctx.beginPath();
+          ctx.moveTo(fx + featW * 0.12, fy + featH);
+          ctx.lineTo(fx + featW * 0.22, fy + featH * 0.22);
+          ctx.quadraticCurveTo(fx + featW * 0.5, fy + featH * 0.08, fx + featW * 0.78, fy + featH * 0.22);
+          ctx.lineTo(fx + featW * 0.88, fy + featH);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#5c663e';
+          ctx.beginPath();
+          ctx.arc(fx + featW * 0.42, fy + featH * 0.52, featW * 0.16, 0, Math.PI * 2);
+          ctx.arc(fx + featW * 0.62, fy + featH * 0.72, featW * 0.18, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1d2118';
+          ctx.fillRect(fx + featW * 0.56, fy + featH * 0.76, featW * 0.18, featH * 0.08);
+          ctx.restore();
+          break;
+        }
+
+        case 'asciiField': {
+          ctx.fillStyle = '#141414';
+          ctx.fillRect(0, 0, w, h);
+
+          const glyphs = ' .:-=+*#%@';
+          const step = Math.max(10, Math.floor(w / 28));
+          const freqX = 6 + (seed % 5);
+          const freqY = 6 + ((seed + 2) % 5);
+          ctx.font = `${step - 1}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          for (let y = step; y < h - step * 0.4; y += step) {
+            for (let x = step; x < w - step * 0.4; x += step) {
+              const nx = x / w;
+              const ny = y / h;
+              const d = Math.hypot(nx - mx, ny - my);
+              const v = Math.sin(nx * freqX + t * 2 + r1 * 4) * Math.cos(ny * freqY - t * 1.5)
+                + Math.sin(d * 14 - t * 3) * (0.4 + hoverAmt * 0.45);
+              const norm = Math.max(0, Math.min(0.99, (v + 1.4) / 2.8));
+              ctx.fillStyle = norm > 0.6 ? '#ffffff' : 'rgba(255,255,255,0.38)';
+              ctx.fillText(glyphs[Math.floor(norm * glyphs.length)], x, y);
+            }
+          }
+          break;
+        }
+
+        case 'ceramicVessel': {
+          ctx.fillStyle = '#dcdcdc';
+          ctx.fillRect(0, 0, w, h);
+
+          const cx = w * 0.47 + (mx - 0.5) * 10 * hoverAmt;
+          const cy = h * 0.46 + (my - 0.5) * 10 * hoverAmt;
+          const rx = Math.min(w, h) * 0.25;
+          const ry = rx * (0.9 + r1 * 0.12);
+
+          ctx.save();
+          ctx.filter = 'blur(8px)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+          ctx.beginPath();
+          ctx.ellipse(cx - rx * 0.16, cy + ry * 0.88, rx * 0.35, ry * 0.16, -0.15, 0, Math.PI * 2);
+          ctx.ellipse(cx + rx * 0.38, cy + ry * 0.72, rx * 0.24, ry * 0.14, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          const pts = 96;
+          for (let i = 0; i <= pts; i++) {
+            const a = (i / pts) * Math.PI * 2;
+            const mod = 1
+              + 0.08 * Math.sin(a * 2 + 0.5 + r2 * 2)
+              + 0.05 * Math.cos(a * 3 - t * 1.2)
+              + 0.03 * Math.sin(a * 4 + t * 1.8) * hoverAmt;
+            const px = cx + Math.cos(a) * rx * mod;
+            const py = cy + Math.sin(a) * ry * mod;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+
+          const shellGrad = ctx.createRadialGradient(
+            cx - rx * 0.32,
+            cy - ry * 0.36,
+            rx * 0.08,
+            cx,
+            cy,
+            rx * 1.15
+          );
+          shellGrad.addColorStop(0, '#ffffff');
+          shellGrad.addColorStop(0.52, '#dcd8de');
+          shellGrad.addColorStop(0.86, '#b7b2ba');
+          shellGrad.addColorStop(1, '#98939c');
+          ctx.fillStyle = shellGrad;
+          ctx.fill();
+
+          ctx.clip();
+          const dimpleGrad = ctx.createRadialGradient(
+            cx + rx * 0.04,
+            cy - ry * 0.05,
+            rx * 0.04,
+            cx,
+            cy - ry * 0.04,
+            rx * 0.52
+          );
+          dimpleGrad.addColorStop(0, '#8d8791');
+          dimpleGrad.addColorStop(0.55, '#c9c4cc');
+          dimpleGrad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = dimpleGrad;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy - ry * 0.05, rx * 0.48, ry * 0.36, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(cx - rx * 0.08, cy - ry * 0.08, rx * 0.68, Math.PI * 1.15, Math.PI * 1.62);
+          ctx.stroke();
+
+          ctx.restore();
+
+          const dotX = cx + rx * 1.32 + Math.sin(t * 1.8 + seed) * 3;
+          const dotY = cy + ry * 0.28 + Math.cos(t * 1.5 + seed) * 3;
+          const dotGrad = ctx.createRadialGradient(dotX - 1, dotY - 1, 0.5, dotX, dotY, 4);
+          dotGrad.addColorStop(0, '#ffffff');
+          dotGrad.addColorStop(1, '#7a777d');
+          ctx.fillStyle = dotGrad;
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        }
+
+        case 'nocturneBlur': {
+          ctx.fillStyle = '#181818';
+          ctx.fillRect(0, 0, w, h);
+
+          const lx = w * (0.22 + r1 * 0.14 + (mx - 0.5) * 0.08 * hoverAmt);
+          const ly = h * (0.42 + r2 * 0.16 + (my - 0.5) * 0.08 * hoverAmt);
+          const bloom = ctx.createRadialGradient(lx, ly, w * 0.02, lx, ly, w * 0.48);
+          bloom.addColorStop(0, '#ffffff');
+          bloom.addColorStop(0.28, '#d4d4d4');
+          bloom.addColorStop(0.62, '#4a4a4a');
+          bloom.addColorStop(1, '#181818');
+          ctx.fillStyle = bloom;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.lineCap = 'round';
+          const baseX = w * (0.7 + r3 * 0.1);
+          const baseY = h * 0.64;
+
+          for (let i = 0; i < 26; i++) {
+            const spread = (i - 13) * 0.055;
+            const len = h * (0.24 + ((i + seed) % 5) * 0.045);
+            const sway = Math.sin(t * 1.5 + i * 0.3 + seed) * 5 * hoverAmt;
+            ctx.lineWidth = (i % 3 === 0) ? 2.2 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(baseX + (i - 13) * 4, baseY + 30);
+            ctx.quadraticCurveTo(
+              baseX + Math.sin(spread) * len * 0.6 + sway,
+              baseY - len * 0.5,
+              baseX + Math.sin(spread) * len * 1.25 + sway * 1.5,
+              baseY - Math.cos(spread) * len
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          const pat = ctx.createPattern(grainCanvas, 'repeat');
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.fillRect(0, 0, w, h);
+          }
+          break;
+        }
+
+        case 'metalNetwork': {
+          ctx.fillStyle = '#e5e5e5';
+          ctx.fillRect(0, 0, w, h);
+
+          const nodes = [];
+          const count = 10 + (seed % 5);
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 + t * 0.25 + r1 * 2;
+            const rad = Math.min(w, h) * (0.22 + 0.1 * Math.sin(i * (2.1 + r2) + t));
+            let nx = w * 0.5 + Math.cos(ang) * rad * 1.15;
+            let ny = h * 0.5 + Math.sin(ang) * rad * 0.95;
+            if (isHovered) {
+              nx += (mx * w - nx) * 0.14;
+              ny += (my * h - ny) * 0.14;
+            }
+            nodes.push({ x: nx, y: ny, r: 3.5 + ((i + seed) % 3) * 2 });
+          }
+
+          ctx.strokeStyle = 'rgba(20, 20, 20, 0.22)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+              if (Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y) < w * 0.38) {
+                ctx.beginPath();
+                ctx.moveTo(nodes[i].x, nodes[i].y);
+                ctx.lineTo(nodes[j].x, nodes[j].y);
+                ctx.stroke();
+              }
+            }
+          }
+
+          nodes.forEach((n) => {
+            const g = ctx.createRadialGradient(n.x - n.r * 0.3, n.y - n.r * 0.3, 0.5, n.x, n.y, n.r);
+            g.addColorStop(0, '#ffffff');
+            g.addColorStop(0.5, '#6e6e6e');
+            g.addColorStop(1, '#141414');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          break;
+        }
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * PROCEDURAL MINIMALIST PHOTO GENERATOR FOR SAMPLE DIARY ENTRIES
+     */
+    function generateSeedPhotoDataURL(variant) {
+      const c = document.createElement('canvas');
+      c.width = 960;
+      c.height = 680;
+      const ctx = c.getContext('2d');
+
+      if (variant === 'clinic-blinds') {
+        const bg = ctx.createLinearGradient(0, 0, 960, 680);
+        bg.addColorStop(0, '#f4f3ef');
+        bg.addColorStop(1, '#dcdad3');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 960, 680);
+
+        ctx.save();
+        ctx.translate(480, 340);
+        ctx.rotate(-0.24);
+        for (let y = -520; y < 520; y += 44) {
+          ctx.fillStyle = 'rgba(20, 20, 20, 0.13)';
+          ctx.fillRect(-700, y, 1400, 18);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.fillRect(-700, y + 18, 1400, 10);
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#cfcdc5';
+        ctx.fillRect(610, 0, 22, 680);
+        ctx.fillRect(0, 460, 960, 18);
+      } else if (variant === 'porcelain-cup') {
+        ctx.fillStyle = '#e7e6e2';
+        ctx.fillRect(0, 0, 960, 680);
+
+        ctx.fillStyle = '#dedcd6';
+        ctx.fillRect(0, 430, 960, 250);
+
+        const sh = ctx.createRadialGradient(545, 455, 10, 560, 455, 190);
+        sh.addColorStop(0, 'rgba(20,20,20,0.22)');
+        sh.addColorStop(1, 'rgba(20,20,20,0)');
+        ctx.fillStyle = sh;
+        ctx.beginPath();
+        ctx.ellipse(560, 458, 185, 34, 0.05, 0, Math.PI * 2);
+        ctx.fill();
+
+        const cupGrad = ctx.createLinearGradient(390, 260, 520, 450);
+        cupGrad.addColorStop(0, '#ffffff');
+        cupGrad.addColorStop(0.65, '#f0efeb');
+        cupGrad.addColorStop(1, '#d3d1ca');
+        ctx.fillStyle = cupGrad;
+        ctx.beginPath();
+        ctx.roundRect(395, 265, 128, 188, [6, 6, 26, 26]);
+        ctx.fill();
+
+        ctx.fillStyle = '#e3e1da';
+        ctx.beginPath();
+        ctx.ellipse(459, 267, 64, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#161618';
+        ctx.fillRect(0, 0, 960, 680);
+
+        const glow = ctx.createRadialGradient(480, 390, 30, 480, 390, 440);
+        glow.addColorStop(0, 'rgba(220, 45, 35, 0.25)');
+        glow.addColorStop(1, 'rgba(22, 22, 24, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 960, 680);
+
+        const lights = [
+          { x: 240, y: 360, r: 28, c: 'rgba(255, 65, 50, 0.65)' },
+          { x: 310, y: 375, r: 22, c: 'rgba(255, 65, 50, 0.5)' },
+          { x: 460, y: 340, r: 36, c: 'rgba(255, 80, 60, 0.72)' },
+          { x: 545, y: 345, r: 34, c: 'rgba(255, 80, 60, 0.68)' },
+          { x: 690, y: 380, r: 24, c: 'rgba(255, 195, 110, 0.48)' },
+          { x: 750, y: 365, r: 19, c: 'rgba(255, 70, 55, 0.55)' }
+        ];
+        lights.forEach((l) => {
+          const g = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, l.r);
+          g.addColorStop(0, l.c);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      const pat = ctx.createPattern(grainCanvas, 'repeat');
+      if (pat) {
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, 960, 680);
+      }
+      return c.toDataURL('image/jpeg', 0.86);
+    }
+
+    /**
+     * BUILD 7 REALISTIC THAI SAMPLE POSTS ACROSS NOVEMBER 2026 & OCTOBER 2026
+     */
+    function createInitialThaiPosts() {
+      return [
+        {
+          id: 'post-seed-1',
+          type: 'note',
+          headline: '',
+          body: 'ฝนตกปรอย ๆ ตอนตีหนึ่ง ทำให้เสียงแอร์ในห้องเงียบลงไปถนัดตา บางทีความคิดที่ชัดที่สุดมักโผล่มาตอนที่ทั้งเมืองหลับหมดแล้ว',
+          tags: ['ความคิดกลางคืน', 'ฝนตก'],
+          images: [],
+          createdAt: new Date('2026-11-30T01:15:00+07:00').getTime(),
+          dateLabel: '30 NOV 2026 · 01:15'
+        },
+        {
+          id: 'post-seed-2',
+          type: 'diary',
+          headline: 'บันทึกวันผ่าตัดเล็ก: ความเงียบในห้องพักฟื้นและพี่พยาบาลที่พูดจาใจดีเกินคาด',
+          body: 'ตอนแรกกังวลเรื่องผ่าตัดเล็กมาทั้งสัปดาห์ เพราะกลัวทั้งเข็มกลัวทั้งบรรยากาศเย็น ๆ ของโรงพยาบาล แต่พอถึงเวลาจริงทุกอย่างผ่านไปไวกว่าที่คิดมาก\n\nพี่พยาบาลที่ดูแลเคสอธิบายทุกขั้นตอนด้วยน้ำเสียงใจเย็น คอยถามตลอดว่าเจ็บไหม หนาวหรือเปล่า จนความตึงเครียดหายไปเกือบหมด\n\nหลังทำเสร็จได้นั่งพักมองแสงแดดบ่ายส่องผ่านมู่ลี่สีขาวลงบนพื้นกระเบื้อง เป็นช่วงเวลาสั้น ๆ ที่รู้สึกขอบคุณความธรรมดาของร่างกายตัวเองขึ้นมาเฉย ๆ',
+          tags: ['ผ่าตัดเล็ก', 'บันทึกประจำวัน', 'โรงพยาบาล'],
+          images: [
+            generateSeedPhotoDataURL('clinic-blinds'),
+            generateSeedPhotoDataURL('porcelain-cup')
+          ],
+          createdAt: new Date('2026-11-29T19:40:00+07:00').getTime(),
+          dateLabel: '29 NOV 2026 · 19:40'
+        },
+        {
+          id: 'post-seed-3',
+          type: 'note',
+          headline: '',
+          body: 'ติดอยู่บนถนนเส้นเดิมมา 45 นาที จนจำป้ายทะเบียนรถคันหน้าได้ครบทุกตัวอักษรแล้ว เช้านี้กาแฟเย็นในแก้วละลายกลายเป็นน้ำเปล่าไปเรียบร้อย',
+          tags: ['รถติด', 'กาแฟเช้า'],
+          images: [],
+          createdAt: new Date('2026-11-28T08:50:00+07:00').getTime(),
+          dateLabel: '28 NOV 2026 · 08:50'
+        },
+        {
+          id: 'post-seed-4',
+          type: 'note',
+          headline: '',
+          body: 'อเมริกาโน่คั่วกลางไม่หวานแก้วแรกของวัน ช่วยกู้สติจากเมื่อคืนได้ประมาณ 70% ส่วนอีก 30% ต้องรอให้แดดสาย ๆ ทำงาน',
+          tags: ['กาแฟเช้า'],
+          images: [],
+          createdAt: new Date('2026-11-18T09:20:00+07:00').getTime(),
+          dateLabel: '18 NOV 2026 · 09:20'
+        },
+        {
+          id: 'post-seed-5',
+          type: 'diary',
+          headline: 'สองชั่วโมงบนทางด่วนเย็นวันศุกร์ กับเพลย์ลิสต์เดิมที่วนซ้ำไปสามรอบ',
+          body: 'เย็นวันศุกร์ที่ฝนตั้งเค้าแต่ไม่ยอมตกสักที ไฟท้ายสีแดงยาวเหยียดตั้งแต่ทางขึ้นด่วนจนมองไม่เห็นปลายทาง\n\nพอยอมรับได้ว่ายังไงก็ถึงบ้านช้าแน่ ๆ ความหงุดหงิดก็ค่อย ๆ ลดลง กลายเป็นเวลาว่างบังคับที่ได้นั่งฟังอัลบั้มเก่าจนจบโดยไม่มีแจ้งเตือนอะไรมารบกวน',
+          tags: ['รถติด', 'ความคิดกลางคืน'],
+          images: [
+            generateSeedPhotoDataURL('night-traffic')
+          ],
+          createdAt: new Date('2026-10-25T22:10:00+07:00').getTime(),
+          dateLabel: '25 OCT 2026 · 22:10'
+        },
+        {
+          id: 'post-seed-6',
+          type: 'note',
+          headline: '',
+          body: 'ค้นพบว่าการจดอะไรสั้น ๆ ลงพื้นที่โล่ง ๆ แบบไม่มีตัวเลขยอดไลก์มากดดัน ทำให้กล้าเขียนตรงกับความรู้สึกตัวเองขึ้นเยอะเลย',
+          tags: ['บันทึกประจำวัน', 'ออกแบบ'],
+          images: [],
+          createdAt: new Date('2026-10-14T14:05:00+07:00').getTime(),
+          dateLabel: '14 OCT 2026 · 14:05'
+        },
+        {
+          id: 'post-seed-7',
+          type: 'note',
+          headline: '',
+          body: 'ปิดแจ้งเตือนมือถือหลังสี่ทุ่มมาครบหนึ่งอาทิตย์ นอนหลับลึกขึ้นและตื่นมาหัวโล่งกว่าเดิมอย่างเห็นได้ชัด',
+          tags: ['ความคิดกลางคืน'],
+          images: [],
+          createdAt: new Date('2026-10-04T23:48:00+07:00').getTime(),
+          dateLabel: '04 OCT 2026 · 23:48'
+        }
+      ];
+    }
+
+    /**
+     * APPLICATION STATE, AUTHENTICATION & ARCHIVE FILTERING
+     */
+    const BIO_STORAGE_KEY = 'jacob_about_bio';
+    const DEFAULT_ABOUT_BIO = `สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
+
+    const MONTH_NAMES_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    let allPosts = [];
+    let isAdmin = false;
+    let currentView = 'feed';
+    let selectedYear = null;
+    let selectedMonth = null;
+    let currentTagFilter = null;
+    let currentSearchQuery = '';
+    let activeTileStates = [];
+    let lastMasonryColumnCount = 0;
+
+    // Randomized 2-5 post interval per artwork set (stable during session swaps/resizes)
+    const sessionArtworkGaps = [];
+    function getPostsBeforeArtworkSlot(slot) {
+      while (sessionArtworkGaps.length <= slot) {
+        sessionArtworkGaps.push(Math.floor(Math.random() * 4) + 2);
+      }
+      return sessionArtworkGaps[slot];
+    }
+
+    function getMasonryColumnCount() {
+      if (window.innerWidth >= 1024) return 4;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    /**
+     * FIREBASE FIRESTORE & STORAGE PERSISTENCE LAYER
+     */
+    async function getAllPostsFromDB() {
+      try {
+        const snap = await getDocs(POSTS_COL);
+        const list = [];
+        snap.forEach((docSnap) => {
+          list.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        return list;
+      } catch (err) {
+        console.error('Firestore fetch error:', err);
+        return [];
+      }
+    }
+
+    async function uploadImagesToCloudStorage(postId, imagesArray) {
+      const finalUrls = [];
+      for (let i = 0; i < imagesArray.length; i++) {
+        const item = imagesArray[i];
+        if (typeof item === 'string' && item.startsWith('data:image/')) {
+          try {
+            const fileRef = ref(fbStorage, `diary-images/${postId}/${Date.now()}-${i}.jpg`);
+            await uploadString(fileRef, item, 'data_url');
+            const downloadUrl = await getDownloadURL(fileRef);
+            finalUrls.push(downloadUrl);
+          } catch (uploadErr) {
+            console.warn('Storage upload fallback to inline data URL:', uploadErr);
+            finalUrls.push(item);
+          }
+        } else if (typeof item === 'string') {
+          finalUrls.push(item);
+        }
+      }
+      return finalUrls;
+    }
+
+    async function savePostToDB(post) {
+      const postRef = doc(fbDb, 'posts', post.id);
+      await setDoc(postRef, post);
+    }
+
+    async function deletePostFromDB(postId) {
+      const postRef = doc(fbDb, 'posts', postId);
+      await deleteDoc(postRef);
+    }
+
+    function refreshFeedAndUI() {
+      syncArchiveTriggerLabel();
+      renderTagDirectory();
+      renderMasonryFeed();
+      if (currentView === 'about') {
+        renderAboutView();
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDisplayDate(ts) {
+      const d = new Date(ts);
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const day = String(d.getDate()).padStart(2, '0');
+      const mon = months[d.getMonth()];
+      const year = d.getFullYear();
+      const hr = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      return `${day} ${mon} ${year} · ${hr}:${min}`;
+    }
+
+    function getFilteredPosts() {
+      const q = currentSearchQuery.trim().toLowerCase();
+      return allPosts
+        .filter((post) => {
+          const d = new Date(post.createdAt);
+          if (selectedYear !== null && d.getFullYear() !== selectedYear) return false;
+          if (selectedMonth !== null && d.getMonth() !== selectedMonth) return false;
+          if (currentTagFilter && !(post.tags || []).includes(currentTagFilter)) return false;
+          if (q) {
+            const inHeadline = (post.headline || '').toLowerCase().includes(q);
+            const inBody = (post.body || '').toLowerCase().includes(q);
+            const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(q));
+            if (!inHeadline && !inBody && !inTags) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.createdAt - a.createdAt);
+    }
+
+    async function handleAuthToggleClick() {
+      if (isAdmin) {
+        try {
+          await signOut(fbAuth);
+          showToast('Logged out (Visitor mode)');
+        } catch (err) {
+          showToast('Logout failed');
+        }
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+      const modal = document.getElementById('login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('login-username').focus(), 40);
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error-msg');
+      const submitBtn = document.getElementById('login-submit-btn');
+
+      errEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in...';
+
+      try {
+        await signInWithEmailAndPassword(fbAuth, email, pass);
+        closeLoginModal();
+        toggleSearchDrawer(false);
+        showToast('Signed in as Admin');
+      } catch (err) {
+        errEl.textContent = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง (หรือยังไม่ได้เปิด Email/Password ใน Firebase)';
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Login →';
+      }
+    }
+
+    /**
+     * VIEW SWITCHER ('feed' vs 'about') & ABOUT BIO EDITOR
+     */
+    function switchView(viewName) {
+      currentView = viewName;
+      closeArchiveDropdowns();
+
+      const feedView = document.getElementById('view-feed');
+      const aboutView = document.getElementById('view-about');
+      const feedBtns = document.querySelectorAll('[data-nav="feed"]');
+      const aboutBtns = document.querySelectorAll('[data-nav="about"]');
+
+      if (viewName === 'about') {
+        feedView.classList.add('hidden');
+        aboutView.classList.remove('hidden');
+        document.body.classList.remove('bg-[#eeeeed]');
+        document.body.classList.add('bg-[#ffffff]');
+        feedBtns.forEach((b) => b.classList.remove('active'));
+        aboutBtns.forEach((b) => b.classList.add('active'));
+        renderAboutView();
+      } else {
+        aboutView.classList.add('hidden');
+        feedView.classList.remove('hidden');
+        document.body.classList.remove('bg-[#ffffff]');
+        document.body.classList.add('bg-[#eeeeed]');
+        aboutBtns.forEach((b) => b.classList.remove('active'));
+        feedBtns.forEach((b) => b.classList.add('active'));
+        resizeCanvases();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateScrollPercentage();
+    }
+
+    function renderAboutView() {
+      const savedBio = localStorage.getItem(BIO_STORAGE_KEY) || DEFAULT_ABOUT_BIO;
+      const displayEl = document.getElementById('about-bio-display');
+      const textareaEl = document.getElementById('about-bio-textarea');
+      if (displayEl) displayEl.textContent = savedBio;
+      if (textareaEl) textareaEl.value = savedBio;
+    }
+
+    function toggleAboutBioEditor(forceOpen) {
+      if (!isAdmin && forceOpen !== false) return;
+      const displayEl = document.getElementById('about-bio-display');
+      const editorEl = document.getElementById('about-bio-editor');
+      const actionsEl = document.getElementById('about-admin-actions');
+      if (!displayEl || !editorEl) return;
+      const isCurrentlyHidden = editorEl.classList.contains('hidden');
+      const openIt = typeof forceOpen === 'boolean' ? forceOpen : isCurrentlyHidden;
+
+      if (openIt) {
+        const savedBio = localStorage.getItem(BIO_STORAGE_KEY) || DEFAULT_ABOUT_BIO;
+        document.getElementById('about-bio-textarea').value = savedBio;
+        displayEl.classList.add('hidden');
+        if (actionsEl) actionsEl.classList.add('hidden');
+        editorEl.classList.remove('hidden');
+        setTimeout(() => document.getElementById('about-bio-textarea').focus(), 30);
+      } else {
+        editorEl.classList.add('hidden');
+        displayEl.classList.remove('hidden');
+        if (actionsEl && isAdmin) actionsEl.classList.remove('hidden');
+      }
+    }
+
+    function saveAboutBio() {
+      if (!isAdmin) return;
+      const updated = document.getElementById('about-bio-textarea').value.trim();
+      const finalText = updated || DEFAULT_ABOUT_BIO;
+      localStorage.setItem(BIO_STORAGE_KEY, finalText);
+      saveCloudPreferences();
+      toggleAboutBioEditor(false);
+      renderAboutView();
+      showToast('About biography updated');
+    }
+
+    /**
+     * COLUMN 3 YEAR & MONTH ARCHIVE FILTER DROPDOWN
+     */
+    function toggleArchiveDropdown() {
+      const dd = document.getElementById('archive-dropdown');
+      const willOpen = dd.classList.contains('hidden');
+      closeArchiveDropdowns();
+      if (willOpen) {
+        renderArchiveDropdownOptions();
+        dd.classList.remove('hidden');
+      }
+    }
+
+    function toggleArchiveDropdownMobile() {
+      const dd = document.getElementById('archive-dropdown-mobile');
+      const willOpen = dd.classList.contains('hidden');
+      closeArchiveDropdowns();
+      if (willOpen) {
+        renderArchiveDropdownOptions();
+        dd.classList.remove('hidden');
+      }
+    }
+
+    function closeArchiveDropdowns() {
+      document.getElementById('archive-dropdown').classList.add('hidden');
+      document.getElementById('archive-dropdown-mobile').classList.add('hidden');
+    }
+
+    function renderArchiveDropdownOptions() {
+      const yearSet = new Set([2026]);
+      allPosts.forEach((p) => yearSet.add(new Date(p.createdAt).getFullYear()));
+      const years = Array.from(yearSet).sort((a, b) => b - a);
+
+      const monthCounts = new Array(12).fill(0);
+      allPosts.forEach((p) => {
+        const d = new Date(p.createdAt);
+        if (selectedYear === null || d.getFullYear() === selectedYear) {
+          monthCounts[d.getMonth()]++;
+        }
+      });
+
+      ['archive-year-list', 'archive-year-list-mobile'].forEach((elId) => {
+        const container = document.getElementById(elId);
+        container.innerHTML = '';
+
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = `tag-chip ${selectedYear === null ? 'active' : ''}`;
+        allBtn.textContent = 'All';
+        allBtn.onclick = () => {
+          selectedYear = null;
+          if (currentView !== 'feed') switchView('feed');
+          renderArchiveDropdownOptions();
+          refreshFeedAndUI();
+        };
+        container.appendChild(allBtn);
+
+        years.forEach((yr) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tag-chip ${selectedYear === yr ? 'active' : ''}`;
+          btn.textContent = String(yr);
+          btn.onclick = () => {
+            selectedYear = selectedYear === yr ? null : yr;
+            if (currentView !== 'feed') switchView('feed');
+            renderArchiveDropdownOptions();
+            refreshFeedAndUI();
+          };
+          container.appendChild(btn);
+        });
+      });
+
+      ['archive-month-list', 'archive-month-list-mobile'].forEach((elId) => {
+        const container = document.getElementById(elId);
+        container.innerHTML = '';
+
+        const allM = document.createElement('button');
+        allM.type = 'button';
+        allM.className = `tag-chip justify-center ${selectedMonth === null ? 'active' : ''}`;
+        allM.textContent = 'All';
+        allM.onclick = () => {
+          selectedMonth = null;
+          if (currentView !== 'feed') switchView('feed');
+          renderArchiveDropdownOptions();
+          refreshFeedAndUI();
+        };
+        container.appendChild(allM);
+
+        MONTH_NAMES_SHORT.forEach((mName, mIdx) => {
+          const count = monthCounts[mIdx];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = selectedMonth === mIdx;
+          btn.className = `tag-chip justify-between ${isActive ? 'active' : ''} ${count === 0 && !isActive ? 'opacity-45' : ''}`;
+          btn.innerHTML = `<span>${mName}</span><span class="text-[#666664]">(${count})</span>`;
+          btn.onclick = () => {
+            selectedMonth = selectedMonth === mIdx ? null : mIdx;
+            if (currentView !== 'feed') switchView('feed');
+            renderArchiveDropdownOptions();
+            refreshFeedAndUI();
+          };
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    function syncArchiveTriggerLabel() {
+      const triggers = document.querySelectorAll('[data-archive-trigger]');
+      const labels = document.querySelectorAll('[data-archive-label]');
+
+      if (selectedYear === null && selectedMonth === null) {
+        labels.forEach((el) => { el.textContent = 'archive: all'; });
+        triggers.forEach((el) => el.classList.remove('active'));
+      } else {
+        const yPart = selectedYear !== null ? String(selectedYear) : 'all';
+        const mPart = selectedMonth !== null ? MONTH_NAMES_SHORT[selectedMonth].toLowerCase() : 'all';
+        const text = `${yPart} / ${mPart}`;
+        labels.forEach((el) => { el.textContent = text; });
+        triggers.forEach((el) => el.classList.add('active'));
+      }
+    }
+
+    function resetArchiveFilter() {
+      selectedYear = null;
+      selectedMonth = null;
+      renderArchiveDropdownOptions();
+      refreshFeedAndUI();
+    }
+
+    document.addEventListener('click', (e) => {
+      const ddDesktop = document.getElementById('archive-dropdown');
+      const ddMobile = document.getElementById('archive-dropdown-mobile');
+      const clickedTrigger = Boolean(e.target.closest('[data-archive-trigger]'));
+      const clickedInsideDropdown =
+        (ddDesktop && ddDesktop.contains(e.target)) ||
+        (ddMobile && ddMobile.contains(e.target));
+
+      if (!clickedTrigger && !clickedInsideDropdown) {
+        closeArchiveDropdowns();
+      }
+    });
+
+    /**
+     * HIDDEN SEARCH & TAG DIRECTORY DRAWER ('=')
+     */
+    function toggleSearchDrawer(forceState) {
+      const drawer = document.getElementById('search-drawer');
+      const isHidden = drawer.classList.contains('hidden');
+      const openDrawer = typeof forceState === 'boolean' ? forceState : isHidden;
+
+      closeArchiveDropdowns();
+
+      if (openDrawer) {
+        renderTagDirectory();
+        document.getElementById('drawer-match-count').textContent = getFilteredPosts().length;
+        drawer.classList.remove('hidden');
+        setTimeout(() => document.getElementById('search-input').focus(), 40);
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function clearSearchInput() {
+      currentSearchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-clear-x').classList.add('hidden');
+      refreshFeedAndUI();
+    }
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      currentSearchQuery = e.target.value;
+      const clearBtn = document.getElementById('search-clear-x');
+      if (currentSearchQuery.trim()) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+      if (currentView !== 'feed') switchView('feed');
+      refreshFeedAndUI();
+    });
+
+    function renderTagDirectory() {
+      const list = document.getElementById('tag-directory-list');
+      list.innerHTML = '';
+
+      const tagCounts = new Map();
+      allPosts.forEach((p) => {
+        (p.tags || []).forEach((t) => {
+          tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+        });
+      });
+
+      const sortedTags = Array.from(tagCounts.entries()).sort((a, b) => b[1] - a[1]);
+      sortedTags.forEach(([tag, count]) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        const isActive = currentTagFilter === tag;
+        chip.className = `tag-chip ${isActive ? 'active' : ''}`;
+        chip.innerHTML = `<span>#${escapeHTML(tag)}</span><span class="text-[#666664]">(${count})</span>`;
+        chip.onclick = () => {
+          currentTagFilter = isActive ? null : tag;
+          if (currentView !== 'feed') switchView('feed');
+          refreshFeedAndUI();
+        };
+        list.appendChild(chip);
+      });
+    }
+
+    /**
+     * 4-COLUMN STAGGERED MASONRY FEED (2-5 POST CARDS : 1 SEEDED ARTWORK)
+     */
+    function renderMasonryFeed() {
+      const container = document.getElementById('masonry-container');
+      const emptyState = document.getElementById('empty-feed-state');
+      const filtered = getFilteredPosts();
+
+      document.getElementById('drawer-match-count').textContent = filtered.length;
+
+      const activeBar = document.getElementById('active-filter-bar');
+      const drawerClearBtn = document.getElementById('drawer-clear-filters-btn');
+      const hasAnyFilter = Boolean(
+        selectedYear !== null || selectedMonth !== null || currentTagFilter || currentSearchQuery.trim()
+      );
+
+      if (hasAnyFilter) {
+        const parts = [];
+        if (selectedYear !== null || selectedMonth !== null) {
+          const yText = selectedYear !== null ? selectedYear : 'All Years';
+          const mText = selectedMonth !== null ? MONTH_NAMES_SHORT[selectedMonth] : 'All Months';
+          parts.push(`Archive: ${yText} / ${mText}`);
+        }
+        if (currentTagFilter) parts.push(`Tag: #${currentTagFilter}`);
+        if (currentSearchQuery.trim()) parts.push(`Search: "${currentSearchQuery.trim()}"`);
+        document.getElementById('active-filter-summary').textContent = `${parts.join('  ·  ')} (${filtered.length})`;
+        activeBar.classList.remove('hidden');
+        drawerClearBtn.classList.remove('hidden');
+      } else {
+        activeBar.classList.add('hidden');
+        drawerClearBtn.classList.add('hidden');
+      }
+
+      container.innerHTML = '';
+      activeTileStates = [];
+
+      if (filtered.length === 0) {
+        if (emptyState) emptyState.classList.remove('hidden');
+        updateScrollPercentage();
+        return;
+      }
+      if (emptyState) emptyState.classList.add('hidden');
+
+      const colCount = getMasonryColumnCount();
+      lastMasonryColumnCount = colCount;
+      const columns = [];
+      for (let i = 0; i < colCount; i++) {
+        const col = document.createElement('div');
+        col.className = 'flex flex-col gap-[18px] min-w-0';
+        container.appendChild(col);
+        columns.push(col);
+      }
+
+      const stream = [];
+      let artworkSlotCount = 0;
+      let postsSinceArtwork = 0;
+      let targetGap = getPostsBeforeArtworkSlot(artworkSlotCount);
+
+      filtered.forEach((post) => {
+        stream.push({ kind: 'post', data: post });
+        postsSinceArtwork++;
+
+        if (postsSinceArtwork >= targetGap) {
+          stream.push({
+            kind: 'artwork',
+            slot: artworkSlotCount
+          });
+          artworkSlotCount++;
+          postsSinceArtwork = 0;
+          targetGap = getPostsBeforeArtworkSlot(artworkSlotCount);
+        }
+      });
+
+      const slotAssignments = computeReorganizedSlotAssignments(artworkSlotCount);
+
+      stream.forEach((entry, idx) => {
+        const targetCol = columns[idx % colCount];
+        if (entry.kind === 'post') {
+          targetCol.appendChild(createPostCardElement(entry.data));
+        } else {
+          const plan = slotAssignments[entry.slot];
+          targetCol.appendChild(createArtworkCardElement(plan));
+        }
+      });
+
+      resizeCanvases();
+      updateScrollPercentage();
+    }
+
+    function createPostCardElement(post) {
+      const isDiary = post.type === 'diary';
+      const hasImages = Array.isArray(post.images) && post.images.length > 0;
+      const card = document.createElement('article');
+      card.className = `${isDiary ? 'diary-card' : 'post-card'} p-4 sm:p-5 cursor-pointer flex flex-col gap-3.5`;
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+
+      const previewBody = isDiary && post.body.length > 190
+        ? `${post.body.slice(0, 190).trim()}…`
+        : post.body;
+
+      const tagsHTML = (post.tags || [])
+        .map(
+          (t) => `<button type="button" data-tag="${escapeHTML(t)}" class="tag-chip ${currentTagFilter === t ? 'active' : ''}">#${escapeHTML(t)}</button>`
+        )
+        .join('');
+
+      const thumbHTML = hasImages
+        ? `<div class="pt-0.5">
+             <div class="relative aspect-[16/10] w-full overflow-hidden border border-[#d6d6d4] bg-[#eeeeed]">
+               <img src="${post.images[0]}" alt="" class="w-full h-full object-cover block" />
+               ${post.images.length > 1 ? `<span class="absolute bottom-1.5 right-1.5 bg-[#141414] text-[#ffffff] font-mono text-[10px] px-1.5 py-0.5">+${post.images.length - 1}</span>` : ''}
+             </div>
+           </div>`
+        : '';
+
+      const adminEditBtnHTML = isAdmin
+        ? `<button type="button" data-action="edit-post" class="px-1.5 py-0.2 border border-[#d6d6d4] hover:border-[#141414] bg-[#ffffff] select-box-hover text-[#141414] uppercase">edit</button>`
+        : '';
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#666664]">
+          <span class="truncate">${escapeHTML(post.dateLabel)}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${adminEditBtnHTML}
+            <span class="px-1.5 py-0.2 ${isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414] font-medium' : 'bg-[#eeeeed] text-[#141414]'} uppercase">
+              ${isDiary ? 'DIARY' : 'NOTE'}
+            </span>
+          </div>
+        </div>
+
+        ${post.headline ? `<h3 class="font-thai text-[16.5px] font-bold leading-[1.4] tracking-[-0.01em] text-[#141414]">${escapeHTML(post.headline)}</h3>` : ''}
+
+        <p class="font-thai text-[14px] leading-[1.75] text-[#141414] whitespace-pre-line">${escapeHTML(previewBody)}</p>
+
+        ${thumbHTML}
+
+        <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">${tagsHTML}</div>
+          ${isDiary ? `<span class="font-mono text-[10.5px] text-[#666664] ml-auto">Read →</span>` : ''}
+        </div>
+      `;
+
+      const editBtn = card.querySelector('[data-action="edit-post"]');
+      if (editBtn) {
+        editBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openComposerModal(post.id);
+        });
+      }
+
+      card.querySelectorAll('[data-tag]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const tag = btn.getAttribute('data-tag');
+          currentTagFilter = currentTagFilter === tag ? null : tag;
+          refreshFeedAndUI();
+        });
+      });
+
+      card.addEventListener('click', () => openReaderModal(post.id));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openReaderModal(post.id);
+        }
+      });
+
+      return card;
+    }
+
+    function createArtworkCardElement(plan) {
+      const { slot, artwork: art, seed, customSolidColor, totalUsedAsReplacement } = plan;
+      const isExternal = art.source === 'external';
+      const isSolid = art.source === 'solid';
+      const effectiveBg = isSolid && customSolidColor ? customSolidColor : art.bg;
+
+      const tile = document.createElement('article');
+      tile.className = `masonry-tile group relative ${art.widthClass} cursor-pointer overflow-hidden select-none border border-[#d6d6d4] hover:border-[#141414] transition-colors`;
+      tile.style.aspectRatio = art.aspect;
+      tile.style.backgroundColor = effectiveBg;
+      tile.setAttribute('tabindex', '0');
+      tile.setAttribute('role', 'button');
+      tile.setAttribute('aria-label', `${art.title} artwork`);
+
+      const seedLabel = String(seed + 1).padStart(2, '0');
+      const countTag = totalUsedAsReplacement > 0 ? ` · ${totalUsedAsReplacement}×` : '';
+
+      const adminSwapControlsHTML = isAdmin
+        ? `<div class="tile-swap-btn absolute top-2 right-2 z-10 flex items-center gap-1">
+             ${isSolid ? `<button type="button" data-action="edit-color" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="แก้ไขสี Solid Color (Admin)">color</button>` : ''}
+             <button type="button" data-action="swap-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="เปลี่ยนรูปและจัดเรียง Seed ใหม่ (Admin)">↻ swap</button>
+           </div>`
+        : '';
+
+      tile.innerHTML = `
+        <canvas class="w-full h-full block ${isExternal ? 'hidden' : ''}"></canvas>
+        ${isExternal ? `<img src="${escapeHTML(art.imageUrl)}" alt="${escapeHTML(art.title)}" loading="lazy" class="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.02]" />` : ''}
+        ${adminSwapControlsHTML}
+        <div class="tile-caption absolute bottom-2 left-2 bg-[#ffffff]/92 border border-[#141414] text-[#141414] px-1.5 py-0.5 text-[10px] font-mono pointer-events-none max-w-[88%] truncate">
+          ${escapeHTML(art.category.toUpperCase())} // ${escapeHTML(art.title)} #${seedLabel}${countTag}
+        </div>
+      `;
+
+      const swapBtn = tile.querySelector('[data-action="swap-art"]');
+      if (swapBtn) {
+        swapBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          replaceSlotArtwork(slot);
+        });
+      }
+
+      const colorBtn = tile.querySelector('[data-action="edit-color"]');
+      if (colorBtn) {
+        colorBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openArtworkModal(art.id, seed, slot);
+        });
+      }
+
+      const canvas = tile.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      const state = {
+        canvas,
+        ctx,
+        mode: isExternal ? (art.fallbackMode || 'rootStructure') : art.mode,
+        seed,
+        customSolidColor,
+        isExternalActive: isExternal,
+        mouse: { x: 0.5, y: 0.5 },
+        isHovered: false,
+        logicalW: 0,
+        logicalH: 0
+      };
+
+      if (isExternal) {
+        const imgEl = tile.querySelector('img');
+        imgEl.addEventListener('error', () => {
+          imgEl.classList.add('hidden');
+          canvas.classList.remove('hidden');
+          state.isExternalActive = false;
+          resizeCanvases();
+        });
+      }
+
+      tile.addEventListener('pointerenter', () => { state.isHovered = true; });
+      tile.addEventListener('pointerleave', () => {
+        state.isHovered = false;
+        state.mouse = { x: 0.5, y: 0.5 };
+      });
+      tile.addEventListener('pointermove', (e) => {
+        const rect = tile.getBoundingClientRect();
+        state.mouse.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        state.mouse.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      });
+
+      tile.addEventListener('click', () => openArtworkModal(art.id, seed, slot));
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openArtworkModal(art.id, seed, slot);
+        }
+      });
+
+      activeTileStates.push(state);
+      return tile;
+    }
+
+    /**
+     * VISITOR VS. ADMIN UI SYNC
+     */
+    function syncAuthUI() {
+      const postBtns = document.querySelectorAll('[data-admin-post-btn]');
+      const drawerAuthBtn = document.getElementById('drawer-auth-btn');
+      const readerAdminActions = document.getElementById('reader-admin-actions');
+      const aboutAdminActions = document.getElementById('about-admin-actions');
+      const adminThemeCustomizer = document.getElementById('admin-theme-customizer');
+      const artModalAdminControls = document.getElementById('art-modal-admin-controls');
+      const artUsageBadge = document.getElementById('art-usage-badge');
+
+      if (isAdmin) {
+        postBtns.forEach((btn) => btn.classList.remove('hidden'));
+        if (drawerAuthBtn) drawerAuthBtn.textContent = 'logout (admin)';
+        if (readerAdminActions) readerAdminActions.classList.remove('hidden');
+        if (aboutAdminActions) aboutAdminActions.classList.remove('hidden');
+        if (adminThemeCustomizer) adminThemeCustomizer.classList.remove('hidden');
+        if (artModalAdminControls) {
+          artModalAdminControls.classList.remove('hidden');
+          artModalAdminControls.classList.add('flex');
+        }
+        if (artUsageBadge) artUsageBadge.classList.remove('hidden');
+        applySelectBoxTheme(false);
+      } else {
+        postBtns.forEach((btn) => btn.classList.add('hidden'));
+        if (drawerAuthBtn) drawerAuthBtn.textContent = 'Login';
+        if (readerAdminActions) readerAdminActions.classList.add('hidden');
+        if (aboutAdminActions) aboutAdminActions.classList.add('hidden');
+        if (adminThemeCustomizer) adminThemeCustomizer.classList.add('hidden');
+        if (artModalAdminControls) {
+          artModalAdminControls.classList.add('hidden');
+          artModalAdminControls.classList.remove('flex');
+        }
+        if (artUsageBadge) artUsageBadge.classList.add('hidden');
+        const solidPanel = document.getElementById('art-solid-editor-panel');
+        const catalogPanel = document.getElementById('art-catalog-panel');
+        if (solidPanel) solidPanel.classList.add('hidden');
+        if (catalogPanel) catalogPanel.classList.add('hidden');
+        toggleAboutBioEditor(false);
+      }
+
+      if (allPosts.length > 0) {
+        renderMasonryFeed();
+      }
+    }
+
+    function resetAllFilters() {
+      selectedYear = null;
+      selectedMonth = null;
+      currentTagFilter = null;
+      currentSearchQuery = '';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      document.getElementById('search-clear-x').classList.add('hidden');
+      closeArchiveDropdowns();
+      if (currentView !== 'feed') {
+        switchView('feed');
+      }
+      refreshFeedAndUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * NEWS-STYLE POST READER MODAL & PHOTO ZOOM LIGHTBOX
+     */
+    let activeReaderPostId = null;
+    let pendingDeleteConfirm = false;
+
+    function openReaderModal(postId) {
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post) return;
+      activeReaderPostId = postId;
+      pendingDeleteConfirm = false;
+
+      const isDiary = post.type === 'diary';
+      const badgeEl = document.getElementById('reader-badge');
+      badgeEl.textContent = isDiary ? 'DIARY' : 'NOTE';
+      badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414]' : 'bg-[#eeeeed] text-[#141414]'
+        }`;
+
+      document.getElementById('reader-date').textContent = post.dateLabel;
+
+      const headlineEl = document.getElementById('reader-headline');
+      if (post.headline) {
+        headlineEl.textContent = post.headline;
+        headlineEl.classList.remove('hidden');
+      } else {
+        headlineEl.classList.add('hidden');
+      }
+
+      document.getElementById('reader-body').textContent = post.body;
+
+      const photosGrid = document.getElementById('reader-photos-grid');
+      photosGrid.innerHTML = '';
+      if (Array.isArray(post.images) && post.images.length > 0) {
+        photosGrid.classList.remove('hidden');
+        post.images.forEach((src, i) => {
+          const fig = document.createElement('figure');
+          fig.className = 'border border-[#d6d6d4] bg-[#eeeeed] overflow-hidden cursor-zoom-in';
+          fig.innerHTML = `<img src="${src}" alt="Attachment ${i + 1}" class="w-full h-auto object-cover block" />`;
+          fig.onclick = () => openPhotoZoom(src);
+          photosGrid.appendChild(fig);
+        });
+      } else {
+        photosGrid.classList.add('hidden');
+      }
+
+      const tagsWrap = document.getElementById('reader-tags');
+      tagsWrap.innerHTML = '';
+      (post.tags || []).forEach((t) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tag-chip ${currentTagFilter === t ? 'active' : ''}`;
+        btn.textContent = `#${t}`;
+        btn.onclick = () => {
+          currentTagFilter = t;
+          closeReaderModal();
+          if (currentView !== 'feed') switchView('feed');
+          refreshFeedAndUI();
+        };
+        tagsWrap.appendChild(btn);
+      });
+
+      const delBtn = document.getElementById('reader-delete-btn');
+      delBtn.disabled = false;
+      delBtn.textContent = 'Delete post';
+      delBtn.className = 'font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600';
+
+      const adminActionsWrap = document.getElementById('reader-admin-actions');
+      if (isAdmin) adminActionsWrap.classList.remove('hidden');
+      else adminActionsWrap.classList.add('hidden');
+
+      const modal = document.getElementById('reader-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function handleReaderEditClick() {
+      if (!isAdmin || !activeReaderPostId) return;
+      const postIdToEdit = activeReaderPostId;
+      closeReaderModal();
+      openComposerModal(postIdToEdit);
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById('reader-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeReaderPostId = null;
+      pendingDeleteConfirm = false;
+    }
+
+    function stepReaderPost(dir) {
+      const list = getFilteredPosts();
+      if (list.length === 0) return;
+      const curIdx = list.findIndex((p) => p.id === activeReaderPostId);
+      const nextIdx = curIdx === -1 ? 0 : (curIdx + dir + list.length) % list.length;
+      openReaderModal(list[nextIdx].id);
+    }
+
+    async function handleReaderDeleteClick() {
+      if (!isAdmin || !activeReaderPostId) return;
+      const delBtn = document.getElementById('reader-delete-btn');
+      if (!pendingDeleteConfirm) {
+        pendingDeleteConfirm = true;
+        delBtn.textContent = 'Confirm delete?';
+        delBtn.className = 'font-mono text-[11px] px-2.5 py-1 border border-red-600 bg-red-600 text-[#ffffff]';
+        return;
+      }
+
+      const idToDelete = activeReaderPostId;
+      try {
+        delBtn.disabled = true;
+        delBtn.textContent = 'Deleting...';
+        await deletePostFromDB(idToDelete);
+        allPosts = allPosts.filter((p) => p.id !== idToDelete);
+        closeReaderModal();
+        refreshFeedAndUI();
+        showToast('Post deleted');
+      } catch (err) {
+        delBtn.disabled = false;
+        delBtn.textContent = 'Delete post';
+        showToast('Delete failed: check Firestore rules');
+      }
+    }
+
+    function openPhotoZoom(src) {
+      document.getElementById('photo-zoom-img').src = src;
+      const modal = document.getElementById('photo-zoom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePhotoZoom() {
+      const modal = document.getElementById('photo-zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * INTERACTIVE ARTWORK MODAL + CATALOG REPLACEMENT DRAWER
+     */
+    let activeArtworkIdx = 0;
+    let activeArtworkSeed = 0;
+    let activeArtworkSlot = 0;
+    let artMouse = { x: 0.5, y: 0.5 };
+    let artHovered = false;
+    const artCanvas = document.getElementById('art-canvas');
+    const artCtx = artCanvas.getContext('2d');
+
+    artCanvas.addEventListener('pointerenter', () => { artHovered = true; });
+    artCanvas.addEventListener('pointerleave', () => {
+      artHovered = false;
+      artMouse = { x: 0.5, y: 0.5 };
+    });
+    artCanvas.addEventListener('pointermove', (e) => {
+      const rect = artCanvas.getBoundingClientRect();
+      artMouse.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      artMouse.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    });
+
+    function openArtworkModal(artId, seed = 0, slot = 0) {
+      const idx = ARTWORK_CATALOG.findIndex((a) => a.id === artId);
+      if (idx === -1) return;
+      activeArtworkIdx = idx;
+      activeArtworkSeed = seed;
+      activeArtworkSlot = slot;
+      document.getElementById('art-catalog-panel').classList.add('hidden');
+      syncArtworkModalUI();
+      const modal = document.getElementById('artwork-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      resizeArtworkModalCanvas();
+    }
+
+    function closeArtworkModal() {
+      const modal = document.getElementById('artwork-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function swapActiveModalArtwork() {
+      replaceSlotArtwork(activeArtworkSlot);
+    }
+
+    function toggleArtworkCatalogDrawer() {
+      if (!isAdmin) return;
+      const panel = document.getElementById('art-catalog-panel');
+      const willOpen = panel.classList.contains('hidden');
+      if (willOpen) {
+        renderArtworkCatalogGrid();
+        panel.classList.remove('hidden');
+      } else {
+        panel.classList.add('hidden');
+      }
+    }
+
+    function renderArtworkCatalogGrid() {
+      const grid = document.getElementById('art-catalog-grid');
+      grid.innerHTML = '';
+      const currentArt = ARTWORK_CATALOG[activeArtworkIdx];
+
+      ARTWORK_CATALOG.forEach((item) => {
+        const isCurrent = currentArt && currentArt.id === item.id;
+        const usedCount = artworkReplacementCounts[item.id] || 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 ${isCurrent
+            ? 'select-box-fill border-[#141414] text-[#141414] font-medium'
+            : 'bg-[#ffffff] border-[#d6d6d4] hover:border-[#141414] text-[#141414]'
+          }`;
+
+        const swatchDot = item.source === 'solid'
+          ? `<span class="w-2.5 h-2.5 inline-block border border-[#141414]/40 mr-1" style="background-color: ${item.solidColor}"></span>`
+          : '';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
+            <span class="inline-flex items-center">${swatchDot}${item.index} · ${escapeHTML(item.category.toUpperCase())}</span>
+            <span class="px-1 bg-[#eeeeed] text-[#141414]">${usedCount}×</span>
+          </div>
+          <div class="text-[12px] font-semibold leading-snug line-clamp-1">${escapeHTML(item.title)}</div>
+        `;
+
+        btn.onclick = () => {
+          replaceSlotArtwork(activeArtworkSlot, item.id);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSolidPaletteSwatches(activeHex) {
+      const grid = document.getElementById('art-solid-swatches');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      SOLID_PASTEL_PALETTE.forEach((swatch) => {
+        const isSelected = swatch.hex.toLowerCase() === String(activeHex || '').toLowerCase();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-2 border text-left transition-colors flex items-center gap-2 bg-[#ffffff] ${isSelected ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+          }`;
+        btn.innerHTML = `
+          <span class="w-4 h-4 shrink-0 border border-[#141414]/35" style="background-color: ${swatch.hex}"></span>
+          <span class="font-mono text-[10px] truncate">${swatch.name}</span>
+        `;
+        btn.onclick = () => applySlotSolidColor(activeArtworkSlot, swatch.hex, swatch.name);
+        grid.appendChild(btn);
+      });
+    }
+
+    function stepArtworkModal(dir) {
+      activeArtworkIdx = (activeArtworkIdx + dir + ARTWORK_CATALOG.length) % ARTWORK_CATALOG.length;
+      activeArtworkSeed = Math.max(0, activeArtworkSeed + dir);
+      syncArtworkModalUI();
+      if (isAdmin && !document.getElementById('art-catalog-panel').classList.contains('hidden')) {
+        renderArtworkCatalogGrid();
+      }
+    }
+
+    function syncArtworkModalUI() {
+      const art = ARTWORK_CATALOG[activeArtworkIdx];
+      const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
+      const usedCount = artworkReplacementCounts[art.id] || 0;
+      const isExternal = art.source === 'external';
+      const isSolid = art.source === 'solid';
+      const activeSolidHex = isSolid
+        ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
+        : null;
+
+      document.getElementById('art-index').textContent = art.index;
+      document.getElementById('art-title').textContent = art.title;
+      document.getElementById('art-seed-badge').textContent = `· SEED #${String(activeArtworkSeed + 1).padStart(2, '0')}`;
+      document.getElementById('art-tag').textContent = isSolid && activeSolidHex
+        ? `Solid / Muted Tone (${activeSolidHex.toUpperCase()})`
+        : art.tag;
+      document.getElementById('art-heading').textContent = art.title;
+      document.getElementById('art-desc').textContent = art.desc;
+      document.getElementById('art-usage-badge').textContent = `swapped in: ${usedCount}×`;
+      document.getElementById('art-canvas-wrap').style.backgroundColor = activeSolidHex || art.bg;
+
+      const solidEditorPanel = document.getElementById('art-solid-editor-panel');
+      if (isAdmin && isSolid) {
+        solidEditorPanel.classList.remove('hidden');
+        document.getElementById('art-solid-current-hex').textContent = activeSolidHex.toUpperCase();
+        document.getElementById('art-solid-custom-picker').value = activeSolidHex;
+        renderSolidPaletteSwatches(activeSolidHex);
+      } else {
+        solidEditorPanel.classList.add('hidden');
+      }
+
+      const extImg = document.getElementById('art-external-img');
+      if (isExternal) {
+        artCanvas.classList.add('hidden');
+        extImg.src = art.imageUrl;
+        extImg.alt = art.title;
+        extImg.classList.remove('hidden');
+        extImg.onerror = () => {
+          extImg.classList.add('hidden');
+          artCanvas.classList.remove('hidden');
+          resizeArtworkModalCanvas();
+        };
+        document.getElementById('art-hint-text').textContent = 'Open-source archive · Public Domain';
+      } else {
+        extImg.classList.add('hidden');
+        artCanvas.classList.remove('hidden');
+        document.getElementById('art-hint-text').textContent = isSolid
+          ? 'Matte pastel / charcoal color field'
+          : 'Move cursor over canvas to interact';
+        resizeArtworkModalCanvas();
+      }
+    }
+
+    /**
+     * DIRECT WEB POST COMPOSER & EDITOR ('+ post' — ADMIN ONLY)
+     */
+    let composerFormat = 'note';
+    let composerUploadedImages = [];
+    let editingPostId = null;
+
+    function openComposerModal(postIdToEdit = null) {
+      if (!isAdmin) {
+        openLoginModal();
+        return;
+      }
+
+      const titleEl = document.getElementById('composer-modal-title');
+      const submitBtn = document.getElementById('composer-submit-btn');
+      const existingPost = postIdToEdit ? allPosts.find((p) => p.id === postIdToEdit) : null;
+
+      document.getElementById('composer-form').reset();
+
+      if (existingPost) {
+        editingPostId = existingPost.id;
+        titleEl.textContent = `EDIT ENTRY // ${existingPost.dateLabel}`;
+        submitBtn.textContent = 'Save changes →';
+        setComposerFormat(existingPost.type === 'diary' ? 'diary' : 'note');
+        document.getElementById('composer-headline').value = existingPost.headline || '';
+        document.getElementById('composer-body').value = existingPost.body || '';
+        document.getElementById('composer-tags').value = (existingPost.tags || []).join(', ');
+        composerUploadedImages = Array.isArray(existingPost.images) ? [...existingPost.images] : [];
+        document.getElementById('composer-status-msg').textContent =
+          composerUploadedImages.length > 0 ? `${composerUploadedImages.length} photo(s) attached` : '';
+      } else {
+        editingPostId = null;
+        titleEl.textContent = 'NEW ENTRY // ADMIN COMPOSER';
+        submitBtn.textContent = 'Publish entry →';
+        composerUploadedImages = [];
+        document.getElementById('composer-status-msg').textContent = '';
+        setComposerFormat('note');
+      }
+
+      renderComposerPreviews();
+      renderComposerTagSuggestions();
+
+      const modal = document.getElementById('composer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('composer-body').focus(), 40);
+    }
+
+    function closeComposerModal() {
+      editingPostId = null;
+      const modal = document.getElementById('composer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function setComposerFormat(fmt) {
+      composerFormat = fmt;
+      const noteBtn = document.getElementById('format-btn-note');
+      const diaryBtn = document.getElementById('format-btn-diary');
+      const headlineWrap = document.getElementById('composer-headline-wrap');
+
+      if (fmt === 'diary') {
+        diaryBtn.className = 'font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left';
+        noteBtn.className = 'font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]';
+        headlineWrap.classList.remove('hidden');
+      } else {
+        noteBtn.className = 'font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left';
+        diaryBtn.className = 'font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]';
+        headlineWrap.classList.add('hidden');
+      }
+    }
+
+    function renderComposerTagSuggestions() {
+      const wrap = document.getElementById('composer-tag-suggestions');
+      wrap.innerHTML = '';
+      const existing = new Set(['รถติด', 'ผ่าตัดเล็ก', 'กาแฟเช้า', 'ความคิดกลางคืน', 'บันทึกประจำวัน']);
+      allPosts.forEach((p) => (p.tags || []).forEach((t) => existing.add(t)));
+
+      Array.from(existing)
+        .slice(0, 8)
+        .forEach((tag) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-chip';
+          btn.textContent = `+ #${tag}`;
+          btn.onclick = () => {
+            const input = document.getElementById('composer-tags');
+            const current = input.value
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean);
+            if (!current.includes(tag)) {
+              current.push(tag);
+              input.value = current.join(', ');
+            }
+          };
+          wrap.appendChild(btn);
+        });
+    }
+
+    function compressImageFileToDataURL(file, maxWidth = 1280, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processUploadedFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      if (files.length === 0) return;
+
+      document.getElementById('composer-status-msg').textContent = 'Processing images...';
+      for (const file of files) {
+        try {
+          const compressed = await compressImageFileToDataURL(file);
+          composerUploadedImages.push(compressed);
+        } catch (err) {
+          // Skip unreadable image file
+        }
+      }
+      document.getElementById('composer-status-msg').textContent = `${composerUploadedImages.length} photo(s) ready`;
+      renderComposerPreviews();
+    }
+
+    const imageInputEl = document.getElementById('composer-image-input');
+    imageInputEl.addEventListener('change', (e) => {
+      processUploadedFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    const dropzoneEl = document.getElementById('composer-dropzone');
+    dropzoneEl.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzoneEl.classList.add('bg-[#ffffff]');
+    });
+    dropzoneEl.addEventListener('dragleave', () => {
+      dropzoneEl.classList.remove('bg-[#ffffff]');
+    });
+    dropzoneEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzoneEl.classList.remove('bg-[#ffffff]');
+      if (e.dataTransfer && e.dataTransfer.files) {
+        processUploadedFiles(e.dataTransfer.files);
+      }
+    });
+
+    function renderComposerPreviews() {
+      const grid = document.getElementById('composer-preview-grid');
+      grid.innerHTML = '';
+      if (composerUploadedImages.length === 0) {
+        grid.classList.add('hidden');
+        return;
+      }
+      grid.classList.remove('hidden');
+
+      composerUploadedImages.forEach((src, idx) => {
+        const item = document.createElement('div');
+        item.className = 'relative aspect-square border border-[#141414] bg-[#eeeeed] overflow-hidden';
+        item.innerHTML = `
+          <img src="${src}" alt="Upload preview ${idx + 1}" class="w-full h-full object-cover" />
+          <button
+            type="button"
+            onclick="removeComposerImage(${idx})"
+            class="absolute top-1 right-1 bg-[#141414] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#141414] border border-[#141414] font-mono text-[10px] px-1.5 py-0.5"
+          >
+            ×
+          </button>
+        `;
+        grid.appendChild(item);
+      });
+    }
+
+    function removeComposerImage(index) {
+      composerUploadedImages.splice(index, 1);
+      document.getElementById('composer-status-msg').textContent =
+        composerUploadedImages.length > 0 ? `${composerUploadedImages.length} photo(s) ready` : '';
+      renderComposerPreviews();
+    }
+
+    document.getElementById('composer-tags').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const val = e.target.value.trim();
+        if (val && !val.endsWith(',')) {
+          e.target.value = `${val}, `;
+        }
+      }
+    });
+
+    async function handlePublishPost(e) {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const headline = document.getElementById('composer-headline').value.trim();
+      const body = document.getElementById('composer-body').value.trim();
+      if (!body) return;
+
+      const submitBtn = document.getElementById('composer-submit-btn');
+      const statusMsg = document.getElementById('composer-status-msg');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
+
+      const rawTags = document.getElementById('composer-tags').value;
+      const parsedTags = Array.from(
+        new Set(
+          rawTags
+            .split(',')
+            .map((t) => t.replace(/^#/, '').trim())
+            .filter(Boolean)
+        )
+      );
+
+      try {
+        if (editingPostId) {
+          const targetIndex = allPosts.findIndex((p) => p.id === editingPostId);
+          if (targetIndex !== -1) {
+            const original = allPosts[targetIndex];
+            if (composerUploadedImages.some((src) => src.startsWith('data:image/'))) {
+              statusMsg.textContent = 'Uploading photos to cloud...';
+            }
+            const cloudImageUrls = await uploadImagesToCloudStorage(original.id, composerUploadedImages);
+
+            // Preserve original publish timestamp & dateLabel (no edited timestamp)
+            const updatedPost = {
+              ...original,
+              type: composerFormat,
+              headline: composerFormat === 'diary' ? (headline || 'บันทึกประจำวัน') : headline,
+              body,
+              tags: parsedTags,
+              images: cloudImageUrls
+            };
+
+            await savePostToDB(updatedPost);
+            allPosts[targetIndex] = updatedPost;
+            closeComposerModal();
+            refreshFeedAndUI();
+            showToast('Post updated');
+            return;
+          }
+        }
+
+        const now = Date.now();
+        const postId = `post-${now}`;
+        if (composerUploadedImages.length > 0) {
+          statusMsg.textContent = 'Uploading photos to cloud...';
+        }
+        const cloudImageUrls = await uploadImagesToCloudStorage(postId, composerUploadedImages);
+
+        const newPost = {
+          id: postId,
+          type: composerFormat,
+          headline: composerFormat === 'diary' ? (headline || 'บันทึกประจำวัน') : headline,
+          body,
+          tags: parsedTags,
+          images: cloudImageUrls,
+          createdAt: now,
+          dateLabel: formatDisplayDate(now)
+        };
+
+        await savePostToDB(newPost);
+        allPosts.unshift(newPost);
+
+        closeComposerModal();
+        selectedYear = null;
+        selectedMonth = null;
+        currentTagFilter = null;
+        if (currentView !== 'feed') switchView('feed');
+        refreshFeedAndUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(composerFormat === 'diary' ? 'Diary entry published' : 'Note published');
+      } catch (err) {
+        console.error('Publish error:', err);
+        showToast('Error saving post: check Firebase Rules');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = editingPostId ? 'Save changes →' : 'Publish entry →';
+      }
+    }
+
+    /**
+     * GLOBAL KEYBOARD SHORTCUTS ('/', 'Ctrl+.', 'ESC', 'ArrowLeft', 'ArrowRight')
+     */
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+      if ((e.ctrlKey || e.metaKey) && e.key === '.') {
+        e.preventDefault();
+        handleAuthToggleClick();
+        return;
+      }
+
+      if (e.key === '/' && !isTyping) {
+        e.preventDefault();
+        toggleSearchDrawer(true);
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        closeArchiveDropdowns();
+        const loginModal = document.getElementById('login-modal');
+        if (!loginModal.classList.contains('hidden')) {
+          closeLoginModal();
+          return;
+        }
+        const photoModal = document.getElementById('photo-zoom-modal');
+        if (!photoModal.classList.contains('hidden')) {
+          closePhotoZoom();
+          return;
+        }
+        const readerModal = document.getElementById('reader-modal');
+        if (!readerModal.classList.contains('hidden')) {
+          closeReaderModal();
+          return;
+        }
+        const composerModal = document.getElementById('composer-modal');
+        if (!composerModal.classList.contains('hidden')) {
+          closeComposerModal();
+          return;
+        }
+        const artModal = document.getElementById('artwork-modal');
+        if (!artModal.classList.contains('hidden')) {
+          closeArtworkModal();
+          return;
+        }
+        toggleSearchDrawer(false);
+        return;
+      }
+
+      const readerModal = document.getElementById('reader-modal');
+      if (!readerModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepReaderPost(1);
+        if (e.key === 'ArrowLeft') stepReaderPost(-1);
+        return;
+      }
+
+      const artModal = document.getElementById('artwork-modal');
+      if (!artModal.classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepArtworkModal(1);
+        if (e.key === 'ArrowLeft') stepArtworkModal(-1);
+      }
+    });
+
+    /**
+     * SCROLL PERCENTAGE & TOAST FEEDBACK
+     */
+    function updateScrollPercentage() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight <= 0 ? 0 : Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)));
+      const text = `${pct}%`;
+      document.querySelectorAll('[data-scroll-pct]').forEach((el) => {
+        el.textContent = text;
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollPercentage, { passive: true });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    /**
+     * RESPONSIVE CANVAS SIZING & 60FPS ANIMATION LOOP
+     */
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      activeTileStates.forEach((st) => {
+        const rect = st.canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          st.canvas.width = Math.floor(rect.width * dpr);
+          st.canvas.height = Math.floor(rect.height * dpr);
+          st.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          st.logicalW = rect.width;
+          st.logicalH = rect.height;
+        }
+      });
+      resizeArtworkModalCanvas();
+    }
+
+    function resizeArtworkModalCanvas() {
+      const modal = document.getElementById('artwork-modal');
+      if (modal.classList.contains('hidden')) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = artCanvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        artCanvas.width = Math.floor(rect.width * dpr);
+        artCanvas.height = Math.floor(rect.height * dpr);
+        artCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      const nextCols = getMasonryColumnCount();
+      if (nextCols !== lastMasonryColumnCount && allPosts.length > 0 && currentView === 'feed') {
+        renderMasonryFeed();
+      } else {
+        resizeCanvases();
+        updateScrollPercentage();
+      }
+    });
+
+    function animate(ts) {
+      const t = ts * 0.001;
+
+      activeTileStates.forEach((st) => {
+        if (!st.isExternalActive && st.logicalW > 0 && st.logicalH > 0) {
+          drawArtwork(st.ctx, st.logicalW, st.logicalH, t, st.mode, st.mouse, st.isHovered, st.seed, st.customSolidColor);
+        }
+      });
+
+      const artModal = document.getElementById('artwork-modal');
+      if (!artModal.classList.contains('hidden')) {
+        const rect = artCanvas.getBoundingClientRect();
+        const art = ARTWORK_CATALOG[activeArtworkIdx];
+        const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
+        const modalSolidHex = art && art.source === 'solid'
+          ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
+          : null;
+        if (rect.width > 0 && art && art.source !== 'external') {
+          drawArtwork(artCtx, rect.width, rect.height, t, art.mode, artMouse, artHovered, activeArtworkSeed, modalSolidHex);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    // Expose functions referenced by inline HTML event attributes
+    Object.assign(window, {
+      resetAllFilters,
+      switchView,
+      toggleArchiveDropdown,
+      toggleArchiveDropdownMobile,
+      resetArchiveFilter,
+      openComposerModal,
+      closeComposerModal,
+      setComposerFormat,
+      removeComposerImage,
+      handlePublishPost,
+      toggleSearchDrawer,
+      clearSearchInput,
+      handleAuthToggleClick,
+      resetSelectBoxTheme,
+      handleCustomSelectColorChange,
+      handleCustomSelectAlphaChange,
+      toggleAboutBioEditor,
+      saveAboutBio,
+      closeLoginModal,
+      handleLoginSubmit,
+      stepReaderPost,
+      closeReaderModal,
+      handleReaderEditClick,
+      handleReaderDeleteClick,
+      closePhotoZoom,
+      swapActiveModalArtwork,
+      toggleArtworkCatalogDrawer,
+      stepArtworkModal,
+      closeArtworkModal,
+      applySlotSolidColor,
+      resetArtworkOverrides
+    });
+
+    // Real-time Auth State Sync
+    onAuthStateChanged(fbAuth, async (user) => {
+      const wasAdmin = isAdmin;
+      isAdmin = Boolean(user);
+
+      // Seed initial sample entries into Firestore on first Admin login if database is empty
+      if (isAdmin && allPosts.length === 0) {
+        try {
+          const seeded = createInitialThaiPosts();
+          for (const post of seeded) {
+            await savePostToDB(post);
+          }
+          await saveCloudPreferences();
+        } catch (err) {
+          console.warn('Initial seed sync skipped:', err);
+        }
+      }
+
+      if (wasAdmin !== isAdmin) {
+        syncAuthUI();
+      }
+    });
+
+    window.onload = async function () {
+      applySelectBoxTheme(false);
+      requestAnimationFrame(animate);
+
+      // Real-time listener for shared site preferences (About Bio, Selecting Box Theme, Artwork Swaps)
+      onSnapshot(
+        SETTINGS_DOC,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            if (typeof data.aboutBio === 'string') {
+              localStorage.setItem(BIO_STORAGE_KEY, data.aboutBio);
+            }
+            if (data.selectTheme && data.selectTheme.hex) {
+              selectThemeState = data.selectTheme;
+              applySelectBoxTheme(false);
+            }
+            if (data.artworkOverrides) {
+              artworkOverrides = data.artworkOverrides;
+            }
+            if (data.artworkReplacementCounts) {
+              artworkReplacementCounts = data.artworkReplacementCounts;
+            }
+            refreshFeedAndUI();
+          }
+        },
+        (err) => {
+          console.warn('Settings snapshot listener:', err);
+        }
+      );
+
+      // Real-time listener for all blog posts
+      onSnapshot(
+        POSTS_COL,
+        (snap) => {
+          const cloudPosts = [];
+          snap.forEach((docSnap) => {
+            cloudPosts.push({ id: docSnap.id, ...docSnap.data() });
+          });
+
+          if (cloudPosts.length > 0) {
+            allPosts = cloudPosts;
+          } else if (allPosts.length === 0) {
+            allPosts = createInitialThaiPosts();
+          }
+          syncAuthUI();
+          refreshFeedAndUI();
+        },
+        async (err) => {
+          console.warn('Posts snapshot fallback:', err);
+          const fallback = await getAllPostsFromDB();
+          allPosts = fallback.length > 0 ? fallback : createInitialThaiPosts();
+          syncAuthUI();
+          refreshFeedAndUI();
+        }
+      );
+    };
+  </script>
+</body>
+
+</html>
