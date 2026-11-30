@@ -2526,6 +2526,7 @@
     let artworkOverrides = {};
     let artworkReplacementCounts = {};
     let customPostOrder = [];
+    let currentFeedPageKey = 'all';
     let currentFeedSlotAssignments = [];
     let cloudHasSeededOnce = false;
     let firstCloudLoadCompleted = false;
@@ -2576,14 +2577,120 @@
       }
     }
 
-    function computeReorganizedSlotAssignments(totalSlots) {
+    function hashStringToInt(str) {
+      let h = 2166136261;
+      const s = String(str || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getCurrentFeedPageKey() {
+      if (!isGlobalFilterActive()) {
+        if (showAllMonthsOverride) return 'all';
+        if (paginatedMonthKey) return paginatedMonthKey;
+      }
+      if (selectedYear !== null && selectedMonth !== null && !currentTagFilter && !currentSearchQuery.trim()) {
+        return `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}`;
+      }
+      const parts = [];
+      if (selectedYear !== null) parts.push(`y:${selectedYear}`);
+      if (selectedMonth !== null) parts.push(`m:${selectedMonth + 1}`);
+      if (currentTagFilter) parts.push(`t:${currentTagFilter}`);
+      if (currentSearchQuery.trim()) parts.push(`q:${currentSearchQuery.trim().toLowerCase()}`);
+      return parts.length > 0 ? parts.join('|') : 'all';
+    }
+
+    function getSlotOverrideKey(pageKey, slot) {
+      return `${pageKey || 'all'}::${slot}`;
+    }
+
+    function getStoredSlotOverride(pageKey, slot) {
+      const resolvedPage = pageKey || 'all';
+      const scopedKey = getSlotOverrideKey(resolvedPage, slot);
+      if (artworkOverrides[scopedKey]) return artworkOverrides[scopedKey];
+      if (resolvedPage === 'all' && artworkOverrides[String(slot)]) {
+        return artworkOverrides[String(slot)];
+      }
+      return null;
+    }
+
+    function getDeterministicArtworkDeck(pool) {
+      const deck = pool.slice();
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.min(i, Math.floor(seededRand(i + 17, 91) * (i + 1)));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function countArtworkSlotsForPage(postCount, pageKey) {
+      let slots = 0;
+      let since = 0;
+      let targetGap = getPostsBeforeArtworkSlot(0, pageKey, postCount);
+      for (let i = 0; i < postCount; i++) {
+        since++;
+        if (since >= targetGap) {
+          slots++;
+          since = 0;
+          targetGap = getPostsBeforeArtworkSlot(slots, pageKey, postCount - i - 1);
+        }
+      }
+      return slots;
+    }
+
+    function getPageArtworkOffset(pageKey, poolLength) {
+      if (!poolLength) return 0;
+      if (!pageKey || pageKey === 'all') return 0;
+
+      // Month pages (YYYY-MM): advance cumulatively from oldest month so consecutive months never repeat artworks
+      if (/^\d{4}-\d{2}$/.test(pageKey)) {
+        const monthsAsc = getAvailableMonths(getVisiblePosts()).slice().sort(
+          (a, b) => (a.year * 12 + a.month) - (b.year * 12 + b.month)
+        );
+        let offset = 0;
+        for (const m of monthsAsc) {
+          if (m.key === pageKey) {
+            return offset % poolLength;
+          }
+          offset += Math.max(1, countArtworkSlotsForPage(m.count, m.key));
+        }
+      }
+
+      // Archive / tag / search pages: unique deterministic offset derived from the filter key
+      return hashStringToInt(pageKey) % poolLength;
+    }
+
+    function computeReorganizedSlotAssignments(totalSlots, pageKey = getCurrentFeedPageKey()) {
+      const resolvedPageKey = pageKey || 'all';
+      currentFeedPageKey = resolvedPageKey;
+
       const pool = getRotatingArtworkPool();
+      if (!pool.length) {
+        currentFeedSlotAssignments = [];
+        return [];
+      }
+
+      const deck = getDeterministicArtworkDeck(pool);
+      const startOffset = getPageArtworkOffset(resolvedPageKey, deck.length);
+      const pageHash = hashStringToInt(resolvedPageKey);
+
       const assignments = [];
+      const usedOnThisPage = new Set();
       let prevArtworkId = null;
       let rollingCursor = 0;
 
+      // Reserve explicit Admin overrides on this page so default slots do not duplicate them
+      for (let s = 0; s < totalSlots; s++) {
+        const ov = getStoredSlotOverride(resolvedPageKey, s);
+        if (ov && ov.artworkId) usedOnThisPage.add(ov.artworkId);
+      }
+
       for (let slot = 0; slot < totalSlots; slot++) {
-        const override = artworkOverrides[String(slot)];
+        const overrideKey = getSlotOverrideKey(resolvedPageKey, slot);
+        const override = getStoredSlotOverride(resolvedPageKey, slot);
         let chosen = null;
 
         if (override && override.artworkId) {
@@ -2591,29 +2698,36 @@
         }
 
         if (!chosen) {
-          let candidate = pool[rollingCursor % pool.length];
-          if (candidate.id === prevArtworkId && pool.length > 1) {
+          let attempts = 0;
+          let candidate = deck[(startOffset + rollingCursor) % deck.length];
+          while (
+            attempts < deck.length &&
+            (candidate.id === prevArtworkId ||
+              (usedOnThisPage.size < deck.length && usedOnThisPage.has(candidate.id)))
+          ) {
             rollingCursor++;
-            candidate = pool[rollingCursor % pool.length];
+            attempts++;
+            candidate = deck[(startOffset + rollingCursor) % deck.length];
           }
           chosen = candidate;
           rollingCursor++;
         } else {
-          const foundIdx = pool.findIndex((a) => a.id === chosen.id);
-          if (foundIdx !== -1) {
-            rollingCursor = foundIdx + 1;
-          }
+          rollingCursor++;
         }
+
+        usedOnThisPage.add(chosen.id);
 
         const swapGen = override ? (override.swapCount || 1) : 0;
         const catalogIdx = pool.findIndex((a) => a.id === chosen.id);
-        const reorganizedSeed = slot * 11 + swapGen * 17 + Math.max(0, catalogIdx);
+        const reorganizedSeed = (pageHash % 997) + slot * 11 + swapGen * 17 + Math.max(0, catalogIdx);
         const customSolidColor = override && override.customSolidColor
           ? override.customSolidColor
           : (chosen.solidColor || null);
 
         assignments.push({
           slot,
+          pageKey: resolvedPageKey,
+          overrideKey,
           artwork: chosen,
           seed: reorganizedSeed,
           customSolidColor,
@@ -2634,7 +2748,9 @@
     function replaceSlotArtwork(slot, targetArtworkId = null) {
       if (!isAdmin) return;
       const pool = getRotatingArtworkPool();
+      if (!pool.length) return;
       const currentAssignment = currentFeedSlotAssignments[slot];
+      const overrideKey = (currentAssignment && currentAssignment.overrideKey) || getSlotOverrideKey(currentFeedPageKey, slot);
       const currentArtId = currentAssignment
         ? currentAssignment.artwork.id
         : pool[slot % pool.length].id;
@@ -2648,16 +2764,17 @@
       }
       if (!nextArt) return;
 
-      const prevSlotOverride = artworkOverrides[String(slot)] || {};
+      const prevSlotOverride = getStoredSlotOverride(currentFeedPageKey, slot) || {};
       const nextSlotSwapCount = (prevSlotOverride.swapCount || 0) + 1;
 
-      artworkOverrides[String(slot)] = {
+      artworkOverrides[overrideKey] = {
         ...prevSlotOverride,
         artworkId: nextArt.id,
         swapCount: nextSlotSwapCount,
         customSolidColor: nextArt.source === 'solid' ? (nextArt.solidColor || '#e4e0d8') : null,
         updatedAt: Date.now()
       };
+      if (currentFeedPageKey === 'all') delete artworkOverrides[String(slot)];
 
       artworkReplacementCounts[nextArt.id] = (artworkReplacementCounts[nextArt.id] || 0) + 1;
       persistArtworkPreferences();
@@ -2681,14 +2798,16 @@
     function toggleArtworkSlotSpan(slot) {
       if (!isAdmin) return;
       const plan = currentFeedSlotAssignments[slot];
-      const prev = artworkOverrides[String(slot)] || {};
+      const overrideKey = (plan && plan.overrideKey) || getSlotOverrideKey(currentFeedPageKey, slot);
+      const prev = getStoredSlotOverride(currentFeedPageKey, slot) || {};
       const nextSpan = (prev.colSpan || (plan && plan.colSpan) || 1) === 2 ? 1 : 2;
-      artworkOverrides[String(slot)] = {
+      artworkOverrides[overrideKey] = {
         ...prev,
         artworkId: prev.artworkId || (plan && plan.artwork.id) || null,
         colSpan: nextSpan,
         updatedAt: Date.now()
       };
+      if (currentFeedPageKey === 'all') delete artworkOverrides[String(slot)];
       persistArtworkPreferences();
       renderMasonryFeed();
       if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === slot) {
@@ -2700,13 +2819,15 @@
     function setArtworkSlotAspect(slot, aspectVal) {
       if (!isAdmin) return;
       const plan = currentFeedSlotAssignments[slot];
-      const prev = artworkOverrides[String(slot)] || {};
-      artworkOverrides[String(slot)] = {
+      const overrideKey = (plan && plan.overrideKey) || getSlotOverrideKey(currentFeedPageKey, slot);
+      const prev = getStoredSlotOverride(currentFeedPageKey, slot) || {};
+      artworkOverrides[overrideKey] = {
         ...prev,
         artworkId: prev.artworkId || (plan && plan.artwork.id) || null,
         aspect: aspectVal,
         updatedAt: Date.now()
       };
+      if (currentFeedPageKey === 'all') delete artworkOverrides[String(slot)];
       persistArtworkPreferences();
       renderMasonryFeed();
       if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === slot) {
@@ -2727,18 +2848,21 @@
     function applySlotSolidColor(slot, hexColor, colorName = '') {
       if (!isAdmin) return;
       const targetSlot = (slot === null || slot === undefined) ? activeArtworkSlot : slot;
+      if (targetSlot === null || targetSlot === undefined || targetSlot < 0) return;
       const currentAssignment = currentFeedSlotAssignments[targetSlot];
+      const overrideKey = (currentAssignment && currentAssignment.overrideKey) || getSlotOverrideKey(currentFeedPageKey, targetSlot);
       const currentArt = currentAssignment ? currentAssignment.artwork : ARTWORK_CATALOG[activeArtworkIdx];
       if (!currentArt) return;
 
-      const prevSlotOverride = artworkOverrides[String(targetSlot)] || {};
-      artworkOverrides[String(targetSlot)] = {
+      const prevSlotOverride = getStoredSlotOverride(currentFeedPageKey, targetSlot) || {};
+      artworkOverrides[overrideKey] = {
         ...prevSlotOverride,
         artworkId: currentArt.id,
         swapCount: prevSlotOverride.swapCount || 1,
         customSolidColor: hexColor,
         updatedAt: Date.now()
       };
+      if (currentFeedPageKey === 'all') delete artworkOverrides[String(targetSlot)];
       persistArtworkPreferences();
       renderMasonryFeed();
 
@@ -4045,13 +4169,15 @@
     let activeTileStates = [];
     let lastMasonryColumnCount = 0;
 
-    // Randomized 2-5 post interval per artwork set (stable during session swaps/resizes)
-    const sessionArtworkGaps = [];
-    function getPostsBeforeArtworkSlot(slot) {
-      while (sessionArtworkGaps.length <= slot) {
-        sessionArtworkGaps.push(Math.floor(Math.random() * 4) + 2);
+    // Deterministic per-page 2-5 post interval per artwork slot (unique per month/page, stable across swaps/resizes)
+    function getPostsBeforeArtworkSlot(slot, pageKey = currentFeedPageKey, remainingPosts = null) {
+      const pageHash = hashStringToInt(pageKey || 'all');
+      const r = seededRand((pageHash % 10000) + slot * 37, 13);
+      let gap = Math.min(5, Math.floor(r * 4) + 2); // 2..5
+      if (slot === 0 && typeof remainingPosts === 'number' && remainingPosts >= 2 && gap > remainingPosts) {
+        gap = remainingPosts;
       }
-      return sessionArtworkGaps[slot];
+      return gap;
     }
 
     function getMasonryColumnCount() {
@@ -4799,10 +4925,13 @@
       }
       if (emptyState) emptyState.classList.add('hidden');
 
+      const pageKey = getCurrentFeedPageKey();
+      currentFeedPageKey = pageKey;
+
       const stream = [];
       let artworkSlotCount = 0;
       let postsSinceArtwork = 0;
-      let targetGap = getPostsBeforeArtworkSlot(artworkSlotCount);
+      let targetGap = getPostsBeforeArtworkSlot(artworkSlotCount, pageKey, filtered.length);
 
       filtered.forEach((post, postIdx) => {
         stream.push({ kind: 'post', data: post, postIdx });
@@ -4815,11 +4944,11 @@
           });
           artworkSlotCount++;
           postsSinceArtwork = 0;
-          targetGap = getPostsBeforeArtworkSlot(artworkSlotCount);
+          targetGap = getPostsBeforeArtworkSlot(artworkSlotCount, pageKey, filtered.length - postIdx - 1);
         }
       });
 
-      const slotAssignments = computeReorganizedSlotAssignments(artworkSlotCount);
+      const slotAssignments = computeReorganizedSlotAssignments(artworkSlotCount, pageKey);
 
       stream.forEach((entry) => {
         if (entry.kind === 'post') {
