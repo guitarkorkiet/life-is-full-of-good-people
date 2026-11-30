@@ -413,16 +413,87 @@
         </button>
       </div>
 
-      <!-- Column 2: Feed -->
-      <div class="flex items-center">
+      <!-- Column 2: Feed + Admin Feed Display Mode Dropdown -->
+      <div class="relative flex items-center">
         <button
           type="button"
           data-nav="feed"
-          onclick="switchView('feed')"
-          class="nav-pill active"
+          data-feed-mode-trigger
+          onclick="handleFeedNavClick('desktop')"
+          class="nav-pill active gap-1"
         >
-          feed
+          <span data-feed-nav-label>feed</span>
+          <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
+
+        <!-- Desktop Admin Feed Display Mode Dropdown -->
+        <div
+          id="feed-mode-dropdown"
+          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
+        >
+          <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Admin // Feed Display</span>
+            <span data-feed-mode-badge class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <button
+              type="button"
+              data-feed-mode-opt="monthly"
+              onclick="selectFeedDisplayMode('monthly')"
+              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
+            >
+              <span>1. Month-by-Month Feed</span>
+              <span class="text-[9.5px] opacity-65">default</span>
+            </button>
+            <button
+              type="button"
+              data-feed-mode-opt="period"
+              onclick="selectFeedDisplayMode('period')"
+              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
+            >
+              <span>2. Period Feed (Date Range)</span>
+              <span class="text-[9.5px] opacity-65">from–to</span>
+            </button>
+          </div>
+
+          <div data-feed-period-fields class="hidden pt-2 border-t border-[#d6d6d4] space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="feed-period-start" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From Date</label>
+                <input
+                  id="feed-period-start"
+                  type="date"
+                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+                />
+              </div>
+              <div>
+                <label for="feed-period-end" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To Date</label>
+                <input
+                  id="feed-period-end"
+                  type="date"
+                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+                />
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <button
+                type="button"
+                onclick="clearFeedPeriodDates()"
+                class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
+              >
+                Reset dates
+              </button>
+              <button
+                type="button"
+                onclick="applyFeedPeriodFilter('desktop')"
+                class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85"
+              >
+                Apply Period →
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Column 3: Archive Year/Month Filter -->
@@ -534,10 +605,12 @@
         <button
           type="button"
           data-nav="feed"
-          onclick="switchView('feed')"
-          class="nav-pill active"
+          data-feed-mode-trigger
+          onclick="handleFeedNavClick('mobile')"
+          class="nav-pill active gap-1"
         >
-          feed
+          <span data-feed-nav-label>feed</span>
+          <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
         <button
           type="button"
@@ -648,10 +721,12 @@
         <button
           type="button"
           data-nav="feed"
-          onclick="switchView('feed')"
-          class="nav-pill active"
+          data-feed-mode-trigger
+          onclick="handleFeedNavClick('mobile')"
+          class="nav-pill active gap-1"
         >
-          feed
+          <span data-feed-nav-label>feed</span>
+          <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
         <button
           type="button"
@@ -695,6 +770,75 @@
       <div>
         <div class="font-mono text-[10px] uppercase text-[#666664] mb-1.5">Month</div>
         <div id="archive-month-list-mobile" class="grid grid-cols-3 gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Tablet & Mobile Shared Admin Feed Display Mode Dropdown -->
+    <div
+      id="feed-mode-dropdown-mobile"
+      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
+    >
+      <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Admin // Feed Display</span>
+        <span data-feed-mode-badge class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <button
+          type="button"
+          data-feed-mode-opt="monthly"
+          onclick="selectFeedDisplayMode('monthly')"
+          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
+        >
+          <span>1. Month-by-Month Feed</span>
+          <span class="text-[9.5px] opacity-65">default</span>
+        </button>
+        <button
+          type="button"
+          data-feed-mode-opt="period"
+          onclick="selectFeedDisplayMode('period')"
+          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
+        >
+          <span>2. Period Feed (Date Range)</span>
+          <span class="text-[9.5px] opacity-65">from–to</span>
+        </button>
+      </div>
+
+      <div data-feed-period-fields class="hidden pt-2 border-t border-[#d6d6d4] space-y-2">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="feed-period-start-mobile" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From Date</label>
+            <input
+              id="feed-period-start-mobile"
+              type="date"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+            />
+          </div>
+          <div>
+            <label for="feed-period-end-mobile" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To Date</label>
+            <input
+              id="feed-period-end-mobile"
+              type="date"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+            />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <button
+            type="button"
+            onclick="clearFeedPeriodDates()"
+            class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
+          >
+            Reset dates
+          </button>
+          <button
+            type="button"
+            onclick="applyFeedPeriodFilter('mobile')"
+            class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85"
+          >
+            Apply Period →
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -2523,6 +2667,21 @@
     const BIO_STORAGE_KEY = 'lifgp_about_bio_v1';
     const DEFAULT_ABOUT_BIO = `สวัสดี — พื้นที่ตรงนี้คือสมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน\n\nส่วนใหญ่จะเป็นโน้ตสั้น ๆ 1–3 ประโยคที่ผุดขึ้นมาระหว่างนั่งรถติด จิบกาแฟเช้า หรือคืนที่ฝนตก ส่วนเรื่องไหนที่ยาวหน่อยก็จะพาดหัวเก็บไว้เป็นไดอารี่พร้อมรูปถ่ายในวันนั้น`;
 
+    const FEED_DISPLAY_KEY = 'lifgp_feed_display_v1';
+    let feedDisplayConfig = { mode: 'monthly', startDate: '', endDate: '' };
+    try {
+      const savedFeedCfg = JSON.parse(localStorage.getItem(FEED_DISPLAY_KEY) || 'null');
+      if (savedFeedCfg && (savedFeedCfg.mode === 'monthly' || savedFeedCfg.mode === 'period')) {
+        feedDisplayConfig = {
+          mode: savedFeedCfg.mode,
+          startDate: savedFeedCfg.startDate || '',
+          endDate: savedFeedCfg.endDate || ''
+        };
+      }
+    } catch (_) {
+      feedDisplayConfig = { mode: 'monthly', startDate: '', endDate: '' };
+    }
+
     let artworkOverrides = {};
     let artworkReplacementCounts = {};
     let customPostOrder = [];
@@ -2563,6 +2722,7 @@
             artworkReplacementCounts,
             customArtworks,
             customPostOrder,
+            feedDisplayConfig,
             seededOnce: cloudHasSeededOnce,
             ...extraFields,
             updatedAt: Date.now()
@@ -2590,6 +2750,9 @@
     function getCurrentFeedPageKey() {
       if (!isGlobalFilterActive()) {
         if (showAllMonthsOverride) return 'all';
+        if (feedDisplayConfig.mode === 'period') {
+          return `period:${feedDisplayConfig.startDate || 'start'}..${feedDisplayConfig.endDate || 'end'}`;
+        }
         if (paginatedMonthKey) return paginatedMonthKey;
       }
       if (selectedYear !== null && selectedMonth !== null && !currentTagFilter && !currentSearchQuery.trim()) {
@@ -4351,17 +4514,42 @@
       );
     }
 
+    function parseLocalDateBoundary(dateStr, isEndOfDay = false) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return isEndOfDay
+        ? new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
+        : new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+    }
+
+    function toDateInputString(ts) {
+      const d = new Date(ts);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function formatPeriodDateLabel(dateStr) {
+      if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 'ANY';
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const mon = (MONTH_NAMES_SHORT[m - 1] || '').toUpperCase();
+      return `${String(d).padStart(2, '0')} ${mon} ${y}`;
+    }
+
     function getFilteredPosts() {
       const q = currentSearchQuery.trim().toLowerCase();
       const visible = getVisiblePosts();
       const globalMode = isGlobalFilterActive();
+      const isPeriodMode = feedDisplayConfig.mode === 'period';
 
-      if (!globalMode && !showAllMonthsOverride) {
+      if (!globalMode && !showAllMonthsOverride && !isPeriodMode) {
         const months = getAvailableMonths(visible);
         if (months.length > 0 && (!paginatedMonthKey || !months.some((m) => m.key === paginatedMonthKey))) {
           paginatedMonthKey = months[0].key;
         }
       }
+
+      const periodStartMs = isPeriodMode ? parseLocalDateBoundary(feedDisplayConfig.startDate, false) : null;
+      const periodEndMs = isPeriodMode ? parseLocalDateBoundary(feedDisplayConfig.endDate, true) : null;
 
       const matched = visible.filter((post) => {
         const d = new Date(post.createdAt);
@@ -4374,13 +4562,151 @@
           const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(q));
           if (!inHeadline && !inBody && !inTags) return false;
         }
-        if (!globalMode && !showAllMonthsOverride && paginatedMonthKey) {
-          if (getMonthKeyFromTs(post.createdAt) !== paginatedMonthKey) return false;
+        if (!globalMode && !showAllMonthsOverride) {
+          if (isPeriodMode) {
+            const ts = Number(post.createdAt);
+            if (periodStartMs !== null && ts < periodStartMs) return false;
+            if (periodEndMs !== null && ts > periodEndMs) return false;
+          } else if (paginatedMonthKey) {
+            if (getMonthKeyFromTs(post.createdAt) !== paginatedMonthKey) return false;
+          }
         }
         return true;
       });
 
       return sortPostsByFeedOrder(matched);
+    }
+
+    function closeFeedModeDropdowns() {
+      const d1 = document.getElementById('feed-mode-dropdown');
+      const d2 = document.getElementById('feed-mode-dropdown-mobile');
+      if (d1) d1.classList.add('hidden');
+      if (d2) d2.classList.add('hidden');
+    }
+
+    function syncFeedModeUI() {
+      const isPeriod = feedDisplayConfig.mode === 'period';
+      document.querySelectorAll('[data-feed-mode-opt]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-feed-mode-opt') === feedDisplayConfig.mode);
+      });
+      document.querySelectorAll('[data-feed-mode-badge]').forEach((el) => {
+        el.textContent = isPeriod ? 'PERIOD' : 'MONTHLY';
+      });
+      document.querySelectorAll('[data-feed-period-fields]').forEach((el) => {
+        el.classList.toggle('hidden', !isPeriod);
+      });
+      document.querySelectorAll('[data-feed-nav-label]').forEach((el) => {
+        el.textContent = (isAdmin && isPeriod) ? 'feed: period' : 'feed';
+      });
+
+      const s1 = document.getElementById('feed-period-start');
+      const e1 = document.getElementById('feed-period-end');
+      const s2 = document.getElementById('feed-period-start-mobile');
+      const e2 = document.getElementById('feed-period-end-mobile');
+      if (s1) s1.value = feedDisplayConfig.startDate || '';
+      if (e1) e1.value = feedDisplayConfig.endDate || '';
+      if (s2) s2.value = feedDisplayConfig.startDate || '';
+      if (e2) e2.value = feedDisplayConfig.endDate || '';
+    }
+
+    function handleFeedNavClick(source = 'desktop') {
+      if (!isAdmin) {
+        switchView('feed');
+        return;
+      }
+      if (currentView !== 'feed') {
+        switchView('feed');
+      }
+      const targetId = source === 'mobile' ? 'feed-mode-dropdown-mobile' : 'feed-mode-dropdown';
+      const dd = document.getElementById(targetId);
+      if (!dd) return;
+      const willOpen = dd.classList.contains('hidden');
+      closeArchiveDropdowns();
+      closeFeedModeDropdowns();
+      if (willOpen) {
+        syncFeedModeUI();
+        dd.classList.remove('hidden');
+      }
+    }
+
+    function persistFeedDisplayConfig() {
+      try {
+        localStorage.setItem(FEED_DISPLAY_KEY, JSON.stringify(feedDisplayConfig));
+      } catch (_) {}
+      saveCloudPreferences({ feedDisplayConfig });
+    }
+
+    function selectFeedDisplayMode(mode) {
+      if (!isAdmin) return;
+      if (mode !== 'monthly' && mode !== 'period') return;
+
+      if (mode === 'period' && !feedDisplayConfig.startDate && !feedDisplayConfig.endDate) {
+        const visible = getVisiblePosts();
+        if (visible.length > 0) {
+          const timestamps = visible.map((p) => Number(p.createdAt)).filter((n) => !Number.isNaN(n));
+          const maxTs = Math.max(...timestamps);
+          const minTs = Math.min(...timestamps);
+          feedDisplayConfig.startDate = toDateInputString(minTs);
+          feedDisplayConfig.endDate = toDateInputString(maxTs);
+        } else {
+          const todayStr = toDateInputString(Date.now());
+          feedDisplayConfig.startDate = todayStr;
+          feedDisplayConfig.endDate = todayStr;
+        }
+      }
+
+      feedDisplayConfig.mode = mode;
+      showAllMonthsOverride = false;
+      syncFeedModeUI();
+      persistFeedDisplayConfig();
+
+      if (mode === 'monthly') {
+        closeFeedModeDropdowns();
+        showToast('Feed mode → Month-by-Month');
+      } else {
+        showToast('Feed mode → Period (choose From / To dates)');
+      }
+
+      if (currentView !== 'feed') switchView('feed');
+      refreshFeedAndUI();
+    }
+
+    function applyFeedPeriodFilter(source = 'desktop') {
+      if (!isAdmin) return;
+      const startEl = document.getElementById(source === 'mobile' ? 'feed-period-start-mobile' : 'feed-period-start');
+      const endEl = document.getElementById(source === 'mobile' ? 'feed-period-end-mobile' : 'feed-period-end');
+      let startVal = (startEl && startEl.value || '').trim();
+      let endVal = (endEl && endEl.value || '').trim();
+
+      if (startVal && endVal && startVal > endVal) {
+        [startVal, endVal] = [endVal, startVal];
+      }
+
+      feedDisplayConfig = {
+        mode: 'period',
+        startDate: startVal,
+        endDate: endVal
+      };
+      showAllMonthsOverride = false;
+      syncFeedModeUI();
+      persistFeedDisplayConfig();
+      closeFeedModeDropdowns();
+      if (currentView !== 'feed') switchView('feed');
+      refreshFeedAndUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Period feed → ${formatPeriodDateLabel(startVal)} – ${formatPeriodDateLabel(endVal)}`);
+    }
+
+    function clearFeedPeriodDates() {
+      if (!isAdmin) return;
+      feedDisplayConfig.startDate = '';
+      feedDisplayConfig.endDate = '';
+      syncFeedModeUI();
+      if (feedDisplayConfig.mode === 'period') {
+        persistFeedDisplayConfig();
+        refreshFeedAndUI();
+      }
+      showToast('Period dates cleared');
     }
 
     function stepFeedMonth(direction) {
@@ -4421,16 +4747,33 @@
       const nextBtn = document.getElementById('month-next-btn');
       const curLabel = document.getElementById('month-current-label');
       const toggleAllBtn = document.getElementById('month-toggle-all-btn');
+      const isPeriodMode = feedDisplayConfig.mode === 'period';
 
       if (showAllMonthsOverride) {
+        prevBtn.classList.toggle('hidden', isPeriodMode);
+        nextBtn.classList.toggle('hidden', isPeriodMode);
         curLabel.textContent = `ALL ARCHIVE · ${visible.length} ENTRIES`;
-        toggleAllBtn.textContent = 'Back to monthly view';
+        toggleAllBtn.textContent = isPeriodMode ? 'Back to period view' : 'Back to monthly view';
         prevBtn.disabled = true;
         nextBtn.disabled = true;
         prevBtn.textContent = '← Older Month';
         nextBtn.textContent = 'Newer Month →';
         return;
       }
+
+      if (isPeriodMode) {
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        const periodCount = getFilteredPosts().length;
+        const startLbl = formatPeriodDateLabel(feedDisplayConfig.startDate);
+        const endLbl = formatPeriodDateLabel(feedDisplayConfig.endDate);
+        curLabel.textContent = `PERIOD: ${startLbl} – ${endLbl} · ${periodCount} ${periodCount === 1 ? 'ENTRY' : 'ENTRIES'}`;
+        toggleAllBtn.textContent = `View all archive (${visible.length})`;
+        return;
+      }
+
+      prevBtn.classList.remove('hidden');
+      nextBtn.classList.remove('hidden');
 
       const curIdx = Math.max(0, months.findIndex((m) => m.key === paginatedMonthKey));
       const cur = months[curIdx];
@@ -4508,6 +4851,7 @@
     function switchView(viewName) {
       currentView = viewName;
       closeArchiveDropdowns();
+      closeFeedModeDropdowns();
 
       const feedView = document.getElementById('view-feed');
       const aboutView = document.getElementById('view-about');
@@ -4585,6 +4929,7 @@
       const dd = document.getElementById('archive-dropdown');
       const willOpen = dd.classList.contains('hidden');
       closeArchiveDropdowns();
+      closeFeedModeDropdowns();
       if (willOpen) {
         renderArchiveDropdownOptions();
         dd.classList.remove('hidden');
@@ -4595,6 +4940,7 @@
       const dd = document.getElementById('archive-dropdown-mobile');
       const willOpen = dd.classList.contains('hidden');
       closeArchiveDropdowns();
+      closeFeedModeDropdowns();
       if (willOpen) {
         renderArchiveDropdownOptions();
         dd.classList.remove('hidden');
@@ -4722,6 +5068,15 @@
 
       if (!clickedTrigger && !clickedInsideDropdown) {
         closeArchiveDropdowns();
+      }
+      const feedDdDesktop = document.getElementById('feed-mode-dropdown');
+      const feedDdMobile = document.getElementById('feed-mode-dropdown-mobile');
+      const clickedFeedTrigger = Boolean(e.target.closest('[data-feed-mode-trigger]'));
+      const clickedInsideFeedDd =
+        (feedDdDesktop && feedDdDesktop.contains(e.target)) ||
+        (feedDdMobile && feedDdMobile.contains(e.target));
+      if (!clickedFeedTrigger && !clickedInsideFeedDd) {
+        closeFeedModeDropdowns();
       }
       if (!e.target.closest('[data-post-menu-wrap]')) {
         closeAllPostMenus();
@@ -5521,8 +5876,11 @@
       const artUsageBadge = document.getElementById('art-usage-badge');
       const reorderBar = document.getElementById('reorder-mode-bar');
 
+      const feedCarets = document.querySelectorAll('[data-admin-feed-caret]');
+
       if (isAdmin) {
         postBtns.forEach((btn) => btn.classList.remove('hidden'));
+        feedCarets.forEach((el) => el.classList.remove('hidden'));
         if (drawerAuthBtn) drawerAuthBtn.textContent = 'logout (admin)';
         if (readerAdminActions) readerAdminActions.classList.remove('hidden');
         if (aboutAdminActions) aboutAdminActions.classList.remove('hidden');
@@ -5536,8 +5894,10 @@
         applySelectBoxTheme(false);
       } else {
         isReorderMode = false;
+        closeFeedModeDropdowns();
         if (reorderBar) reorderBar.classList.add('hidden');
         postBtns.forEach((btn) => btn.classList.add('hidden'));
+        feedCarets.forEach((el) => el.classList.add('hidden'));
         if (drawerAuthBtn) drawerAuthBtn.textContent = 'Login';
         if (readerAdminActions) readerAdminActions.classList.add('hidden');
         if (aboutAdminActions) aboutAdminActions.classList.add('hidden');
@@ -5554,6 +5914,8 @@
         if (catalogPanel) catalogPanel.classList.add('hidden');
         toggleAboutBioEditor(false);
       }
+
+      syncFeedModeUI();
 
       if (firstCloudLoadCompleted) {
         renderMasonryFeed();
@@ -6508,6 +6870,7 @@
 
       if (e.key === 'Escape') {
         closeArchiveDropdowns();
+        closeFeedModeDropdowns();
         const loginModal = document.getElementById('login-modal');
         if (!loginModal.classList.contains('hidden')) {
           closeLoginModal();
@@ -6703,7 +7066,11 @@
       toggleShowAllMonths,
       toggleActiveModalArtworkSpan,
       setActiveModalArtworkAspect,
-      handleUploadCustomArtwork
+      handleUploadCustomArtwork,
+      handleFeedNavClick,
+      selectFeedDisplayMode,
+      applyFeedPeriodFilter,
+      clearFeedPeriodDates
     });
 
     // Real-time Auth State Sync
@@ -6787,6 +7154,17 @@
             }
             if (Array.isArray(data.customPostOrder)) {
               customPostOrder = data.customPostOrder;
+            }
+            if (data.feedDisplayConfig && (data.feedDisplayConfig.mode === 'monthly' || data.feedDisplayConfig.mode === 'period')) {
+              feedDisplayConfig = {
+                mode: data.feedDisplayConfig.mode,
+                startDate: data.feedDisplayConfig.startDate || '',
+                endDate: data.feedDisplayConfig.endDate || ''
+              };
+              try {
+                localStorage.setItem(FEED_DISPLAY_KEY, JSON.stringify(feedDisplayConfig));
+              } catch (_) {}
+              syncFeedModeUI();
             }
             if (data.seededOnce === true) {
               cloudHasSeededOnce = true;
