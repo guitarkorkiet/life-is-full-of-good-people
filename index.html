@@ -42,6 +42,7 @@
     :root {
       --bg-canvas: #eeeeed;
       --surface: #ffffff;
+      --surface-alt: #f7f7f6;
       --ink: #141414;
       --muted: #666664;
       --hairline: #d6d6d4;
@@ -50,15 +51,60 @@
       --select-solid: rgba(20, 20, 20, 0.24);
     }
 
+    /* Ambient Daylight-to-Night subtle canvas warmth */
+    :root[data-theme="light"][data-ambient="morning"] {
+      --bg-canvas: #edf0ee;
+      --surface: #ffffff;
+      --surface-alt: #f6f8f7;
+    }
+    :root[data-theme="light"][data-ambient="afternoon"] {
+      --bg-canvas: #f1eee7;
+      --surface: #fffefb;
+      --surface-alt: #f7f4ee;
+    }
+    :root[data-theme="light"][data-ambient="night"] {
+      --bg-canvas: #e9e9ec;
+      --surface: #fdfdfe;
+      --surface-alt: #f2f2f5;
+    }
+
+    /* Dark Theme (Night) */
+    :root[data-theme="dark"] {
+      --bg-canvas: #121315;
+      --surface: #1b1c1f;
+      --surface-alt: #232428;
+      --ink: #eaeae6;
+      --muted: #989892;
+      --hairline: #303136;
+    }
+    :root[data-theme="dark"][data-ambient="morning"] {
+      --bg-canvas: #141618;
+      --surface: #1c1f22;
+    }
+    :root[data-theme="dark"][data-ambient="afternoon"] {
+      --bg-canvas: #171513;
+      --surface: #201d1a;
+    }
+    :root[data-theme="dark"][data-ambient="night"] {
+      --bg-canvas: #101113;
+      --surface: #191a1d;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      transition: background-color 0.35s ease, color 0.25s ease;
+    }
+
     ::selection {
       background-color: var(--select-bg);
-      color: #141414;
+      color: var(--ink);
     }
 
     /* Exact 4-column Swiss grid shared by Headbar and Desktop Masonry Feed */
@@ -70,12 +116,14 @@
       padding-right: 18px;
     }
 
-    /* Responsive Masonry Grid: 1 col (<640px), 2 cols (640px-1023px), 4 cols (>=1024px) */
+    /* Responsive Editorial Grid supporting 1-col & 2-col (lg:col-span-2) cards */
     .swiss-masonry-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       column-gap: 18px;
       row-gap: 18px;
+      align-items: start;
+      grid-auto-flow: dense;
       padding-left: 14px;
       padding-right: 14px;
     }
@@ -215,16 +263,123 @@
       transform: translateY(0);
     }
 
+    /* Theme-aware overrides for utility classes & cards */
+    body.bg-\[\#eeeeed\] {
+      background-color: var(--bg-canvas) !important;
+    }
+    body.bg-\[\#ffffff\],
+    #view-about {
+      background-color: var(--surface) !important;
+    }
+    .post-card,
+    .diary-card {
+      background-color: var(--surface);
+      border-color: var(--hairline);
+    }
+    .diary-card {
+      border-top-color: var(--ink);
+    }
+    .post-card:hover,
+    .diary-card:hover {
+      border-color: var(--ink);
+    }
+    .nav-pill,
+    .nav-pill:hover,
+    .nav-pill.active {
+      color: var(--ink);
+    }
+    .tag-chip {
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+    }
+
+    :root[data-theme="dark"] .bg-\[\#ffffff\] {
+      background-color: var(--surface) !important;
+    }
+    :root[data-theme="dark"] .bg-\[\#ffffff\]\/92 {
+      background-color: rgba(25, 26, 29, 0.92) !important;
+    }
+    :root[data-theme="dark"] .bg-\[\#eeeeed\] {
+      background-color: var(--bg-canvas) !important;
+    }
+    :root[data-theme="dark"] .bg-\[\#f7f7f6\] {
+      background-color: var(--surface-alt) !important;
+    }
+    :root[data-theme="dark"] .text-\[\#141414\] {
+      color: var(--ink) !important;
+    }
+    :root[data-theme="dark"] .text-\[\#666664\] {
+      color: var(--muted) !important;
+    }
+    :root[data-theme="dark"] .border-\[\#141414\] {
+      border-color: var(--ink) !important;
+    }
+    :root[data-theme="dark"] .border-\[\#d6d6d4\],
+    :root[data-theme="dark"] .border-\[\#eeeeed\] {
+      border-color: var(--hairline) !important;
+    }
+    :root[data-theme="dark"] header span.bg-\[\#141414\] {
+      background-color: var(--ink) !important;
+    }
+    :root[data-theme="dark"] #toast,
+    :root[data-theme="dark"] #new-post-banner-wrap > div {
+      background-color: var(--ink) !important;
+      color: var(--bg-canvas) !important;
+      border-color: var(--hairline) !important;
+    }
+
+    /* Post Status States (Draft / Scheduled dashed-border previews for Admin) */
+    .post-status-draft {
+      border-style: dashed !important;
+      border-width: 1.5px !important;
+      opacity: 0.88;
+    }
+    .post-status-scheduled {
+      border-style: dashed !important;
+      border-width: 1.5px !important;
+    }
+
+    /* Admin Re-order Mode visual cues */
+    .reorder-mode-card {
+      cursor: grab !important;
+      border-style: dashed !important;
+    }
+    .reorder-mode-card:active {
+      cursor: grabbing !important;
+    }
+    .reorder-drag-over {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      transform: scale(0.99);
+    }
+
+    /* Real-Time Sync Pulse on 10px square indicator dot */
+    @keyframes syncDotPulse {
+      0%   { transform: scale(1);   box-shadow: 0 0 0 0 var(--select-solid); }
+      50%  { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(184, 50, 39, 0.28); background-color: #b83227; }
+      100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(184, 50, 39, 0); }
+    }
+    @keyframes syncDotBreathe {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
+    }
+    .sync-pulse-active {
+      animation: syncDotPulse 0.9s ease-out 2;
+    }
+    .sync-pulse-recent {
+      animation: syncDotBreathe 2.8s ease-in-out infinite;
+    }
+
     /* Custom minimal scrollbar */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
     }
     ::-webkit-scrollbar-track {
-      background: #eeeeed;
+      background: var(--bg-canvas);
     }
     ::-webkit-scrollbar-thumb {
-      background: #141414;
+      background: var(--ink);
     }
   </style>
 </head>
@@ -236,14 +391,25 @@
   <header id="site-header" class="sticky top-0 z-40 w-full bg-[#ffffff] border-b border-[#141414]">
     <!-- Desktop 4-Column Aligned Bar (>= 1024px) -->
     <div class="hidden lg:grid swiss-grid-4 h-[44px] items-center">
-      <!-- Column 1: Wordmark -->
-      <div class="min-w-0">
+      <!-- Column 1: Wordmark | Live Headbar Clock -->
+      <div class="min-w-0 flex items-center gap-1.5">
         <button
           type="button"
           onclick="resetAllFilters()"
-          class="brand-handwriting text-[15px] leading-none text-[#141414] text-left truncate max-w-full hover:opacity-75 transition-opacity"
+          class="brand-handwriting text-[14.5px] leading-none text-[#141414] text-left truncate hover:opacity-75 transition-opacity"
         >
           life is full of good people
+        </button>
+        <span class="font-mono text-[10.5px] text-[#666664] select-none shrink-0">|</span>
+        <button
+          type="button"
+          onclick="toggleClockTimezone()"
+          class="inline-flex items-center gap-1 font-mono text-[10px] text-[#666664] hover:text-[#141414] select-box-hover px-1 py-0.5 shrink-0 whitespace-nowrap"
+          title="Click to switch BKK / Local time"
+        >
+          <span data-clock-tz>BKK</span>
+          <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
+          <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[9px] tracking-wider">NIGHT</span>
         </button>
       </div>
 
@@ -307,7 +473,16 @@
         >
           about
         </button>
-        <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-theme-toggle
+            onclick="cycleThemeMode()"
+            class="font-mono text-[10px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover uppercase"
+            title="Switch Light (Day) / Dark (Night) / Auto theme"
+          >
+            AUTO
+          </button>
           <button
             type="button"
             data-admin-post-btn
@@ -316,7 +491,7 @@
           >
             + post
           </button>
-          <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+          <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
           <button
             type="button"
             onclick="toggleSearchDrawer()"
@@ -334,13 +509,26 @@
 
     <!-- Tablet / Half-Screen Balanced 3-Zone Bar (640px – 1023px) -->
     <div class="hidden sm:flex lg:hidden h-[44px] px-[18px] items-center justify-between gap-3">
-      <button
-        type="button"
-        onclick="resetAllFilters()"
-        class="brand-handwriting text-[14.5px] leading-none text-[#141414] truncate max-w-[36%] hover:opacity-75"
-      >
-        life is full of good people
-      </button>
+      <div class="flex items-center gap-1.5 min-w-0 max-w-[54%]">
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75"
+        >
+          life is full of good people
+        </button>
+        <span class="font-mono text-[10px] text-[#666664] select-none shrink-0">|</span>
+        <button
+          type="button"
+          onclick="toggleClockTimezone()"
+          class="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#666664] hover:text-[#141414] select-box-hover px-1 py-0.5 shrink-0 whitespace-nowrap"
+          title="Click to switch BKK / Local time"
+        >
+          <span data-clock-tz>BKK</span>
+          <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
+          <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[8.5px] tracking-wider">NIGHT</span>
+        </button>
+      </div>
 
       <nav class="flex items-center justify-center gap-3 shrink-0">
         <button
@@ -373,13 +561,22 @@
       <div class="flex items-center gap-2 shrink-0">
         <button
           type="button"
+          data-theme-toggle
+          onclick="cycleThemeMode()"
+          class="font-mono text-[9.5px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] uppercase"
+          title="Toggle Day / Night / Auto theme"
+        >
+          AUTO
+        </button>
+        <button
+          type="button"
           data-admin-post-btn
           onclick="openComposerModal()"
           class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
         >
           + post
         </button>
-        <span class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+        <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
         <button
           type="button"
           onclick="toggleSearchDrawer()"
@@ -395,15 +592,36 @@
 
     <!-- Mobile Compact 2-Row Bar (< 640px) -->
     <div class="flex sm:hidden flex-col">
-      <div class="h-[40px] px-[14px] flex items-center justify-between gap-2 border-b border-[#eeeeed]">
-        <button
-          type="button"
-          onclick="resetAllFilters()"
-          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75"
-        >
-          life is full of good people
-        </button>
-        <div class="flex items-center gap-2 shrink-0">
+      <div class="h-[40px] px-[14px] flex items-center justify-between gap-1.5 border-b border-[#eeeeed]">
+        <div class="flex items-center gap-1 min-w-0">
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="brand-handwriting text-[13px] leading-none text-[#141414] truncate hover:opacity-75"
+          >
+            life is full of good people
+          </button>
+          <span class="font-mono text-[9.5px] text-[#666664] select-none shrink-0">|</span>
+          <button
+            type="button"
+            onclick="toggleClockTimezone()"
+            class="inline-flex items-center gap-1 font-mono text-[9px] text-[#666664] shrink-0 whitespace-nowrap"
+            title="Switch BKK / Local time"
+          >
+            <span data-clock-tz>BKK</span>
+            <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
+            <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[8px]">NIGHT</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            data-theme-toggle
+            onclick="cycleThemeMode()"
+            class="font-mono text-[9.5px] px-1 py-[2px] border border-[#d6d6d4] text-[#666664] uppercase"
+          >
+            AUTO
+          </button>
           <button
             type="button"
             data-admin-post-btn
@@ -412,7 +630,7 @@
           >
             + post
           </button>
-          <span class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+          <span data-sync-dot class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
           <button
             type="button"
             onclick="toggleSearchDrawer()"
@@ -546,6 +764,47 @@
         <div id="tag-directory-list" class="flex flex-wrap gap-1.5"></div>
       </div>
 
+      <!-- Display Theme Selector (Light / Dark / Auto Ambient) -->
+      <div class="pt-3 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
+        <span class="text-[#666664] uppercase tracking-wider">Display Theme // Ambient Daylight-to-Night</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" class="tag-chip">Day (Light)</button>
+          <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" class="tag-chip">Night (Dark)</button>
+          <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" class="tag-chip">Auto Sync</button>
+        </div>
+      </div>
+
+      <!-- Admin-Only Batch Tag Manager (Rename / Merge across all Firestore posts) -->
+      <div id="admin-tag-manager" class="hidden pt-3 border-t border-[#d6d6d4] space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-[#141414]">
+            ADMIN TAG MANAGER // Batch Rename or Merge Tags (Firestore Sync)
+          </span>
+          <span id="tag-mgr-status" class="font-mono text-[10px] text-[#666664]"></span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <select
+            id="tag-mgr-source"
+            class="bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none sm:w-[220px]"
+          ></select>
+          <span class="font-mono text-[11px] text-[#666664] text-center">→</span>
+          <input
+            id="tag-mgr-target"
+            type="text"
+            placeholder="ชื่อแท็กใหม่ หรือชื่อแท็กเดิมเพื่อรวม (Merge)..."
+            class="flex-1 bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+          />
+          <button
+            type="button"
+            id="tag-mgr-apply-btn"
+            onclick="handleBatchTagRenameMerge()"
+            class="font-mono text-[11px] px-3 py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85 shrink-0"
+          >
+            Rename / Merge →
+          </button>
+        </div>
+      </div>
+
       <!-- Admin-Only Selecting Box Theme Customizer -->
       <div id="admin-theme-customizer" class="hidden pt-3 border-t border-[#d6d6d4] space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -597,6 +856,61 @@
   <!-- MAIN VIEW 1: STAGGERED EDITORIAL MASONRY FEED                         -->
   <!-- ===================================================================== -->
   <main id="view-feed" class="flex-1 w-full pt-[18px] pb-16">
+    <!-- Floating Real-Time New-Post Banner (shown when scrolled down) -->
+    <div id="new-post-banner-wrap" class="hidden fixed top-[58px] sm:top-[56px] left-1/2 -translate-x-1/2 z-40">
+      <div class="flex items-center gap-1.5 bg-[#141414] text-[#ffffff] border border-[#141414] shadow-md px-3 py-1.5 font-mono text-[11px]">
+        <button
+          id="new-post-banner"
+          type="button"
+          onclick="jumpToNewPublishedPost()"
+          class="hover:underline cursor-pointer"
+        >
+          New note just published ↑
+        </button>
+        <button
+          type="button"
+          onclick="dismissNewPostBanner()"
+          class="ml-1 opacity-70 hover:opacity-100"
+          aria-label="Dismiss"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Re-order Mode Floating Toolbar -->
+    <div id="reorder-mode-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
+      <div class="bg-[#ffffff] border-2 border-dashed border-[#141414] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <div class="flex items-center gap-2 text-[#141414]">
+          <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] font-medium">RE-ORDER MODE</span>
+          <span class="text-[#666664]">Drag post cards or use ← / → controls to arrange custom order</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onclick="toggleShowAllMonths(true)"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414]"
+          >
+            All months
+          </button>
+          <button
+            type="button"
+            onclick="resetCustomPostOrder()"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414]"
+          >
+            Reset to date order
+          </button>
+          <button
+            type="button"
+            onclick="saveCustomPostOrderAndExit()"
+            class="px-2.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
+          >
+            Save & Done ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Active Filter Indicator Strip -->
     <div id="active-filter-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
       <div class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
@@ -635,6 +949,45 @@
         </button>
       </div>
     </div>
+
+    <!-- Month-by-Month Pagination Footer Bar -->
+    <nav
+      id="month-pagination-bar"
+      aria-label="Month pagination"
+      class="hidden px-[14px] sm:px-[18px] mt-10"
+    >
+      <div class="bg-[#ffffff] border border-[#141414] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <button
+          type="button"
+          id="month-prev-btn"
+          onclick="stepFeedMonth(1)"
+          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none"
+        >
+          ← Older Month
+        </button>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-center">
+          <span id="month-current-label" class="font-medium text-[#141414] uppercase"></span>
+          <button
+            type="button"
+            id="month-toggle-all-btn"
+            onclick="toggleShowAllMonths()"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[10px] text-[#666664] hover:text-[#141414] select-box-hover"
+          >
+            View all archive
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="month-next-btn"
+          onclick="stepFeedMonth(-1)"
+          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none"
+        >
+          Newer Month →
+        </button>
+      </div>
+    </nav>
   </main>
 
   <!-- ===================================================================== -->
@@ -870,9 +1223,25 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
           <!-- Admin-only Artwork Management Buttons -->
-          <div id="art-modal-admin-controls" class="hidden items-center gap-1.5">
+          <div id="art-modal-admin-controls" class="hidden flex-wrap items-center gap-1.5">
             <button
               type="button"
+              id="art-modal-span-btn"
+              onclick="toggleActiveModalArtworkSpan()"
+              class="font-mono text-[10.5px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover"
+              title="Toggle 1-column vs 2-column width span"
+            >
+              span: 1-col
+            </button>
+            <select
+              id="art-modal-aspect-select"
+              onchange="setActiveModalArtworkAspect(this.value)"
+              class="font-mono text-[10.5px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] text-[#141414] focus:outline-none cursor-pointer"
+              title="Select card aspect ratio"
+            ></select>
+            <button
+              type="button"
+              id="art-modal-swap-btn"
               onclick="swapActiveModalArtwork()"
               class="font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
               title="Replace this artwork slot & reorganize seeds (Admin only)"
@@ -967,11 +1336,55 @@
           </div>
         </div>
 
-        <!-- Admin-Only Expandable 34-Artwork Catalog Picker -->
-        <div id="art-catalog-panel" class="hidden p-4 sm:p-5 bg-[#eeeeed] space-y-3">
+        <!-- Admin-Only Expandable Artwork Catalog & Custom Poster Uploader -->
+        <div id="art-catalog-panel" class="hidden p-4 sm:p-5 bg-[#eeeeed] space-y-4">
+          <!-- Custom Artwork & Poster Uploader -->
+          <div class="p-3 bg-[#ffffff] border border-[#141414] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-[#141414]">
+                CUSTOM ARTWORK & POSTER UPLOADER (Firebase Storage → ARTWORK_CATALOG)
+              </span>
+              <span id="custom-art-upload-status" class="font-mono text-[10px] text-[#666664]"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input
+                id="custom-art-title"
+                type="text"
+                placeholder="Poster / Artwork title..."
+                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-thai text-[12px] text-[#141414] focus:outline-none"
+              />
+              <input
+                id="custom-art-tag"
+                type="text"
+                placeholder="Tag / Medium (e.g. Print / Poster)"
+                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="custom-art-file"
+                type="file"
+                accept="image/*"
+                class="flex-1 min-w-[160px] font-mono text-[10.5px] text-[#141414]"
+              />
+              <select
+                id="custom-art-aspect"
+                class="bg-[#eeeeed] border border-[#d6d6d4] px-2 py-1 font-mono text-[10px] text-[#141414]"
+              ></select>
+              <button
+                type="button"
+                id="custom-art-upload-btn"
+                onclick="handleUploadCustomArtwork()"
+                class="font-mono text-[10.5px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
+              >
+                + Upload & Assign
+              </button>
+            </div>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
-              ADMIN CATALOG // Select Replacement Artwork (Reorganizes Feed Seeds &amp; Counts Usage)
+              ADMIN CATALOG // Select Replacement Artwork (Excludes Pinned Clock #35)
             </div>
             <button
               type="button"
@@ -1035,6 +1448,67 @@
           </div>
         </div>
 
+        <!-- Status, Editable Timestamp & Grid Span Controls (Admin) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="composer-status" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+              Status
+            </label>
+            <select
+              id="composer-status"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-mono text-[12px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+            >
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Admin only)</option>
+              <option value="scheduled">Scheduled (Future)</option>
+            </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="composer-timestamp" class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">
+                Post Timestamp
+              </label>
+              <button
+                type="button"
+                onclick="setComposerTimestampNow()"
+                class="font-mono text-[9.5px] text-[#666664] hover:text-[#141414] underline"
+              >
+                Now
+              </button>
+            </div>
+            <input
+              id="composer-timestamp"
+              type="datetime-local"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-2 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
+            />
+          </div>
+
+          <div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+              Card Width Span
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                id="composer-span-1"
+                onclick="setComposerColSpan(1)"
+                class="font-mono text-[11px] py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
+              >
+                1-col
+              </button>
+              <button
+                type="button"
+                id="composer-span-2"
+                onclick="setComposerColSpan(2)"
+                class="font-mono text-[11px] py-1.5 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] hover:border-[#141414]"
+              >
+                2-col
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Optional / Diary Headline -->
         <div id="composer-headline-wrap" class="hidden">
           <label for="composer-headline" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
@@ -1051,13 +1525,12 @@
         <!-- Main Body -->
         <div>
           <label for="composer-body" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
-            Content (เนื้อหา)
+            Content (เนื้อหา — เว้นว่างได้หากอัปโหลดเฉพาะรูปภาพ)
           </label>
           <textarea
             id="composer-body"
             rows="5"
-            required
-            placeholder="เขียนความคิดช่วงนี้ หรือเล่าเรื่องราวในวันนี้..."
+            placeholder="เขียนความคิดช่วงนี้ หรือเว้นว่างไว้เพื่อโพสต์รูปภาพอย่างเดียว..."
             class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
           ></textarea>
         </div>
@@ -1149,7 +1622,8 @@
       getDocs,
       setDoc,
       deleteDoc,
-      onSnapshot
+      onSnapshot,
+      writeBatch
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
     import {
       getStorage,
@@ -1175,6 +1649,209 @@
 
     const POSTS_COL = collection(fbDb, 'posts');
     const SETTINGS_DOC = doc(fbDb, 'site_config', 'preferences');
+
+    /**
+     * LIVE HEADBAR CLOCK (BKK / LOCAL SYNC), THEME ENGINE & AMBIENT DAYLIGHT-TO-NIGHT SHIFT
+     */
+    const THEME_MODE_KEY = 'lifgp_theme_mode_v1';
+    const CLOCK_TZ_KEY = 'lifgp_clock_tz_v1';
+    let themeMode = 'auto'; // 'auto' | 'light' | 'dark'
+    let clockTzMode = 'bkk';  // 'bkk' | 'local'
+    try {
+      const savedTheme = localStorage.getItem(THEME_MODE_KEY);
+      if (['auto', 'light', 'dark'].includes(savedTheme)) themeMode = savedTheme;
+      const savedTz = localStorage.getItem(CLOCK_TZ_KEY);
+      if (['bkk', 'local'].includes(savedTz)) clockTzMode = savedTz;
+    } catch (_) {}
+
+    const ARTWORK_ASPECT_OPTIONS = [
+      { value: '1 / 1',    label: '1:1 Square' },
+      { value: '1 / 1.05', label: '1:1.05 Dial' },
+      { value: '4 / 5',    label: '4:5 Portrait' },
+      { value: '3 / 4',    label: '3:4 Editorial' },
+      { value: '2 / 3',    label: '2:3 Poster' },
+      { value: '9 / 16',   label: '9:16 Tall' },
+      { value: '5 / 4',    label: '5:4 Classic' },
+      { value: '4 / 3',    label: '4:3 Print' },
+      { value: '3 / 2',    label: '3:2 Photo' },
+      { value: '16 / 10',  label: '16:10 Wide' },
+      { value: '16 / 9',   label: '16:9 Cinema' },
+      { value: '21 / 9',   label: '21:9 Ultra' },
+      { value: '2 / 1',    label: '2:1 Banner' }
+    ];
+
+    function getSyncedClockDate() {
+      const now = new Date();
+      if (clockTzMode === 'bkk') {
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        return new Date(utcMs + 7 * 3600000);
+      }
+      return now;
+    }
+
+    function getClockParts() {
+      const d = getSyncedClockDate();
+      const hours = d.getHours();
+      const minutes = d.getMinutes();
+      const seconds = d.getSeconds();
+      const hh = String(hours).padStart(2, '0');
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      const period = (hours >= 5 && hours < 12)
+        ? 'MORNING'
+        : (hours >= 12 && hours < 18)
+          ? 'AFTERNOON'
+          : 'NIGHT';
+      return {
+        date: d,
+        hours,
+        minutes,
+        seconds,
+        timeStr: `${hh}:${mm}:${ss}`,
+        shortStr: `${hh}:${mm}`,
+        period,
+        tzLabel: clockTzMode === 'bkk' ? 'BKK' : 'LOC'
+      };
+    }
+
+    function getEffectiveTheme() {
+      if (themeMode === 'light' || themeMode === 'dark') return themeMode;
+      const { hours } = getClockParts();
+      return (hours >= 6 && hours < 18) ? 'light' : 'dark';
+    }
+
+    function getAmbientCanvasState() {
+      const { period } = getClockParts();
+      const effective = getEffectiveTheme();
+      const isDark = effective === 'dark';
+      return {
+        isDark,
+        period,
+        ambientTint: isDark
+          ? (period === 'AFTERNOON' ? 'rgba(18, 15, 12, 0.24)' : 'rgba(10, 14, 22, 0.28)')
+          : (period === 'AFTERNOON'
+              ? 'rgba(255, 224, 178, 0.08)'
+              : period === 'MORNING'
+                ? 'rgba(220, 238, 255, 0.06)'
+                : 'rgba(18, 24, 42, 0.09)')
+      };
+    }
+
+    function applyThemeAndAmbient() {
+      const { period } = getClockParts();
+      const effective = getEffectiveTheme();
+      document.documentElement.dataset.theme = effective;
+      document.documentElement.dataset.ambient = period.toLowerCase();
+
+      const labelMap = { auto: effective === 'dark' ? 'AUTO·☾' : 'AUTO·☀', light: 'DAY', dark: 'NIGHT' };
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.textContent = labelMap[themeMode] || 'AUTO';
+      });
+      document.querySelectorAll('[data-theme-opt]').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-opt') === themeMode);
+      });
+    }
+
+    function setThemeMode(mode) {
+      if (!['light', 'dark', 'auto'].includes(mode)) return;
+      themeMode = mode;
+      try { localStorage.setItem(THEME_MODE_KEY, mode); } catch (_) {}
+      applyThemeAndAmbient();
+      showToast(`Theme → ${mode.toUpperCase()}`);
+    }
+
+    function cycleThemeMode() {
+      const order = ['auto', 'light', 'dark'];
+      const next = order[(order.indexOf(themeMode) + 1) % order.length];
+      setThemeMode(next);
+    }
+
+    function toggleClockTimezone() {
+      clockTzMode = clockTzMode === 'bkk' ? 'local' : 'bkk';
+      try { localStorage.setItem(CLOCK_TZ_KEY, clockTzMode); } catch (_) {}
+      updateLiveHeadbarClock();
+      applyThemeAndAmbient();
+      showToast(`Clock synced → ${clockTzMode === 'bkk' ? 'Bangkok (UTC+7)' : 'Local Time'}`);
+    }
+
+    let lastClockMinute = -1;
+    function updateLiveHeadbarClock() {
+      const info = getClockParts();
+      document.querySelectorAll('[data-live-clock]').forEach((el) => {
+        el.textContent = info.timeStr;
+      });
+      document.querySelectorAll('[data-day-period]').forEach((el) => {
+        el.textContent = info.period;
+      });
+      document.querySelectorAll('[data-clock-tz]').forEach((el) => {
+        el.textContent = info.tzLabel;
+      });
+      if (info.minutes !== lastClockMinute) {
+        lastClockMinute = info.minutes;
+        applyThemeAndAmbient();
+        if (
+          firstCloudLoadCompleted &&
+          currentView === 'feed' &&
+          !isReorderMode &&
+          !document.querySelector('[data-post-menu-dropdown]:not(.hidden)')
+        ) {
+          // Refresh relative timestamps and check if any scheduled posts became due
+          renderMasonryFeed();
+        }
+      }
+    }
+
+    function startLiveHeadbarClock() {
+      updateLiveHeadbarClock();
+      applyThemeAndAmbient();
+      setInterval(updateLiveHeadbarClock, 1000);
+    }
+
+    function populateAspectSelects() {
+      ['art-modal-aspect-select', 'custom-art-aspect'].forEach((id) => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = ARTWORK_ASPECT_OPTIONS
+          .map((opt) => `<option value="${opt.value}">${opt.label}</option>`)
+          .join('');
+      });
+    }
+
+    /**
+     * REAL-TIME SYNC PULSE & NEW-POST BANNER HELPERS
+     */
+    let syncPulseTimeout = null;
+    function triggerSyncPulse() {
+      const dots = document.querySelectorAll('[data-sync-dot]');
+      dots.forEach((dot) => {
+        dot.classList.remove('sync-pulse-active');
+        void dot.offsetWidth;
+        dot.classList.add('sync-pulse-active', 'sync-pulse-recent');
+      });
+      clearTimeout(syncPulseTimeout);
+      syncPulseTimeout = setTimeout(() => {
+        dots.forEach((dot) => dot.classList.remove('sync-pulse-active'));
+      }, 2000);
+    }
+
+    function showNewPostBanner() {
+      const wrap = document.getElementById('new-post-banner-wrap');
+      if (wrap) wrap.classList.remove('hidden');
+    }
+
+    function dismissNewPostBanner() {
+      const wrap = document.getElementById('new-post-banner-wrap');
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function jumpToNewPublishedPost() {
+      dismissNewPostBanner();
+      showAllMonthsOverride = false;
+      paginatedMonthKey = null;
+      if (currentView !== 'feed') switchView('feed');
+      refreshFeedAndUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     /**
      * MUTED PASTEL & SOFT CHARCOAL SOLID COLOR PALETTE (NO HARSH/NEON COLORS)
@@ -1772,8 +2449,41 @@
       }
     ];
 
+    // 35th Artwork: Pinned Real-Time Generative Clock (always first item, sorted out of the 34 rotating pool)
+    const CLOCK_ARTWORK = {
+      id: 'swiss-meridian-clock',
+      index: '35',
+      source: 'procedural',
+      category: 'Generative',
+      title: 'Swiss Meridian',
+      tag: 'Timepiece / Real-Time Sync',
+      aspect: '1 / 1.05',
+      widthClass: 'w-full',
+      bg: '#f2f1ed',
+      mode: 'realtimeClock',
+      desc: 'Kinetic Swiss dial synchronized to real-time hours, minutes, and continuous sub-second sweep.'
+    };
+
+    const BASE_ROTATING_ARTWORKS = ARTWORK_CATALOG.slice();
+    let customArtworks = [];
+
+    function rebuildArtworkCatalog() {
+      ARTWORK_CATALOG.length = 0;
+      ARTWORK_CATALOG.push(...BASE_ROTATING_ARTWORKS, ...customArtworks, CLOCK_ARTWORK);
+      const toggleBtn = document.getElementById('art-catalog-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.textContent = `catalog (${BASE_ROTATING_ARTWORKS.length + customArtworks.length})`;
+      }
+    }
+
+    function getRotatingArtworkPool() {
+      return [...BASE_ROTATING_ARTWORKS, ...customArtworks];
+    }
+
+    rebuildArtworkCatalog();
+
     /**
-     * ARTWORK OVERRIDE, SOLID COLOR SLOT CUSTOMIZER & SEED REORGANIZATION ENGINE
+     * ARTWORK OVERRIDE, SOLID COLOR SLOT CUSTOMIZER, LAYOUT SPANS & CUSTOM ORDER ENGINE
      */
     const ART_OVERRIDES_KEY = 'lifgp_artwork_overrides_v2';
     const ART_STATS_KEY = 'lifgp_artwork_stats_v2';
@@ -1782,6 +2492,8 @@
 
     let artworkOverrides = {};
     let artworkReplacementCounts = {};
+    let clockLayoutOverride = { colSpan: 1, aspect: CLOCK_ARTWORK.aspect };
+    let customPostOrder = [];
     let currentFeedSlotAssignments = [];
     let cloudHasSeededOnce = false;
     let firstCloudLoadCompleted = false;
@@ -1816,12 +2528,16 @@
             selectTheme: selectThemeState,
             artworkOverrides,
             artworkReplacementCounts,
+            customArtworks,
+            clockLayoutOverride,
+            customPostOrder,
             seededOnce: cloudHasSeededOnce,
             ...extraFields,
             updatedAt: Date.now()
           },
           { merge: true }
         );
+        triggerSyncPulse();
       } catch (err) {
         console.warn('Cloud preferences sync skipped:', err);
         const code = err && err.code ? ` (${err.code})` : '';
@@ -1829,7 +2545,22 @@
       }
     }
 
+    function getPinnedClockPlan() {
+      return {
+        slot: -1,
+        artwork: CLOCK_ARTWORK,
+        seed: 35,
+        customSolidColor: null,
+        colSpan: clockLayoutOverride.colSpan === 2 ? 2 : 1,
+        aspect: clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect,
+        isSwapped: false,
+        slotSwapCount: 0,
+        totalUsedAsReplacement: 0
+      };
+    }
+
     function computeReorganizedSlotAssignments(totalSlots) {
+      const pool = getRotatingArtworkPool();
       const assignments = [];
       let prevArtworkId = null;
       let rollingCursor = 0;
@@ -1838,27 +2569,27 @@
         const override = artworkOverrides[String(slot)];
         let chosen = null;
 
-        if (override && override.artworkId) {
-          chosen = ARTWORK_CATALOG.find((a) => a.id === override.artworkId) || null;
+        if (override && override.artworkId && override.artworkId !== CLOCK_ARTWORK.id) {
+          chosen = pool.find((a) => a.id === override.artworkId) || null;
         }
 
         if (!chosen) {
-          let candidate = ARTWORK_CATALOG[rollingCursor % ARTWORK_CATALOG.length];
-          if (candidate.id === prevArtworkId && ARTWORK_CATALOG.length > 1) {
+          let candidate = pool[rollingCursor % pool.length];
+          if (candidate.id === prevArtworkId && pool.length > 1) {
             rollingCursor++;
-            candidate = ARTWORK_CATALOG[rollingCursor % ARTWORK_CATALOG.length];
+            candidate = pool[rollingCursor % pool.length];
           }
           chosen = candidate;
           rollingCursor++;
         } else {
-          const foundIdx = ARTWORK_CATALOG.findIndex((a) => a.id === chosen.id);
+          const foundIdx = pool.findIndex((a) => a.id === chosen.id);
           if (foundIdx !== -1) {
             rollingCursor = foundIdx + 1;
           }
         }
 
         const swapGen = override ? (override.swapCount || 1) : 0;
-        const catalogIdx = ARTWORK_CATALOG.findIndex((a) => a.id === chosen.id);
+        const catalogIdx = pool.findIndex((a) => a.id === chosen.id);
         const reorganizedSeed = slot * 11 + swapGen * 17 + Math.max(0, catalogIdx);
         const customSolidColor = override && override.customSolidColor
           ? override.customSolidColor
@@ -1869,7 +2600,9 @@
           artwork: chosen,
           seed: reorganizedSeed,
           customSolidColor,
-          isSwapped: Boolean(override),
+          colSpan: override && override.colSpan === 2 ? 2 : 1,
+          aspect: (override && override.aspect) || chosen.aspect,
+          isSwapped: Boolean(override && override.artworkId),
           slotSwapCount: swapGen,
           totalUsedAsReplacement: artworkReplacementCounts[chosen.id] || 0
         });
@@ -1882,25 +2615,28 @@
     }
 
     function replaceSlotArtwork(slot, targetArtworkId = null) {
-      if (!isAdmin) return;
+      if (!isAdmin || slot === -1) return;
+      const pool = getRotatingArtworkPool();
       const currentAssignment = currentFeedSlotAssignments[slot];
       const currentArtId = currentAssignment
         ? currentAssignment.artwork.id
-        : ARTWORK_CATALOG[slot % ARTWORK_CATALOG.length].id;
+        : pool[slot % pool.length].id;
 
       let nextArt = null;
       if (targetArtworkId) {
-        nextArt = ARTWORK_CATALOG.find((a) => a.id === targetArtworkId);
+        if (targetArtworkId === CLOCK_ARTWORK.id) return;
+        nextArt = pool.find((a) => a.id === targetArtworkId);
       } else {
-        const curIdx = ARTWORK_CATALOG.findIndex((a) => a.id === currentArtId);
-        nextArt = ARTWORK_CATALOG[(curIdx + 1) % ARTWORK_CATALOG.length];
+        const curIdx = pool.findIndex((a) => a.id === currentArtId);
+        nextArt = pool[(curIdx + 1) % pool.length];
       }
       if (!nextArt) return;
 
-      const prevSlotOverride = artworkOverrides[String(slot)];
-      const nextSlotSwapCount = (prevSlotOverride ? prevSlotOverride.swapCount : 0) + 1;
+      const prevSlotOverride = artworkOverrides[String(slot)] || {};
+      const nextSlotSwapCount = (prevSlotOverride.swapCount || 0) + 1;
 
       artworkOverrides[String(slot)] = {
+        ...prevSlotOverride,
         artworkId: nextArt.id,
         swapCount: nextSlotSwapCount,
         customSolidColor: nextArt.source === 'solid' ? (nextArt.solidColor || '#e4e0d8') : null,
@@ -1926,17 +2662,88 @@
       showToast(`Swapped → ${nextArt.title} · Seed #${String(newSeed + 1).padStart(2, '0')} (Used ${totalCount}×)`);
     }
 
+    function toggleArtworkSlotSpan(slot) {
+      if (!isAdmin) return;
+      if (slot === -1) {
+        clockLayoutOverride.colSpan = clockLayoutOverride.colSpan === 2 ? 1 : 2;
+        persistArtworkPreferences();
+        renderMasonryFeed();
+        if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === -1) {
+          syncArtworkModalUI();
+        }
+        showToast(`Clock span → ${clockLayoutOverride.colSpan}-col`);
+        return;
+      }
+      const plan = currentFeedSlotAssignments[slot];
+      const prev = artworkOverrides[String(slot)] || {};
+      const nextSpan = (prev.colSpan || (plan && plan.colSpan) || 1) === 2 ? 1 : 2;
+      artworkOverrides[String(slot)] = {
+        ...prev,
+        artworkId: prev.artworkId || (plan && plan.artwork.id) || null,
+        colSpan: nextSpan,
+        updatedAt: Date.now()
+      };
+      persistArtworkPreferences();
+      renderMasonryFeed();
+      if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === slot) {
+        syncArtworkModalUI();
+      }
+      showToast(`Artwork span → ${nextSpan}-col`);
+    }
+
+    function setArtworkSlotAspect(slot, aspectVal) {
+      if (!isAdmin) return;
+      if (slot === -1) {
+        clockLayoutOverride.aspect = aspectVal;
+        persistArtworkPreferences();
+        renderMasonryFeed();
+        if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === -1) {
+          syncArtworkModalUI();
+        }
+        const match = ARTWORK_ASPECT_OPTIONS.find((o) => o.value === aspectVal);
+        showToast(`Clock ratio → ${match ? match.label : aspectVal}`);
+        return;
+      }
+      const plan = currentFeedSlotAssignments[slot];
+      const prev = artworkOverrides[String(slot)] || {};
+      artworkOverrides[String(slot)] = {
+        ...prev,
+        artworkId: prev.artworkId || (plan && plan.artwork.id) || null,
+        aspect: aspectVal,
+        updatedAt: Date.now()
+      };
+      persistArtworkPreferences();
+      renderMasonryFeed();
+      if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === slot) {
+        syncArtworkModalUI();
+      }
+      const match = ARTWORK_ASPECT_OPTIONS.find((o) => o.value === aspectVal);
+      showToast(`Aspect ratio → ${match ? match.label : aspectVal}`);
+    }
+
+    function cycleArtworkSlotAspect(slot) {
+      if (!isAdmin) return;
+      const currentAspect = slot === -1
+        ? (clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect)
+        : ((currentFeedSlotAssignments[slot] && currentFeedSlotAssignments[slot].aspect) || '1 / 1');
+      const idx = ARTWORK_ASPECT_OPTIONS.findIndex((o) => o.value === currentAspect);
+      const next = ARTWORK_ASPECT_OPTIONS[(idx + 1) % ARTWORK_ASPECT_OPTIONS.length];
+      setArtworkSlotAspect(slot, next.value);
+    }
+
     function applySlotSolidColor(slot, hexColor, colorName = '') {
       if (!isAdmin) return;
       const targetSlot = (slot === null || slot === undefined) ? activeArtworkSlot : slot;
+      if (targetSlot === -1) return;
       const currentAssignment = currentFeedSlotAssignments[targetSlot];
       const currentArt = currentAssignment ? currentAssignment.artwork : ARTWORK_CATALOG[activeArtworkIdx];
       if (!currentArt) return;
 
-      const prevSlotOverride = artworkOverrides[String(targetSlot)];
+      const prevSlotOverride = artworkOverrides[String(targetSlot)] || {};
       artworkOverrides[String(targetSlot)] = {
+        ...prevSlotOverride,
         artworkId: currentArt.id,
-        swapCount: prevSlotOverride ? (prevSlotOverride.swapCount || 1) : 1,
+        swapCount: prevSlotOverride.swapCount || 1,
         customSolidColor: hexColor,
         updatedAt: Date.now()
       };
@@ -2895,6 +3702,154 @@
           });
           break;
         }
+
+        case 'realtimeClock': {
+          const ambient = getAmbientCanvasState();
+          const isNightDial = ambient.isDark;
+
+          // Surface synced to ambient daylight warmth vs nocturnal slate
+          ctx.fillStyle = isNightDial
+            ? '#191a1d'
+            : (ambient.period === 'AFTERNOON' ? '#f4f0e8' : '#f2f1ed');
+          ctx.fillRect(0, 0, w, h);
+
+          const now = getSyncedClockDate();
+          const ms = now.getMilliseconds();
+          const sec = now.getSeconds() + ms / 1000;
+          const min = now.getMinutes() + sec / 60;
+          const hr = (now.getHours() % 12) + min / 60;
+          const hr24 = now.getHours() + min / 60;
+
+          // Subtle cursor parallax
+          const cx = w * 0.5 + (mx - 0.5) * 10 * hoverAmt;
+          const cy = h * 0.5 + (my - 0.5) * 10 * hoverAmt;
+          const radius = Math.min(w, h) * 0.37;
+
+          // Subtle radial dial shadow
+          const dialGrad = ctx.createRadialGradient(
+            cx - radius * 0.2,
+            cy - radius * 0.2,
+            radius * 0.05,
+            cx,
+            cy,
+            radius * 1.15
+          );
+          if (isNightDial) {
+            dialGrad.addColorStop(0, '#27292e');
+            dialGrad.addColorStop(0.75, '#1d1e22');
+            dialGrad.addColorStop(1, '#141518');
+          } else {
+            dialGrad.addColorStop(0, '#ffffff');
+            dialGrad.addColorStop(0.75, '#ecebe6');
+            dialGrad.addColorStop(1, '#dedcd5');
+          }
+          ctx.fillStyle = dialGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Outer hairline border
+          ctx.strokeStyle = isNightDial ? 'rgba(234, 234, 230, 0.24)' : 'rgba(20, 20, 20, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // 24-hour daylight progress arc (inner ring)
+          const dayStart = -Math.PI / 2;
+          const dayProgress = (hr24 / 24) * Math.PI * 2;
+          ctx.strokeStyle = isNightDial ? 'rgba(234, 234, 230, 0.1)' : 'rgba(20, 20, 20, 0.08)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 0.66, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = isNightDial ? 'rgba(234, 234, 230, 0.55)' : 'rgba(20, 20, 20, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 0.66, dayStart, dayStart + dayProgress);
+          ctx.stroke();
+
+          // 60 Precision Swiss ticks (reacts gently as second hand passes)
+          for (let i = 0; i < 60; i++) {
+            const ang = (i / 60) * Math.PI * 2 - Math.PI / 2;
+            const isHour = i % 5 === 0;
+            const isQuarter = i % 15 === 0;
+
+            const diff = Math.min(Math.abs(sec - i), 60 - Math.abs(sec - i));
+            const pulse = diff < 1.5 ? (1 - diff / 1.5) * 4 : 0;
+
+            const outerR = radius * 0.92;
+            const innerR = radius * (isQuarter ? 0.78 : isHour ? 0.83 : 0.88) - pulse;
+
+            ctx.strokeStyle = isHour
+              ? (isNightDial ? '#eaeae6' : '#141414')
+              : (isNightDial ? 'rgba(234, 234, 230, 0.35)' : 'rgba(20, 20, 20, 0.35)');
+            ctx.lineWidth = isQuarter ? 1.75 : isHour ? 1.25 : 0.85;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR);
+            ctx.lineTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR);
+            ctx.stroke();
+          }
+
+          // Monospace live digital readout tucked cleanly inside the lower dial
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const ss = String(now.getSeconds()).padStart(2, '0');
+          ctx.fillStyle = isNightDial ? 'rgba(234, 234, 230, 0.62)' : 'rgba(20, 20, 20, 0.55)';
+          ctx.font = `${Math.max(9, Math.round(radius * 0.11))}px "IBM Plex Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${hh}:${mm}:${ss}`, cx, cy + radius * 0.38);
+
+          // Hour Hand
+          const hrAng = (hr / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.strokeStyle = isNightDial ? '#eaeae6' : '#141414';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(hrAng) * (radius * 0.12), cy - Math.sin(hrAng) * (radius * 0.12));
+          ctx.lineTo(cx + Math.cos(hrAng) * (radius * 0.52), cy + Math.sin(hrAng) * (radius * 0.52));
+          ctx.stroke();
+
+          // Minute Hand
+          const minAng = (min / 60) * Math.PI * 2 - Math.PI / 2;
+          ctx.strokeStyle = isNightDial ? '#eaeae6' : '#141414';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(minAng) * (radius * 0.16), cy - Math.sin(minAng) * (radius * 0.16));
+          ctx.lineTo(cx + Math.cos(minAng) * (radius * 0.78), cy + Math.sin(minAng) * (radius * 0.78));
+          ctx.stroke();
+
+          // Continuous Second Hand + Counterweight
+          const secAng = (sec / 60) * Math.PI * 2 - Math.PI / 2;
+          ctx.strokeStyle = isNightDial ? '#e0483b' : '#b83227';
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(cx - Math.cos(secAng) * (radius * 0.22), cy - Math.sin(secAng) * (radius * 0.22));
+          ctx.lineTo(cx + Math.cos(secAng) * (radius * 0.88), cy + Math.sin(secAng) * (radius * 0.88));
+          ctx.stroke();
+
+          // Center Pivot Cap
+          ctx.fillStyle = isNightDial ? '#eaeae6' : '#141414';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isNightDial ? '#191a1d' : '#f2f1ed';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          break;
+        }
+      }
+
+      // Ambient Daylight-to-Night generative lighting veil
+      if (mode !== 'solidField' && mode !== 'realtimeClock') {
+        const ambient = getAmbientCanvasState();
+        ctx.fillStyle = ambient.ambientTint;
+        ctx.fillRect(0, 0, w, h);
       }
 
       ctx.restore();
@@ -3085,11 +4040,16 @@
 
     let allPosts = [];
     let isAdmin = false;
+    let isReorderMode = false;
+    let draggedPostId = null;
     let currentView = 'feed';
     let selectedYear = null;
     let selectedMonth = null;
     let currentTagFilter = null;
     let currentSearchQuery = '';
+    let paginatedMonthKey = null;
+    let showAllMonthsOverride = false;
+    let knownVisiblePostIds = new Set();
     let activeTileStates = [];
     let lastMasonryColumnCount = 0;
 
@@ -3188,23 +4148,185 @@
       return `${day} ${mon} ${year} · ${hr}:${min}`;
     }
 
+    function getEffectivePostStatus(post) {
+      const st = post && post.status ? post.status : 'published';
+      if (st === 'draft') return 'draft';
+      if (st === 'scheduled' && Number(post.createdAt) > Date.now()) return 'scheduled';
+      return 'published';
+    }
+
+    function isPostVisibleToCurrentUser(post) {
+      if (isAdmin) return true;
+      return getEffectivePostStatus(post) === 'published';
+    }
+
+    function getVisiblePosts() {
+      return allPosts.filter(isPostVisibleToCurrentUser);
+    }
+
+    function getMonthKeyFromTs(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getAvailableMonths(postsList) {
+      const map = new Map();
+      postsList.forEach((p) => {
+        const d = new Date(p.createdAt);
+        const key = getMonthKeyFromTs(p.createdAt);
+        if (!map.has(key)) {
+          map.set(key, { key, year: d.getFullYear(), month: d.getMonth(), count: 0 });
+        }
+        map.get(key).count++;
+      });
+      return Array.from(map.values()).sort((a, b) => (b.year * 12 + b.month) - (a.year * 12 + a.month));
+    }
+
+    function sortPostsByFeedOrder(postsList) {
+      if (Array.isArray(customPostOrder) && customPostOrder.length > 0) {
+        const rankMap = new Map();
+        customPostOrder.forEach((id, idx) => rankMap.set(id, idx));
+        return [...postsList].sort((a, b) => {
+          const ra = rankMap.has(a.id) ? rankMap.get(a.id) : -1;
+          const rb = rankMap.has(b.id) ? rankMap.get(b.id) : -1;
+          if (ra === -1 && rb === -1) return b.createdAt - a.createdAt;
+          if (ra === -1) return -1;
+          if (rb === -1) return 1;
+          return ra - rb;
+        });
+      }
+      return [...postsList].sort((a, b) => b.createdAt - a.createdAt);
+    }
+
+    function getLatestTenPostIds() {
+      const now = Date.now();
+      const sortedByTime = getVisiblePosts()
+        .filter((p) => Number(p.createdAt) <= now)
+        .sort((a, b) => b.createdAt - a.createdAt);
+      return new Set(sortedByTime.slice(0, 10).map((p) => p.id));
+    }
+
+    function formatRelativeAge(ts) {
+      const diffMs = Date.now() - Number(ts);
+      if (diffMs < 0) return formatDisplayDate(ts);
+      const mins = Math.floor(diffMs / 60000);
+      if (mins < 1) return 'posted just now';
+      if (mins < 60) return `posted ${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `posted ${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      if (days < 7) return `posted ${days}d ago`;
+      const weeks = Math.floor(days / 7);
+      if (days < 30) return `posted ${weeks}w ago`;
+      const months = Math.floor(days / 30);
+      if (days < 365) return `posted ${months}mo ago`;
+      const years = Math.floor(days / 365);
+      return `posted ${years}y ago`;
+    }
+
+    function isGlobalFilterActive() {
+      return Boolean(
+        selectedYear !== null ||
+        selectedMonth !== null ||
+        currentTagFilter ||
+        currentSearchQuery.trim()
+      );
+    }
+
     function getFilteredPosts() {
       const q = currentSearchQuery.trim().toLowerCase();
-      return allPosts
-        .filter((post) => {
-          const d = new Date(post.createdAt);
-          if (selectedYear !== null && d.getFullYear() !== selectedYear) return false;
-          if (selectedMonth !== null && d.getMonth() !== selectedMonth) return false;
-          if (currentTagFilter && !(post.tags || []).includes(currentTagFilter)) return false;
-          if (q) {
-            const inHeadline = (post.headline || '').toLowerCase().includes(q);
-            const inBody = (post.body || '').toLowerCase().includes(q);
-            const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(q));
-            if (!inHeadline && !inBody && !inTags) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => b.createdAt - a.createdAt);
+      const visible = getVisiblePosts();
+      const globalMode = isGlobalFilterActive();
+
+      if (!globalMode && !showAllMonthsOverride) {
+        const months = getAvailableMonths(visible);
+        if (months.length > 0 && (!paginatedMonthKey || !months.some((m) => m.key === paginatedMonthKey))) {
+          paginatedMonthKey = months[0].key;
+        }
+      }
+
+      const matched = visible.filter((post) => {
+        const d = new Date(post.createdAt);
+        if (selectedYear !== null && d.getFullYear() !== selectedYear) return false;
+        if (selectedMonth !== null && d.getMonth() !== selectedMonth) return false;
+        if (currentTagFilter && !(post.tags || []).includes(currentTagFilter)) return false;
+        if (q) {
+          const inHeadline = (post.headline || '').toLowerCase().includes(q);
+          const inBody = (post.body || '').toLowerCase().includes(q);
+          const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(q));
+          if (!inHeadline && !inBody && !inTags) return false;
+        }
+        if (!globalMode && !showAllMonthsOverride && paginatedMonthKey) {
+          if (getMonthKeyFromTs(post.createdAt) !== paginatedMonthKey) return false;
+        }
+        return true;
+      });
+
+      return sortPostsByFeedOrder(matched);
+    }
+
+    function stepFeedMonth(direction) {
+      const months = getAvailableMonths(getVisiblePosts());
+      if (months.length === 0) return;
+      showAllMonthsOverride = false;
+      const curIdx = months.findIndex((m) => m.key === paginatedMonthKey);
+      const nextIdx = Math.max(0, Math.min(months.length - 1, (curIdx === -1 ? 0 : curIdx) + direction));
+      paginatedMonthKey = months[nextIdx].key;
+      refreshFeedAndUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleShowAllMonths(forceAll) {
+      showAllMonthsOverride = typeof forceAll === 'boolean' ? forceAll : !showAllMonthsOverride;
+      if (!showAllMonthsOverride) {
+        const months = getAvailableMonths(getVisiblePosts());
+        if (months.length > 0 && !paginatedMonthKey) paginatedMonthKey = months[0].key;
+      }
+      refreshFeedAndUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMonthPaginationBar() {
+      const bar = document.getElementById('month-pagination-bar');
+      if (!bar) return;
+
+      const visible = getVisiblePosts();
+      const months = getAvailableMonths(visible);
+
+      if (!firstCloudLoadCompleted || isGlobalFilterActive() || months.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      const prevBtn = document.getElementById('month-prev-btn');
+      const nextBtn = document.getElementById('month-next-btn');
+      const curLabel = document.getElementById('month-current-label');
+      const toggleAllBtn = document.getElementById('month-toggle-all-btn');
+
+      if (showAllMonthsOverride) {
+        curLabel.textContent = `ALL ARCHIVE · ${visible.length} ENTRIES`;
+        toggleAllBtn.textContent = 'Back to monthly view';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        prevBtn.textContent = '← Older Month';
+        nextBtn.textContent = 'Newer Month →';
+        return;
+      }
+
+      const curIdx = Math.max(0, months.findIndex((m) => m.key === paginatedMonthKey));
+      const cur = months[curIdx];
+      const older = months[curIdx + 1] || null;
+      const newer = months[curIdx - 1] || null;
+
+      curLabel.textContent = `${MONTH_NAMES_SHORT[cur.month]} ${cur.year} · ${cur.count} ${cur.count === 1 ? 'ENTRY' : 'ENTRIES'}`;
+      toggleAllBtn.textContent = `View all archive (${visible.length})`;
+
+      prevBtn.disabled = !older;
+      prevBtn.textContent = older ? `← ${MONTH_NAMES_SHORT[older.month]} ${older.year}` : '← Oldest';
+
+      nextBtn.disabled = !newer;
+      nextBtn.textContent = newer ? `${MONTH_NAMES_SHORT[newer.month]} ${newer.year} →` : 'Latest →';
     }
 
     async function handleAuthToggleClick() {
@@ -3467,6 +4589,10 @@
       refreshFeedAndUI();
     }
 
+    function closeAllPostMenus() {
+      document.querySelectorAll('[data-post-menu-dropdown]').forEach((el) => el.classList.add('hidden'));
+    }
+
     document.addEventListener('click', (e) => {
       const ddDesktop = document.getElementById('archive-dropdown');
       const ddMobile = document.getElementById('archive-dropdown-mobile');
@@ -3477,6 +4603,9 @@
 
       if (!clickedTrigger && !clickedInsideDropdown) {
         closeArchiveDropdowns();
+      }
+      if (!e.target.closest('[data-post-menu-wrap]')) {
+        closeAllPostMenus();
       }
     });
 
@@ -3521,7 +4650,7 @@
       list.innerHTML = '';
 
       const tagCounts = new Map();
-      allPosts.forEach((p) => {
+      getVisiblePosts().forEach((p) => {
         (p.tags || []).forEach((t) => {
           tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
         });
@@ -3541,6 +4670,89 @@
         };
         list.appendChild(chip);
       });
+
+      renderAdminTagManager(sortedTags);
+    }
+
+    function renderAdminTagManager(sortedTags) {
+      const sel = document.getElementById('tag-mgr-source');
+      if (!sel) return;
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+      if (!sortedTags || sortedTags.length === 0) {
+        sel.innerHTML = '<option value="">No tags yet</option>';
+        return;
+      }
+      sortedTags.forEach(([tag, count]) => {
+        const opt = document.createElement('option');
+        opt.value = tag;
+        opt.textContent = `#${tag} (${count})`;
+        sel.appendChild(opt);
+      });
+      if (prevVal && sortedTags.some(([t]) => t === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    async function handleBatchTagRenameMerge() {
+      if (!isAdmin) return;
+      const sourceEl = document.getElementById('tag-mgr-source');
+      const targetEl = document.getElementById('tag-mgr-target');
+      const statusEl = document.getElementById('tag-mgr-status');
+      const btn = document.getElementById('tag-mgr-apply-btn');
+      const sourceTag = ((sourceEl && sourceEl.value) || '').trim();
+      const targetTag = ((targetEl && targetEl.value) || '').replace(/^#+/, '').trim();
+
+      if (!sourceTag || !targetTag) {
+        showToast('Select a source tag and enter a target tag name');
+        return;
+      }
+      if (sourceTag === targetTag) {
+        showToast('Source and target tag names are identical');
+        return;
+      }
+
+      const affectedPosts = allPosts.filter((p) => Array.isArray(p.tags) && p.tags.includes(sourceTag));
+      if (affectedPosts.length === 0) {
+        showToast('No posts found with that tag');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = `Updating ${affectedPosts.length} post(s)...`;
+
+      try {
+        const updatedMap = new Map();
+        const BATCH_CHUNK_SIZE = 450;
+
+        for (let i = 0; i < affectedPosts.length; i += BATCH_CHUNK_SIZE) {
+          const chunk = affectedPosts.slice(i, i + BATCH_CHUNK_SIZE);
+          const batch = writeBatch(fbDb);
+          chunk.forEach((post) => {
+            const nextTags = Array.from(
+              new Set(post.tags.map((t) => (t === sourceTag ? targetTag : t)).filter(Boolean))
+            );
+            const updatedPost = { ...post, tags: nextTags };
+            updatedMap.set(post.id, updatedPost);
+            batch.set(doc(fbDb, 'posts', post.id), updatedPost);
+          });
+          await batch.commit();
+        }
+
+        allPosts = allPosts.map((p) => updatedMap.get(p.id) || p);
+        if (currentTagFilter === sourceTag) currentTagFilter = targetTag;
+        if (targetEl) targetEl.value = '';
+        if (statusEl) statusEl.textContent = `Synced ${affectedPosts.length} doc(s)`;
+        triggerSyncPulse();
+        refreshFeedAndUI();
+        showToast(`Tag updated across ${affectedPosts.length} posts: #${sourceTag} → #${targetTag}`);
+      } catch (err) {
+        console.error('Batch tag update failed:', err);
+        if (statusEl) statusEl.textContent = 'Batch update failed';
+        showToast('Batch tag update failed: check Firestore Rules');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
     /**
@@ -3584,33 +4796,29 @@
         return;
       }
 
-      if (filtered.length === 0) {
+      lastMasonryColumnCount = getMasonryColumnCount();
+      renderMonthPaginationBar();
+
+      if (filtered.length === 0 && isGlobalFilterActive()) {
         if (emptyState) emptyState.classList.remove('hidden');
         updateScrollPercentage();
         return;
       }
       if (emptyState) emptyState.classList.add('hidden');
 
-      const colCount = getMasonryColumnCount();
-      lastMasonryColumnCount = colCount;
-      const columns = [];
-      for (let i = 0; i < colCount; i++) {
-        const col = document.createElement('div');
-        col.className = 'flex flex-col gap-[18px] min-w-0';
-        container.appendChild(col);
-        columns.push(col);
-      }
+      // Always pin 35th Real-Time Generative Clock Artwork as the ONE AND ONLY first item of the website
+      container.appendChild(createArtworkCardElement(getPinnedClockPlan(), true));
 
       const stream = [];
       let artworkSlotCount = 0;
       let postsSinceArtwork = 0;
       let targetGap = getPostsBeforeArtworkSlot(artworkSlotCount);
 
-      filtered.forEach((post) => {
-        stream.push({ kind: 'post', data: post });
+      filtered.forEach((post, postIdx) => {
+        stream.push({ kind: 'post', data: post, postIdx });
         postsSinceArtwork++;
 
-        if (postsSinceArtwork >= targetGap) {
+        if (!isReorderMode && postsSinceArtwork >= targetGap) {
           stream.push({
             kind: 'artwork',
             slot: artworkSlotCount
@@ -3623,13 +4831,12 @@
 
       const slotAssignments = computeReorganizedSlotAssignments(artworkSlotCount);
 
-      stream.forEach((entry, idx) => {
-        const targetCol = columns[idx % colCount];
+      stream.forEach((entry) => {
         if (entry.kind === 'post') {
-          targetCol.appendChild(createPostCardElement(entry.data));
+          container.appendChild(createPostCardElement(entry.data, entry.postIdx, filtered.length));
         } else {
           const plan = slotAssignments[entry.slot];
-          targetCol.appendChild(createArtworkCardElement(plan));
+          container.appendChild(createArtworkCardElement(plan, false));
         }
       });
 
@@ -3637,17 +4844,135 @@
       updateScrollPercentage();
     }
 
-    function createPostCardElement(post) {
+    function ensureCustomPostOrderInitialized() {
+      if (!Array.isArray(customPostOrder) || customPostOrder.length === 0) {
+        customPostOrder = [...allPosts]
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .map((p) => p.id);
+      } else {
+        // Ensure any new posts are prepended in chronological order
+        const existing = new Set(customPostOrder);
+        const missing = allPosts
+          .filter((p) => !existing.has(p.id))
+          .sort((a, b) => b.createdAt - a.createdAt)
+          .map((p) => p.id);
+        if (missing.length > 0) {
+          customPostOrder = [...missing, ...customPostOrder];
+        }
+      }
+    }
+
+    function enterReorderMode() {
+      if (!isAdmin) return;
+      closeAllPostMenus();
+      ensureCustomPostOrderInitialized();
+      isReorderMode = true;
+      const bar = document.getElementById('reorder-mode-bar');
+      if (bar) bar.classList.remove('hidden');
+      renderMasonryFeed();
+      showToast('Re-order mode active: drag cards or click ← / →');
+    }
+
+    async function saveCustomPostOrderAndExit() {
+      if (!isAdmin) return;
+      isReorderMode = false;
+      const bar = document.getElementById('reorder-mode-bar');
+      if (bar) bar.classList.add('hidden');
+      await saveCloudPreferences({ customPostOrder });
+      renderMasonryFeed();
+      showToast('Custom post order saved');
+    }
+
+    async function resetCustomPostOrder() {
+      if (!isAdmin) return;
+      customPostOrder = [];
+      await saveCloudPreferences({ customPostOrder: [] });
+      renderMasonryFeed();
+      showToast('Post order reset to chronological');
+    }
+
+    function movePostInCustomOrder(postId, delta) {
+      if (!isAdmin) return;
+      ensureCustomPostOrderInitialized();
+      const visibleList = getFilteredPosts();
+      const visIdx = visibleList.findIndex((p) => p.id === postId);
+      const targetVisIdx = visIdx + delta;
+      if (visIdx === -1 || targetVisIdx < 0 || targetVisIdx >= visibleList.length) return;
+
+      const targetId = visibleList[targetVisIdx].id;
+      const aIdx = customPostOrder.indexOf(postId);
+      const bIdx = customPostOrder.indexOf(targetId);
+      if (aIdx === -1 || bIdx === -1) return;
+
+      [customPostOrder[aIdx], customPostOrder[bIdx]] = [customPostOrder[bIdx], customPostOrder[aIdx]];
+      saveCloudPreferences({ customPostOrder });
+      renderMasonryFeed();
+    }
+
+    function reorderPostByDrop(sourceId, targetId) {
+      if (!isAdmin || !sourceId || !targetId || sourceId === targetId) return;
+      ensureCustomPostOrderInitialized();
+      const fromIdx = customPostOrder.indexOf(sourceId);
+      const toIdx = customPostOrder.indexOf(targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+      const [moved] = customPostOrder.splice(fromIdx, 1);
+      customPostOrder.splice(toIdx, 0, moved);
+      saveCloudPreferences({ customPostOrder });
+      renderMasonryFeed();
+    }
+
+    async function togglePostColSpan(postId) {
+      if (!isAdmin) return;
+      closeAllPostMenus();
+      const idx = allPosts.findIndex((p) => p.id === postId);
+      if (idx === -1) return;
+      const nextSpan = allPosts[idx].colSpan === 2 ? 1 : 2;
+      const updated = { ...allPosts[idx], colSpan: nextSpan };
+      allPosts[idx] = updated;
+      renderMasonryFeed();
+      try {
+        await savePostToDB(updated);
+        triggerSyncPulse();
+        showToast(`Card width → ${nextSpan}-col`);
+      } catch (_) {
+        showToast('Failed to save card span');
+      }
+    }
+
+    function createPostCardElement(post, postIdx, totalInView) {
       const isDiary = post.type === 'diary';
       const hasImages = Array.isArray(post.images) && post.images.length > 0;
+      const status = getEffectivePostStatus(post);
+      const spanClass = post.colSpan === 2 ? 'sm:col-span-2 lg:col-span-2' : '';
+      const statusBorderClass = status === 'draft'
+        ? 'post-status-draft'
+        : status === 'scheduled'
+          ? 'post-status-scheduled'
+          : '';
+      const reorderClass = isReorderMode ? 'reorder-mode-card' : '';
+
       const card = document.createElement('article');
-      card.className = `${isDiary ? 'diary-card' : 'post-card'} p-4 sm:p-5 cursor-pointer flex flex-col gap-3.5`;
+      card.className = `${isDiary ? 'diary-card' : 'post-card'} relative ${spanClass} ${statusBorderClass} ${reorderClass} p-4 sm:p-5 cursor-pointer flex flex-col gap-3.5`;
       card.setAttribute('tabindex', '0');
       card.setAttribute('role', 'button');
+      card.dataset.postId = post.id;
 
-      const previewBody = isDiary && post.body.length > 190
-        ? `${post.body.slice(0, 190).trim()}…`
-        : post.body;
+      // Relative timestamp on every post (future scheduled posts keep their scheduled date)
+      const createdMs = typeof post.createdAt === 'number'
+        ? post.createdAt
+        : (post.createdAt && typeof post.createdAt.toMillis === 'function')
+          ? post.createdAt.toMillis()
+          : Number(new Date(post.createdAt || 0));
+      const useRelativeTime = status !== 'scheduled' && Number.isFinite(createdMs) && createdMs > 0 && createdMs <= Date.now() + 60000;
+      const displayDateText = useRelativeTime
+        ? formatRelativeAge(createdMs)
+        : (post.dateLabel || formatDisplayDate(post.createdAt));
+
+      const rawBody = (post.body || '').trim();
+      const previewBody = isDiary && rawBody.length > 190
+        ? `${rawBody.slice(0, 190).trim()}…`
+        : rawBody;
+      const hasTags = Array.isArray(post.tags) && post.tags.length > 0;
 
       const tagsHTML = (post.tags || [])
         .map(
@@ -3664,15 +4989,58 @@
            </div>`
         : '';
 
-      const adminEditBtnHTML = isAdmin
-        ? `<button type="button" data-action="edit-post" class="px-1.5 py-0.2 border border-[#d6d6d4] hover:border-[#141414] bg-[#ffffff] select-box-hover text-[#141414] uppercase">edit</button>`
+      const statusBadgeHTML = status === 'draft'
+        ? `<span class="px-1.5 py-0.2 border border-dashed border-[#141414] text-[#141414] font-medium uppercase">DRAFT</span>`
+        : status === 'scheduled'
+          ? `<span class="px-1.5 py-0.2 border border-dashed border-[#141414] select-box-fill text-[#141414] font-medium uppercase">SCHEDULED</span>`
+          : '';
+
+      // Admin 3-dot menu: 1.) Edit post  2.) Re-order post  3.) Toggle 1-col / 2-col span
+      const adminMenuHTML = isAdmin && !isReorderMode
+        ? `<div class="relative" data-post-menu-wrap>
+             <button
+               type="button"
+               data-action="toggle-post-menu"
+               class="px-1.5 py-0.2 border border-[#d6d6d4] hover:border-[#141414] bg-[#ffffff] select-box-hover text-[#141414] leading-none"
+               title="Post actions"
+               aria-label="Post options"
+             >
+               ⋯
+             </button>
+             <div
+               data-post-menu-dropdown
+               class="hidden absolute right-0 top-[calc(100%+4px)] z-30 w-[160px] bg-[#ffffff] border border-[#141414] shadow-sm py-1 flex flex-col font-mono text-[10.5px]"
+             >
+               <button type="button" data-action="edit-post" class="text-left px-2.5 py-1.5 hover:bg-[#eeeeed] select-box-hover text-[#141414]">
+                 1. Edit post
+               </button>
+               <button type="button" data-action="reorder-post" class="text-left px-2.5 py-1.5 hover:bg-[#eeeeed] select-box-hover text-[#141414]">
+                 2. Re-order post
+               </button>
+               <button type="button" data-action="span-post" class="text-left px-2.5 py-1.5 border-t border-[#d6d6d4] hover:bg-[#eeeeed] select-box-hover text-[#666664]">
+                 Width: ${post.colSpan === 2 ? '2-col → 1-col' : '1-col → 2-col'}
+               </button>
+             </div>
+           </div>`
+        : '';
+
+      const reorderControlsHTML = isAdmin && isReorderMode
+        ? `<div class="flex items-center justify-between gap-2 pb-2 border-b border-dashed border-[#d6d6d4] font-mono text-[10.5px]">
+             <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] text-[#141414] font-medium">POS #${postIdx + 1}</span>
+             <div class="flex items-center gap-1">
+               <button type="button" data-action="move-prev" ${postIdx === 0 ? 'disabled' : ''} class="px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover disabled:opacity-30">←</button>
+               <button type="button" data-action="move-next" ${postIdx === totalInView - 1 ? 'disabled' : ''} class="px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover disabled:opacity-30">→</button>
+             </div>
+           </div>`
         : '';
 
       card.innerHTML = `
+        ${reorderControlsHTML}
         <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#666664]">
-          <span class="truncate">${escapeHTML(post.dateLabel)}</span>
+          <span class="truncate" title="${escapeHTML(post.dateLabel || formatDisplayDate(post.createdAt))}">${escapeHTML(displayDateText)}</span>
           <div class="flex items-center gap-1.5 shrink-0">
-            ${adminEditBtnHTML}
+            ${statusBadgeHTML}
+            ${adminMenuHTML}
             <span class="px-1.5 py-0.2 ${isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414] font-medium' : 'bg-[#eeeeed] text-[#141414]'} uppercase">
               ${isDiary ? 'DIARY' : 'NOTE'}
             </span>
@@ -3681,35 +5049,116 @@
 
         ${post.headline ? `<h3 class="font-thai text-[16.5px] font-bold leading-[1.4] tracking-[-0.01em] text-[#141414]">${escapeHTML(post.headline)}</h3>` : ''}
 
-        <p class="font-thai text-[14px] leading-[1.75] text-[#141414] whitespace-pre-line">${escapeHTML(previewBody)}</p>
+        ${previewBody ? `<p class="font-thai text-[14px] leading-[1.75] text-[#141414] whitespace-pre-line">${escapeHTML(previewBody)}</p>` : ''}
 
         ${thumbHTML}
 
+        ${(hasTags || isDiary) ? `
         <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5">${tagsHTML}</div>
           ${isDiary ? `<span class="font-mono text-[10.5px] text-[#666664] ml-auto">Read →</span>` : ''}
-        </div>
+        </div>` : ''}
       `;
+
+      // Wire up 3-dot dropdown actions
+      const menuBtn = card.querySelector('[data-action="toggle-post-menu"]');
+      const menuDropdown = card.querySelector('[data-post-menu-dropdown]');
+      if (menuBtn && menuDropdown) {
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasHidden = menuDropdown.classList.contains('hidden');
+          closeAllPostMenus();
+          if (wasHidden) menuDropdown.classList.remove('hidden');
+        });
+      }
 
       const editBtn = card.querySelector('[data-action="edit-post"]');
       if (editBtn) {
         editBtn.addEventListener('click', (e) => {
           e.stopPropagation();
+          closeAllPostMenus();
           openComposerModal(post.id);
         });
+      }
+
+      const reorderBtn = card.querySelector('[data-action="reorder-post"]');
+      if (reorderBtn) {
+        reorderBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          enterReorderMode();
+        });
+      }
+
+      const spanBtn = card.querySelector('[data-action="span-post"]');
+      if (spanBtn) {
+        spanBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          togglePostColSpan(post.id);
+        });
+      }
+
+      // Wire up Re-order Mode drag-and-drop & arrow controls
+      if (isAdmin && isReorderMode) {
+        card.setAttribute('draggable', 'true');
+        card.addEventListener('dragstart', (e) => {
+          draggedPostId = post.id;
+          e.dataTransfer.effectAllowed = 'move';
+          card.style.opacity = '0.5';
+        });
+        card.addEventListener('dragend', () => {
+          draggedPostId = null;
+          card.style.opacity = '';
+          document.querySelectorAll('.reorder-drag-over').forEach((el) => el.classList.remove('reorder-drag-over'));
+        });
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          if (draggedPostId && draggedPostId !== post.id) {
+            card.classList.add('reorder-drag-over');
+          }
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('reorder-drag-over');
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('reorder-drag-over');
+          if (draggedPostId && draggedPostId !== post.id) {
+            reorderPostByDrop(draggedPostId, post.id);
+          }
+        });
+
+        const movePrevBtn = card.querySelector('[data-action="move-prev"]');
+        const moveNextBtn = card.querySelector('[data-action="move-next"]');
+        if (movePrevBtn) {
+          movePrevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            movePostInCustomOrder(post.id, -1);
+          });
+        }
+        if (moveNextBtn) {
+          moveNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            movePostInCustomOrder(post.id, 1);
+          });
+        }
       }
 
       card.querySelectorAll('[data-tag]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
+          if (isReorderMode) return;
           const tag = btn.getAttribute('data-tag');
           currentTagFilter = currentTagFilter === tag ? null : tag;
           refreshFeedAndUI();
         });
       });
 
-      card.addEventListener('click', () => openReaderModal(post.id));
+      card.addEventListener('click', () => {
+        if (isReorderMode) return;
+        openReaderModal(post.id);
+      });
       card.addEventListener('keydown', (e) => {
+        if (isReorderMode) return;
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           openReaderModal(post.id);
@@ -3719,38 +5168,58 @@
       return card;
     }
 
-    function createArtworkCardElement(plan) {
-      const { slot, artwork: art, seed, customSolidColor, totalUsedAsReplacement } = plan;
-      const isExternal = art.source === 'external';
+    function createArtworkCardElement(plan, isPinnedClock = false) {
+      const { slot, artwork: art, seed, customSolidColor, totalUsedAsReplacement, colSpan, aspect } = plan;
+      const isImageArt = art.source === 'external' || art.source === 'custom';
       const isSolid = art.source === 'solid';
       const effectiveBg = isSolid && customSolidColor ? customSolidColor : art.bg;
+      const spanClass = colSpan === 2 ? 'sm:col-span-2 lg:col-span-2' : '';
+      const effectiveAspect = aspect || art.aspect;
 
       const tile = document.createElement('article');
-      tile.className = `masonry-tile group relative ${art.widthClass} cursor-pointer overflow-hidden select-none border border-[#d6d6d4] hover:border-[#141414] transition-colors`;
-      tile.style.aspectRatio = art.aspect;
+      tile.className = `masonry-tile group relative ${art.widthClass} ${spanClass} cursor-pointer overflow-hidden select-none border border-[#d6d6d4] hover:border-[#141414] transition-colors`;
+      tile.style.aspectRatio = effectiveAspect;
       tile.style.backgroundColor = effectiveBg;
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('role', 'button');
       tile.setAttribute('aria-label', `${art.title} artwork`);
 
-      const seedLabel = String(seed + 1).padStart(2, '0');
-      const countTag = totalUsedAsReplacement > 0 ? ` · ${totalUsedAsReplacement}×` : '';
+      const seedLabel = isPinnedClock ? '35 · LIVE' : `#${String(seed + 1).padStart(2, '0')}`;
+      const countTag = !isPinnedClock && totalUsedAsReplacement > 0 ? ` · ${totalUsedAsReplacement}×` : '';
 
       const adminSwapControlsHTML = isAdmin
-        ? `<div class="tile-swap-btn absolute top-2 right-2 z-10 flex items-center gap-1">
-             ${isSolid ? `<button type="button" data-action="edit-color" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="แก้ไขสี Solid Color (Admin)">color</button>` : ''}
-             <button type="button" data-action="swap-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="เปลี่ยนรูปและจัดเรียง Seed ใหม่ (Admin)">↻ swap</button>
+        ? `<div class="tile-swap-btn absolute top-2 right-2 z-10 flex flex-wrap justify-end items-center gap-1">
+             <button type="button" data-action="span-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Toggle 1-col / 2-col width span">${colSpan === 2 ? '2×' : '1×'}</button>
+             <button type="button" data-action="ratio-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Cycle aspect ratio (13 options)">ratio</button>
+             ${isSolid ? `<button type="button" data-action="edit-color" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Edit Solid Color">color</button>` : ''}
+             ${!isPinnedClock ? `<button type="button" data-action="swap-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Swap artwork & reorganize seeds">↻ swap</button>` : ''}
            </div>`
         : '';
 
       tile.innerHTML = `
-        <canvas class="w-full h-full block ${isExternal ? 'hidden' : ''}"></canvas>
-        ${isExternal ? `<img src="${escapeHTML(art.imageUrl)}" alt="${escapeHTML(art.title)}" loading="lazy" class="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.02]" />` : ''}
+        <canvas class="w-full h-full block ${isImageArt ? 'hidden' : ''}"></canvas>
+        ${isImageArt ? `<img src="${escapeHTML(art.imageUrl || '')}" alt="${escapeHTML(art.title)}" loading="lazy" class="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.02]" />` : ''}
         ${adminSwapControlsHTML}
         <div class="tile-caption absolute bottom-2 left-2 bg-[#ffffff]/92 border border-[#141414] text-[#141414] px-1.5 py-0.5 text-[10px] font-mono pointer-events-none max-w-[88%] truncate">
-          ${escapeHTML(art.category.toUpperCase())} // ${escapeHTML(art.title)} #${seedLabel}${countTag}
+          ${escapeHTML(art.category.toUpperCase())} // ${escapeHTML(art.title)} ${seedLabel}${countTag}
         </div>
       `;
+
+      const spanBtn = tile.querySelector('[data-action="span-art"]');
+      if (spanBtn) {
+        spanBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleArtworkSlotSpan(slot);
+        });
+      }
+
+      const ratioBtn = tile.querySelector('[data-action="ratio-art"]');
+      if (ratioBtn) {
+        ratioBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          cycleArtworkSlotAspect(slot);
+        });
+      }
 
       const swapBtn = tile.querySelector('[data-action="swap-art"]');
       if (swapBtn) {
@@ -3773,17 +5242,17 @@
       const state = {
         canvas,
         ctx,
-        mode: isExternal ? (art.fallbackMode || 'rootStructure') : art.mode,
+        mode: isImageArt ? (art.fallbackMode || 'rootStructure') : art.mode,
         seed,
         customSolidColor,
-        isExternalActive: isExternal,
+        isExternalActive: isImageArt,
         mouse: { x: 0.5, y: 0.5 },
         isHovered: false,
         logicalW: 0,
         logicalH: 0
       };
 
-      if (isExternal) {
+      if (isImageArt) {
         const imgEl = tile.querySelector('img');
         imgEl.addEventListener('error', () => {
           imgEl.classList.add('hidden');
@@ -3825,8 +5294,10 @@
       const readerAdminActions = document.getElementById('reader-admin-actions');
       const aboutAdminActions = document.getElementById('about-admin-actions');
       const adminThemeCustomizer = document.getElementById('admin-theme-customizer');
+      const adminTagManager = document.getElementById('admin-tag-manager');
       const artModalAdminControls = document.getElementById('art-modal-admin-controls');
       const artUsageBadge = document.getElementById('art-usage-badge');
+      const reorderBar = document.getElementById('reorder-mode-bar');
 
       if (isAdmin) {
         postBtns.forEach((btn) => btn.classList.remove('hidden'));
@@ -3834,6 +5305,7 @@
         if (readerAdminActions) readerAdminActions.classList.remove('hidden');
         if (aboutAdminActions) aboutAdminActions.classList.remove('hidden');
         if (adminThemeCustomizer) adminThemeCustomizer.classList.remove('hidden');
+        if (adminTagManager) adminTagManager.classList.remove('hidden');
         if (artModalAdminControls) {
           artModalAdminControls.classList.remove('hidden');
           artModalAdminControls.classList.add('flex');
@@ -3841,11 +5313,14 @@
         if (artUsageBadge) artUsageBadge.classList.remove('hidden');
         applySelectBoxTheme(false);
       } else {
+        isReorderMode = false;
+        if (reorderBar) reorderBar.classList.add('hidden');
         postBtns.forEach((btn) => btn.classList.add('hidden'));
         if (drawerAuthBtn) drawerAuthBtn.textContent = 'Login';
         if (readerAdminActions) readerAdminActions.classList.add('hidden');
         if (aboutAdminActions) aboutAdminActions.classList.add('hidden');
         if (adminThemeCustomizer) adminThemeCustomizer.classList.add('hidden');
+        if (adminTagManager) adminTagManager.classList.add('hidden');
         if (artModalAdminControls) {
           artModalAdminControls.classList.add('hidden');
           artModalAdminControls.classList.remove('flex');
@@ -3868,9 +5343,12 @@
       selectedMonth = null;
       currentTagFilter = null;
       currentSearchQuery = '';
+      showAllMonthsOverride = false;
+      paginatedMonthKey = null;
       const searchInput = document.getElementById('search-input');
       if (searchInput) searchInput.value = '';
-      document.getElementById('search-clear-x').classList.add('hidden');
+      const searchClearX = document.getElementById('search-clear-x');
+      if (searchClearX) searchClearX.classList.add('hidden');
       closeArchiveDropdowns();
       if (currentView !== 'feed') {
         switchView('feed');
@@ -3892,10 +5370,17 @@
       pendingDeleteConfirm = false;
 
       const isDiary = post.type === 'diary';
+      const postStatus = getEffectivePostStatus(post);
       const badgeEl = document.getElementById('reader-badge');
-      badgeEl.textContent = isDiary ? 'DIARY' : 'NOTE';
+      badgeEl.textContent = postStatus !== 'published'
+        ? `${postStatus.toUpperCase()} · ${isDiary ? 'DIARY' : 'NOTE'}`
+        : (isDiary ? 'DIARY' : 'NOTE');
       badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${
-        isDiary ? 'select-box-fill border border-[#141414]/30 text-[#141414]' : 'bg-[#eeeeed] text-[#141414]'
+        postStatus !== 'published'
+          ? 'border border-dashed border-[#141414] select-box-fill text-[#141414]'
+          : isDiary
+            ? 'select-box-fill border border-[#141414]/30 text-[#141414]'
+            : 'bg-[#eeeeed] text-[#141414]'
       }`;
 
       document.getElementById('reader-date').textContent = post.dateLabel;
@@ -3908,7 +5393,15 @@
         headlineEl.classList.add('hidden');
       }
 
-      document.getElementById('reader-body').textContent = post.body;
+      const bodyEl = document.getElementById('reader-body');
+      const readerBodyText = String(post.body || '').trim();
+      if (readerBodyText) {
+        bodyEl.textContent = post.body;
+        bodyEl.classList.remove('hidden');
+      } else {
+        bodyEl.textContent = '';
+        bodyEl.classList.add('hidden');
+      }
 
       const photosGrid = document.getElementById('reader-photos-grid');
       photosGrid.innerHTML = '';
@@ -4082,17 +5575,135 @@
       }
     }
 
+    function toggleActiveModalArtworkSpan() {
+      toggleArtworkSlotSpan(activeArtworkSlot);
+    }
+
+    function setActiveModalArtworkAspect(val) {
+      setArtworkSlotAspect(activeArtworkSlot, val);
+    }
+
+    async function handleUploadCustomArtwork() {
+      if (!isAdmin) return;
+      const fileInp = document.getElementById('custom-art-file');
+      const titleInp = document.getElementById('custom-art-title');
+      const tagInp = document.getElementById('custom-art-tag');
+      const aspectSel = document.getElementById('custom-art-aspect');
+      const statusEl = document.getElementById('custom-art-upload-status');
+      const btn = document.getElementById('custom-art-upload-btn');
+
+      const file = fileInp && fileInp.files && fileInp.files[0];
+      if (!file || !file.type.startsWith('image/')) {
+        showToast('Please select an image file first');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Compressing & uploading...';
+
+      try {
+        const compressedDataUrl = await compressImageFileToDataURL(file, 1600, 0.88);
+        const artId = `custom-art-${Date.now()}`;
+        let finalUrl = compressedDataUrl;
+
+        try {
+          const storageRef = ref(fbStorage, `custom-artworks/${artId}.jpg`);
+          await uploadString(storageRef, compressedDataUrl, 'data_url');
+          finalUrl = await getDownloadURL(storageRef);
+        } catch (storageErr) {
+          console.warn('Custom artwork storage upload fallback:', storageErr);
+        }
+
+        const baseMinIdx = BASE_ROTATING_ARTWORKS.length + 2; // 36+
+        const maxCustomIdx = customArtworks.reduce((max, item) => {
+          const parsed = parseInt(item.index, 10);
+          return Number.isFinite(parsed) && parsed >= max ? parsed + 1 : max;
+        }, baseMinIdx);
+        const newArt = {
+          id: artId,
+          index: String(maxCustomIdx).padStart(2, '0'),
+          source: 'custom',
+          category: 'Custom Poster',
+          title: (titleInp && titleInp.value ? titleInp.value : '').trim() || file.name.replace(/\.[^.]+$/, ''),
+          tag: (tagInp && tagInp.value ? tagInp.value : '').trim() || 'Custom / Uploaded Poster',
+          aspect: (aspectSel && aspectSel.value) || '4 / 5',
+          widthClass: 'w-full',
+          bg: '#e8e8e6',
+          imageUrl: finalUrl,
+          fallbackMode: 'monolithCutout',
+          desc: 'Custom uploaded artwork stored in Firebase Storage.'
+        };
+
+        customArtworks.push(newArt);
+        rebuildArtworkCatalog();
+        await saveCloudPreferences({ customArtworks });
+
+        if (fileInp) fileInp.value = '';
+        if (titleInp) titleInp.value = '';
+        if (tagInp) tagInp.value = '';
+        if (statusEl) statusEl.textContent = 'Uploaded ✓';
+
+        if (activeArtworkSlot >= 0) {
+          replaceSlotArtwork(activeArtworkSlot, newArt.id);
+        } else {
+          renderArtworkCatalogGrid();
+          showToast(`Added "${newArt.title}" to catalog`);
+        }
+      } catch (err) {
+        console.error('Custom artwork upload failed:', err);
+        if (statusEl) statusEl.textContent = 'Upload failed';
+        showToast('Custom artwork upload failed');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function deleteCustomArtwork(artId) {
+      if (!isAdmin) return;
+      const prevArt = ARTWORK_CATALOG[activeArtworkIdx];
+      const wasViewingDeleted = prevArt && prevArt.id === artId;
+
+      customArtworks = customArtworks.filter((a) => a.id !== artId);
+      Object.keys(artworkOverrides).forEach((k) => {
+        if (artworkOverrides[k] && artworkOverrides[k].artworkId === artId) {
+          delete artworkOverrides[k];
+        }
+      });
+      rebuildArtworkCatalog();
+      await saveCloudPreferences({ customArtworks, artworkOverrides });
+      renderMasonryFeed();
+
+      if (wasViewingDeleted) {
+        const fallbackSlotArt = activeArtworkSlot >= 0 && currentFeedSlotAssignments[activeArtworkSlot]
+          ? currentFeedSlotAssignments[activeArtworkSlot].artwork
+          : null;
+        const fallbackIdx = fallbackSlotArt
+          ? ARTWORK_CATALOG.findIndex((a) => a.id === fallbackSlotArt.id)
+          : -1;
+        activeArtworkIdx = fallbackIdx !== -1
+          ? fallbackIdx
+          : Math.max(0, Math.min(activeArtworkIdx, ARTWORK_CATALOG.length - 1));
+        syncArtworkModalUI();
+      } else if (prevArt) {
+        const preservedIdx = ARTWORK_CATALOG.findIndex((a) => a.id === prevArt.id);
+        if (preservedIdx !== -1) activeArtworkIdx = preservedIdx;
+      }
+
+      renderArtworkCatalogGrid();
+      showToast('Custom artwork removed');
+    }
+
     function renderArtworkCatalogGrid() {
       const grid = document.getElementById('art-catalog-grid');
       grid.innerHTML = '';
       const currentArt = ARTWORK_CATALOG[activeArtworkIdx];
+      const pool = getRotatingArtworkPool();
 
-      ARTWORK_CATALOG.forEach((item) => {
+      pool.forEach((item) => {
         const isCurrent = currentArt && currentArt.id === item.id;
         const usedCount = artworkReplacementCounts[item.id] || 0;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 ${
+        const wrap = document.createElement('div');
+        wrap.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${
           isCurrent
             ? 'select-box-fill border-[#141414] text-[#141414] font-medium'
             : 'bg-[#ffffff] border-[#d6d6d4] hover:border-[#141414] text-[#141414]'
@@ -4101,19 +5712,33 @@
         const swatchDot = item.source === 'solid'
           ? `<span class="w-2.5 h-2.5 inline-block border border-[#141414]/40 mr-1" style="background-color: ${item.solidColor}"></span>`
           : '';
+        const deleteCustomBtn = item.source === 'custom'
+          ? `<button type="button" data-del-custom="${escapeHTML(item.id)}" class="px-1 border border-[#d6d6d4] hover:border-red-600 hover:text-red-600 text-[9.5px]" title="Delete custom artwork">×</button>`
+          : '';
 
-        btn.innerHTML = `
+        wrap.innerHTML = `
           <div class="flex items-center justify-between gap-1 font-mono text-[10px]">
-            <span class="inline-flex items-center">${swatchDot}${item.index} · ${escapeHTML(item.category.toUpperCase())}</span>
-            <span class="px-1 bg-[#eeeeed] text-[#141414]">${usedCount}×</span>
+            <span class="inline-flex items-center truncate">${swatchDot}${item.index} · ${escapeHTML(item.category.toUpperCase())}</span>
+            <span class="inline-flex items-center gap-1 shrink-0">
+              <span class="px-1 bg-[#eeeeed] text-[#141414]">${usedCount}×</span>
+              ${deleteCustomBtn}
+            </span>
           </div>
           <div class="text-[12px] font-semibold leading-snug line-clamp-1">${escapeHTML(item.title)}</div>
         `;
 
-        btn.onclick = () => {
+        const delBtn = wrap.querySelector('[data-del-custom]');
+        if (delBtn) {
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteCustomArtwork(item.id);
+          });
+        }
+
+        wrap.addEventListener('click', () => {
           replaceSlotArtwork(activeArtworkSlot, item.id);
-        };
-        grid.appendChild(btn);
+        });
+        grid.appendChild(wrap);
       });
     }
 
@@ -4149,9 +5774,11 @@
 
     function syncArtworkModalUI() {
       const art = ARTWORK_CATALOG[activeArtworkIdx];
-      const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
+      if (!art) return;
+      const isClockSlot = activeArtworkSlot === -1 || art.id === CLOCK_ARTWORK.id;
+      const slotPlan = isClockSlot ? getPinnedClockPlan() : currentFeedSlotAssignments[activeArtworkSlot];
       const usedCount = artworkReplacementCounts[art.id] || 0;
-      const isExternal = art.source === 'external';
+      const isImageArt = art.source === 'external' || art.source === 'custom';
       const isSolid = art.source === 'solid';
       const activeSolidHex = isSolid
         ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
@@ -4159,14 +5786,43 @@
 
       document.getElementById('art-index').textContent = art.index;
       document.getElementById('art-title').textContent = art.title;
-      document.getElementById('art-seed-badge').textContent = `· SEED #${String(activeArtworkSeed + 1).padStart(2, '0')}`;
+      document.getElementById('art-seed-badge').textContent = isClockSlot
+        ? '· PINNED LIVE'
+        : `· SEED #${String(activeArtworkSeed + 1).padStart(2, '0')}`;
       document.getElementById('art-tag').textContent = isSolid && activeSolidHex
         ? `Solid / Muted Tone (${activeSolidHex.toUpperCase()})`
         : art.tag;
       document.getElementById('art-heading').textContent = art.title;
       document.getElementById('art-desc').textContent = art.desc;
-      document.getElementById('art-usage-badge').textContent = `swapped in: ${usedCount}×`;
+      document.getElementById('art-usage-badge').textContent = isClockSlot
+        ? 'pinned: slot #1'
+        : `swapped in: ${usedCount}×`;
       document.getElementById('art-canvas-wrap').style.backgroundColor = activeSolidHex || art.bg;
+
+      // Sync Admin span, aspect ratio & swap controls
+      const swapBtn = document.getElementById('art-modal-swap-btn');
+      const catalogBtn = document.getElementById('art-catalog-toggle-btn');
+      const catalogPanel = document.getElementById('art-catalog-panel');
+      const spanBtn = document.getElementById('art-modal-span-btn');
+      const aspectSel = document.getElementById('art-modal-aspect-select');
+
+      if (swapBtn) swapBtn.classList.toggle('hidden', isClockSlot);
+      if (catalogBtn) catalogBtn.classList.toggle('hidden', isClockSlot);
+      if (isClockSlot && catalogPanel) catalogPanel.classList.add('hidden');
+
+      if (spanBtn && slotPlan) {
+        spanBtn.textContent = `span: ${slotPlan.colSpan === 2 ? '2-col' : '1-col'}`;
+      }
+      if (aspectSel && slotPlan) {
+        const curAsp = slotPlan.aspect || art.aspect;
+        if (!Array.from(aspectSel.options).some((o) => o.value === curAsp)) {
+          const opt = document.createElement('option');
+          opt.value = curAsp;
+          opt.textContent = curAsp;
+          aspectSel.appendChild(opt);
+        }
+        aspectSel.value = curAsp;
+      }
 
       const solidEditorPanel = document.getElementById('art-solid-editor-panel');
       if (isAdmin && isSolid) {
@@ -4179,7 +5835,7 @@
       }
 
       const extImg = document.getElementById('art-external-img');
-      if (isExternal) {
+      if (isImageArt) {
         artCanvas.classList.add('hidden');
         extImg.src = art.imageUrl;
         extImg.alt = art.title;
@@ -4189,13 +5845,17 @@
           artCanvas.classList.remove('hidden');
           resizeArtworkModalCanvas();
         };
-        document.getElementById('art-hint-text').textContent = 'Open-source archive · Public Domain';
+        document.getElementById('art-hint-text').textContent = art.source === 'custom'
+          ? 'Custom Poster · Firebase Storage'
+          : 'Open-source archive · Public Domain';
       } else {
         extImg.classList.add('hidden');
         artCanvas.classList.remove('hidden');
         document.getElementById('art-hint-text').textContent = isSolid
           ? 'Matte pastel / charcoal color field'
-          : 'Move cursor over canvas to interact';
+          : isClockSlot
+            ? 'Live synchronized timepiece · Move cursor for parallax'
+            : 'Move cursor over canvas to interact';
         resizeArtworkModalCanvas();
       }
     }
@@ -4204,8 +5864,35 @@
      * DIRECT WEB POST COMPOSER & EDITOR ('+ post' — ADMIN ONLY)
      */
     let composerFormat = 'note';
+    let composerColSpan = 1;
     let composerUploadedImages = [];
     let editingPostId = null;
+    let editingOriginalTsInput = '';
+
+    function toDatetimeLocalValue(ts) {
+      const d = new Date(Number.isFinite(ts) ? ts : Date.now());
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function setComposerTimestampNow() {
+      const inp = document.getElementById('composer-timestamp');
+      if (inp) inp.value = toDatetimeLocalValue(Date.now());
+    }
+
+    function setComposerColSpan(span) {
+      composerColSpan = span === 2 ? 2 : 1;
+      const b1 = document.getElementById('composer-span-1');
+      const b2 = document.getElementById('composer-span-2');
+      if (!b1 || !b2) return;
+      if (composerColSpan === 2) {
+        b2.className = 'font-mono text-[11px] py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium';
+        b1.className = 'font-mono text-[11px] py-1.5 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] hover:border-[#141414]';
+      } else {
+        b1.className = 'font-mono text-[11px] py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium';
+        b2.className = 'font-mono text-[11px] py-1.5 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] hover:border-[#141414]';
+      }
+    }
 
     function openComposerModal(postIdToEdit = null) {
       if (!isAdmin) {
@@ -4224,6 +5911,10 @@
         titleEl.textContent = `EDIT ENTRY // ${existingPost.dateLabel}`;
         submitBtn.textContent = 'Save changes →';
         setComposerFormat(existingPost.type === 'diary' ? 'diary' : 'note');
+        setComposerColSpan(existingPost.colSpan === 2 ? 2 : 1);
+        document.getElementById('composer-status').value = existingPost.status || 'published';
+        editingOriginalTsInput = toDatetimeLocalValue(existingPost.createdAt);
+        document.getElementById('composer-timestamp').value = editingOriginalTsInput;
         document.getElementById('composer-headline').value = existingPost.headline || '';
         document.getElementById('composer-body').value = existingPost.body || '';
         document.getElementById('composer-tags').value = (existingPost.tags || []).join(', ');
@@ -4232,10 +5923,14 @@
           composerUploadedImages.length > 0 ? `${composerUploadedImages.length} photo(s) attached` : '';
       } else {
         editingPostId = null;
+        editingOriginalTsInput = '';
         titleEl.textContent = 'NEW ENTRY // ADMIN COMPOSER';
         submitBtn.textContent = 'Publish entry →';
         composerUploadedImages = [];
         document.getElementById('composer-status-msg').textContent = '';
+        document.getElementById('composer-status').value = 'published';
+        setComposerTimestampNow();
+        setComposerColSpan(1);
         setComposerFormat('note');
       }
 
@@ -4416,7 +6111,10 @@
       if (!isAdmin) return;
       const headline = document.getElementById('composer-headline').value.trim();
       const body = document.getElementById('composer-body').value.trim();
-      if (!body) return;
+      if (!body && !headline && composerUploadedImages.length === 0) {
+        showToast('กรุณาใส่ข้อความหรืออัปโหลดรูปภาพอย่างน้อย 1 รูป');
+        return;
+      }
 
       const submitBtn = document.getElementById('composer-submit-btn');
       const statusMsg = document.getElementById('composer-status-msg');
@@ -4433,6 +6131,9 @@
         )
       );
 
+      const selectedStatus = document.getElementById('composer-status').value || 'published';
+      const tsInputVal = (document.getElementById('composer-timestamp').value || '').trim();
+
       try {
         cloudHasSeededOnce = true;
 
@@ -4445,27 +6146,45 @@
             }
             const cloudImageUrls = await uploadImagesToCloudStorage(original.id, composerUploadedImages);
 
-            // Preserve original publish timestamp & dateLabel (no edited timestamp)
+            // Admin editable timestamp (preserves exact original ms if input was unchanged)
+            let finalCreatedAt = original.createdAt;
+            if (tsInputVal && tsInputVal !== editingOriginalTsInput) {
+              const parsed = new Date(tsInputVal).getTime();
+              if (!Number.isNaN(parsed)) finalCreatedAt = parsed;
+            }
+
             const updatedPost = {
               ...original,
               type: composerFormat,
-              headline: composerFormat === 'diary' ? (headline || 'บันทึกประจำวัน') : headline,
+              status: selectedStatus,
+              colSpan: composerColSpan,
+              headline: composerFormat === 'diary' ? (headline || (body ? 'บันทึกประจำวัน' : '')) : headline,
               body,
               tags: parsedTags,
-              images: cloudImageUrls
+              images: cloudImageUrls,
+              createdAt: finalCreatedAt,
+              dateLabel: formatDisplayDate(finalCreatedAt)
             };
 
+            knownVisiblePostIds.add(updatedPost.id);
             await savePostToDB(updatedPost);
             await saveCloudPreferences({ seededOnce: true });
             allPosts[targetIndex] = updatedPost;
+            paginatedMonthKey = getMonthKeyFromTs(finalCreatedAt);
             closeComposerModal();
+            triggerSyncPulse();
             refreshFeedAndUI();
-            showToast('Post updated');
+            showToast(`Post updated (${selectedStatus})`);
             return;
           }
         }
 
         const now = Date.now();
+        let finalCreatedAt = now;
+        if (tsInputVal) {
+          const parsed = new Date(tsInputVal).getTime();
+          if (!Number.isNaN(parsed)) finalCreatedAt = parsed;
+        }
         const postId = `post-${now}`;
         if (composerUploadedImages.length > 0) {
           statusMsg.textContent = 'Uploading photos to cloud...';
@@ -4475,16 +6194,22 @@
         const newPost = {
           id: postId,
           type: composerFormat,
-          headline: composerFormat === 'diary' ? (headline || 'บันทึกประจำวัน') : headline,
+          status: selectedStatus,
+          colSpan: composerColSpan,
+          headline: composerFormat === 'diary' ? (headline || (body ? 'บันทึกประจำวัน' : '')) : headline,
           body,
           tags: parsedTags,
           images: cloudImageUrls,
-          createdAt: now,
-          dateLabel: formatDisplayDate(now)
+          createdAt: finalCreatedAt,
+          dateLabel: formatDisplayDate(finalCreatedAt)
         };
 
+        knownVisiblePostIds.add(newPost.id);
         await savePostToDB(newPost);
-        await saveCloudPreferences({ seededOnce: true });
+        if (Array.isArray(customPostOrder) && customPostOrder.length > 0) {
+          customPostOrder = [newPost.id, ...customPostOrder.filter((id) => id !== newPost.id)];
+        }
+        await saveCloudPreferences({ seededOnce: true, customPostOrder });
         if (!allPosts.some((p) => p.id === newPost.id)) {
           allPosts.unshift(newPost);
         }
@@ -4493,10 +6218,19 @@
         selectedYear = null;
         selectedMonth = null;
         currentTagFilter = null;
+        showAllMonthsOverride = false;
+        paginatedMonthKey = getMonthKeyFromTs(finalCreatedAt);
         if (currentView !== 'feed') switchView('feed');
+        triggerSyncPulse();
         refreshFeedAndUI();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(composerFormat === 'diary' ? 'Diary entry published' : 'Note published');
+        showToast(
+          selectedStatus === 'draft'
+            ? 'Draft saved (Admin only)'
+            : selectedStatus === 'scheduled'
+              ? `Scheduled for ${newPost.dateLabel}`
+              : (composerFormat === 'diary' ? 'Diary entry published' : 'Note published')
+        );
       } catch (err) {
         console.error('Publish error:', err);
         const code = err && err.code ? ` (${err.code})` : '';
@@ -4652,12 +6386,23 @@
       if (!artModal.classList.contains('hidden')) {
         const rect = artCanvas.getBoundingClientRect();
         const art = ARTWORK_CATALOG[activeArtworkIdx];
-        const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
+        const slotPlan = activeArtworkSlot === -1 ? getPinnedClockPlan() : currentFeedSlotAssignments[activeArtworkSlot];
         const modalSolidHex = art && art.source === 'solid'
           ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
           : null;
-        if (rect.width > 0 && art && art.source !== 'external') {
-          drawArtwork(artCtx, rect.width, rect.height, t, art.mode, artMouse, artHovered, activeArtworkSeed, modalSolidHex);
+        const isCanvasVisible = !artCanvas.classList.contains('hidden');
+        if (rect.width > 0 && art && isCanvasVisible) {
+          drawArtwork(
+            artCtx,
+            rect.width,
+            rect.height,
+            t,
+            art.mode || art.fallbackMode || 'monolithCutout',
+            artMouse,
+            artHovered,
+            activeArtworkSeed,
+            modalSolidHex
+          );
         }
       }
 
@@ -4674,6 +6419,8 @@
       openComposerModal,
       closeComposerModal,
       setComposerFormat,
+      setComposerColSpan,
+      setComposerTimestampNow,
       removeComposerImage,
       handlePublishPost,
       toggleSearchDrawer,
@@ -4696,7 +6443,20 @@
       stepArtworkModal,
       closeArtworkModal,
       applySlotSolidColor,
-      resetArtworkOverrides
+      resetArtworkOverrides,
+      toggleClockTimezone,
+      cycleThemeMode,
+      setThemeMode,
+      handleBatchTagRenameMerge,
+      jumpToNewPublishedPost,
+      dismissNewPostBanner,
+      saveCustomPostOrderAndExit,
+      resetCustomPostOrder,
+      stepFeedMonth,
+      toggleShowAllMonths,
+      toggleActiveModalArtworkSpan,
+      setActiveModalArtworkAspect,
+      handleUploadCustomArtwork
     });
 
     // Real-time Auth State Sync
@@ -4728,7 +6488,9 @@
       if (appInitialized) return;
       appInitialized = true;
 
+      populateAspectSelects();
       applySelectBoxTheme(false);
+      startLiveHeadbarClock();
       requestAnimationFrame(animate);
 
       // Safety fallback if Firestore takes too long or client is offline
@@ -4738,12 +6500,13 @@
           if (allPosts.length === 0) {
             allPosts = createInitialThaiPosts();
           }
+          knownVisiblePostIds = new Set(getVisiblePosts().map((p) => p.id));
           syncAuthUI();
           refreshFeedAndUI();
         }
       }, 4500);
 
-      // Real-time listener for shared site preferences (About Bio, Selecting Box Theme, Artwork Swaps)
+      // Real-time listener for shared site preferences (Bio, Theme, Custom Artworks, Order, Spans)
       onSnapshot(
         SETTINGS_DOC,
         (docSnap) => {
@@ -4756,17 +6519,42 @@
               selectThemeState = data.selectTheme;
               applySelectBoxTheme(false);
             }
-            if (data.artworkOverrides) {
+            if (data.artworkOverrides && typeof data.artworkOverrides === 'object') {
               artworkOverrides = data.artworkOverrides;
             }
-            if (data.artworkReplacementCounts) {
+            if (data.artworkReplacementCounts && typeof data.artworkReplacementCounts === 'object') {
               artworkReplacementCounts = data.artworkReplacementCounts;
+            }
+            if (Array.isArray(data.customArtworks)) {
+              const prevActiveId = ARTWORK_CATALOG[activeArtworkIdx] && ARTWORK_CATALOG[activeArtworkIdx].id;
+              customArtworks = data.customArtworks;
+              rebuildArtworkCatalog();
+              if (prevActiveId) {
+                const foundIdx = ARTWORK_CATALOG.findIndex((a) => a.id === prevActiveId);
+                activeArtworkIdx = foundIdx !== -1
+                  ? foundIdx
+                  : Math.max(0, Math.min(activeArtworkIdx, ARTWORK_CATALOG.length - 1));
+              } else {
+                activeArtworkIdx = Math.max(0, Math.min(activeArtworkIdx, ARTWORK_CATALOG.length - 1));
+              }
+            }
+            if (data.clockLayoutOverride) {
+              clockLayoutOverride = {
+                colSpan: data.clockLayoutOverride.colSpan === 2 ? 2 : 1,
+                aspect: data.clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect
+              };
+            }
+            if (Array.isArray(data.customPostOrder)) {
+              customPostOrder = data.customPostOrder;
             }
             if (data.seededOnce === true) {
               cloudHasSeededOnce = true;
             }
             if (firstCloudLoadCompleted) {
+              triggerSyncPulse();
               refreshFeedAndUI();
+            } else if (data.updatedAt && (Date.now() - data.updatedAt) < 15 * 60000) {
+              document.querySelectorAll('[data-sync-dot]').forEach((d) => d.classList.add('sync-pulse-recent'));
             }
           }
         },
@@ -4775,11 +6563,12 @@
         }
       );
 
-      // Real-time listener for all blog posts
+      // Real-time listener for all blog posts (with Sync Pulse & Scrolled New-Post Banner)
       onSnapshot(
         POSTS_COL,
         (snap) => {
           clearTimeout(offlineGuard);
+          const wasInitialized = firstCloudLoadCompleted;
           firstCloudLoadCompleted = true;
 
           const cloudPosts = [];
@@ -4795,6 +6584,20 @@
             hasReceivedCloudPosts = false;
             allPosts = cloudHasSeededOnce ? [] : createInitialThaiPosts();
           }
+
+          const currentVisible = getVisiblePosts();
+          const currentVisibleIds = new Set(currentVisible.map((p) => p.id));
+
+          if (wasInitialized) {
+            triggerSyncPulse();
+            const hasNewlyPublished = currentVisible.some(
+              (p) => !knownVisiblePostIds.has(p.id) && getEffectivePostStatus(p) === 'published'
+            );
+            if (hasNewlyPublished && (window.scrollY || document.documentElement.scrollTop) > 220) {
+              showNewPostBanner();
+            }
+          }
+          knownVisiblePostIds = currentVisibleIds;
 
           syncAuthUI();
           refreshFeedAndUI();
