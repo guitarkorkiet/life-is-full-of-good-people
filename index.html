@@ -1254,7 +1254,7 @@
               id="art-catalog-toggle-btn"
               class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover"
             >
-              catalog (34)
+              catalog (35)
             </button>
           </div>
           <button
@@ -1384,7 +1384,7 @@
 
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
-              ADMIN CATALOG // Select Replacement Artwork (Excludes Pinned Clock #35)
+              ADMIN CATALOG // Select Replacement Artwork (Reorganizes Feed Seeds & Counts Usage)
             </div>
             <button
               type="button"
@@ -2449,7 +2449,7 @@
       }
     ];
 
-    // 35th Artwork: Pinned Real-Time Generative Clock (always first item, sorted out of the 34 rotating pool)
+    // 35th Artwork: Real-Time Generative Clock (normal rotating artwork)
     const CLOCK_ARTWORK = {
       id: 'swiss-meridian-clock',
       index: '35',
@@ -2464,15 +2464,15 @@
       desc: 'Kinetic Swiss dial synchronized to real-time hours, minutes, and continuous sub-second sweep.'
     };
 
-    const BASE_ROTATING_ARTWORKS = ARTWORK_CATALOG.slice();
+    const BASE_ROTATING_ARTWORKS = [...ARTWORK_CATALOG, CLOCK_ARTWORK];
     let customArtworks = [];
 
     function rebuildArtworkCatalog() {
       ARTWORK_CATALOG.length = 0;
-      ARTWORK_CATALOG.push(...BASE_ROTATING_ARTWORKS, ...customArtworks, CLOCK_ARTWORK);
+      ARTWORK_CATALOG.push(...BASE_ROTATING_ARTWORKS, ...customArtworks);
       const toggleBtn = document.getElementById('art-catalog-toggle-btn');
       if (toggleBtn) {
-        toggleBtn.textContent = `catalog (${BASE_ROTATING_ARTWORKS.length + customArtworks.length})`;
+        toggleBtn.textContent = `catalog (${ARTWORK_CATALOG.length})`;
       }
     }
 
@@ -2492,7 +2492,6 @@
 
     let artworkOverrides = {};
     let artworkReplacementCounts = {};
-    let clockLayoutOverride = { colSpan: 1, aspect: CLOCK_ARTWORK.aspect };
     let customPostOrder = [];
     let currentFeedSlotAssignments = [];
     let cloudHasSeededOnce = false;
@@ -2529,7 +2528,6 @@
             artworkOverrides,
             artworkReplacementCounts,
             customArtworks,
-            clockLayoutOverride,
             customPostOrder,
             seededOnce: cloudHasSeededOnce,
             ...extraFields,
@@ -2545,20 +2543,6 @@
       }
     }
 
-    function getPinnedClockPlan() {
-      return {
-        slot: -1,
-        artwork: CLOCK_ARTWORK,
-        seed: 35,
-        customSolidColor: null,
-        colSpan: clockLayoutOverride.colSpan === 2 ? 2 : 1,
-        aspect: clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect,
-        isSwapped: false,
-        slotSwapCount: 0,
-        totalUsedAsReplacement: 0
-      };
-    }
-
     function computeReorganizedSlotAssignments(totalSlots) {
       const pool = getRotatingArtworkPool();
       const assignments = [];
@@ -2569,7 +2553,7 @@
         const override = artworkOverrides[String(slot)];
         let chosen = null;
 
-        if (override && override.artworkId && override.artworkId !== CLOCK_ARTWORK.id) {
+        if (override && override.artworkId) {
           chosen = pool.find((a) => a.id === override.artworkId) || null;
         }
 
@@ -2615,7 +2599,7 @@
     }
 
     function replaceSlotArtwork(slot, targetArtworkId = null) {
-      if (!isAdmin || slot === -1) return;
+      if (!isAdmin) return;
       const pool = getRotatingArtworkPool();
       const currentAssignment = currentFeedSlotAssignments[slot];
       const currentArtId = currentAssignment
@@ -2624,7 +2608,6 @@
 
       let nextArt = null;
       if (targetArtworkId) {
-        if (targetArtworkId === CLOCK_ARTWORK.id) return;
         nextArt = pool.find((a) => a.id === targetArtworkId);
       } else {
         const curIdx = pool.findIndex((a) => a.id === currentArtId);
@@ -2664,16 +2647,6 @@
 
     function toggleArtworkSlotSpan(slot) {
       if (!isAdmin) return;
-      if (slot === -1) {
-        clockLayoutOverride.colSpan = clockLayoutOverride.colSpan === 2 ? 1 : 2;
-        persistArtworkPreferences();
-        renderMasonryFeed();
-        if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === -1) {
-          syncArtworkModalUI();
-        }
-        showToast(`Clock span → ${clockLayoutOverride.colSpan}-col`);
-        return;
-      }
       const plan = currentFeedSlotAssignments[slot];
       const prev = artworkOverrides[String(slot)] || {};
       const nextSpan = (prev.colSpan || (plan && plan.colSpan) || 1) === 2 ? 1 : 2;
@@ -2693,17 +2666,6 @@
 
     function setArtworkSlotAspect(slot, aspectVal) {
       if (!isAdmin) return;
-      if (slot === -1) {
-        clockLayoutOverride.aspect = aspectVal;
-        persistArtworkPreferences();
-        renderMasonryFeed();
-        if (!document.getElementById('artwork-modal').classList.contains('hidden') && activeArtworkSlot === -1) {
-          syncArtworkModalUI();
-        }
-        const match = ARTWORK_ASPECT_OPTIONS.find((o) => o.value === aspectVal);
-        showToast(`Clock ratio → ${match ? match.label : aspectVal}`);
-        return;
-      }
       const plan = currentFeedSlotAssignments[slot];
       const prev = artworkOverrides[String(slot)] || {};
       artworkOverrides[String(slot)] = {
@@ -2723,9 +2685,7 @@
 
     function cycleArtworkSlotAspect(slot) {
       if (!isAdmin) return;
-      const currentAspect = slot === -1
-        ? (clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect)
-        : ((currentFeedSlotAssignments[slot] && currentFeedSlotAssignments[slot].aspect) || '1 / 1');
+      const currentAspect = (currentFeedSlotAssignments[slot] && currentFeedSlotAssignments[slot].aspect) || '1 / 1';
       const idx = ARTWORK_ASPECT_OPTIONS.findIndex((o) => o.value === currentAspect);
       const next = ARTWORK_ASPECT_OPTIONS[(idx + 1) % ARTWORK_ASPECT_OPTIONS.length];
       setArtworkSlotAspect(slot, next.value);
@@ -2734,7 +2694,6 @@
     function applySlotSolidColor(slot, hexColor, colorName = '') {
       if (!isAdmin) return;
       const targetSlot = (slot === null || slot === undefined) ? activeArtworkSlot : slot;
-      if (targetSlot === -1) return;
       const currentAssignment = currentFeedSlotAssignments[targetSlot];
       const currentArt = currentAssignment ? currentAssignment.artwork : ARTWORK_CATALOG[activeArtworkIdx];
       if (!currentArt) return;
@@ -4799,15 +4758,12 @@
       lastMasonryColumnCount = getMasonryColumnCount();
       renderMonthPaginationBar();
 
-      if (filtered.length === 0 && isGlobalFilterActive()) {
+      if (filtered.length === 0) {
         if (emptyState) emptyState.classList.remove('hidden');
         updateScrollPercentage();
         return;
       }
       if (emptyState) emptyState.classList.add('hidden');
-
-      // Always pin 35th Real-Time Generative Clock Artwork as the ONE AND ONLY first item of the website
-      container.appendChild(createArtworkCardElement(getPinnedClockPlan(), true));
 
       const stream = [];
       let artworkSlotCount = 0;
@@ -4836,7 +4792,7 @@
           container.appendChild(createPostCardElement(entry.data, entry.postIdx, filtered.length));
         } else {
           const plan = slotAssignments[entry.slot];
-          container.appendChild(createArtworkCardElement(plan, false));
+          container.appendChild(createArtworkCardElement(plan));
         }
       });
 
@@ -5168,7 +5124,7 @@
       return card;
     }
 
-    function createArtworkCardElement(plan, isPinnedClock = false) {
+    function createArtworkCardElement(plan) {
       const { slot, artwork: art, seed, customSolidColor, totalUsedAsReplacement, colSpan, aspect } = plan;
       const isImageArt = art.source === 'external' || art.source === 'custom';
       const isSolid = art.source === 'solid';
@@ -5184,15 +5140,15 @@
       tile.setAttribute('role', 'button');
       tile.setAttribute('aria-label', `${art.title} artwork`);
 
-      const seedLabel = isPinnedClock ? '35 · LIVE' : `#${String(seed + 1).padStart(2, '0')}`;
-      const countTag = !isPinnedClock && totalUsedAsReplacement > 0 ? ` · ${totalUsedAsReplacement}×` : '';
+      const seedLabel = `#${String(seed + 1).padStart(2, '0')}`;
+      const countTag = totalUsedAsReplacement > 0 ? ` · ${totalUsedAsReplacement}×` : '';
 
       const adminSwapControlsHTML = isAdmin
         ? `<div class="tile-swap-btn absolute top-2 right-2 z-10 flex flex-wrap justify-end items-center gap-1">
              <button type="button" data-action="span-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Toggle 1-col / 2-col width span">${colSpan === 2 ? '2×' : '1×'}</button>
              <button type="button" data-action="ratio-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Cycle aspect ratio (13 options)">ratio</button>
              ${isSolid ? `<button type="button" data-action="edit-color" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Edit Solid Color">color</button>` : ''}
-             ${!isPinnedClock ? `<button type="button" data-action="swap-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Swap artwork & reorganize seeds">↻ swap</button>` : ''}
+             <button type="button" data-action="swap-art" class="bg-[#ffffff] select-box-hover text-[#141414] border border-[#141414] px-1.5 py-0.5 text-[10px] font-mono shadow-xs" title="Swap artwork & reorganize seeds">↻ swap</button>
            </div>`
         : '';
 
@@ -5775,40 +5731,34 @@
     function syncArtworkModalUI() {
       const art = ARTWORK_CATALOG[activeArtworkIdx];
       if (!art) return;
-      const isClockSlot = activeArtworkSlot === -1 || art.id === CLOCK_ARTWORK.id;
-      const slotPlan = isClockSlot ? getPinnedClockPlan() : currentFeedSlotAssignments[activeArtworkSlot];
-      const usedCount = artworkReplacementCounts[art.id] || 0;
       const isImageArt = art.source === 'external' || art.source === 'custom';
       const isSolid = art.source === 'solid';
+      const isRealtimeClock = art.mode === 'realtimeClock';
+      const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
+      const usedCount = artworkReplacementCounts[art.id] || 0;
       const activeSolidHex = isSolid
         ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
         : null;
 
       document.getElementById('art-index').textContent = art.index;
       document.getElementById('art-title').textContent = art.title;
-      document.getElementById('art-seed-badge').textContent = isClockSlot
-        ? '· PINNED LIVE'
-        : `· SEED #${String(activeArtworkSeed + 1).padStart(2, '0')}`;
+      document.getElementById('art-seed-badge').textContent = `· SEED #${String(activeArtworkSeed + 1).padStart(2, '0')}`;
       document.getElementById('art-tag').textContent = isSolid && activeSolidHex
         ? `Solid / Muted Tone (${activeSolidHex.toUpperCase()})`
         : art.tag;
       document.getElementById('art-heading').textContent = art.title;
       document.getElementById('art-desc').textContent = art.desc;
-      document.getElementById('art-usage-badge').textContent = isClockSlot
-        ? 'pinned: slot #1'
-        : `swapped in: ${usedCount}×`;
+      document.getElementById('art-usage-badge').textContent = `swapped in: ${usedCount}×`;
       document.getElementById('art-canvas-wrap').style.backgroundColor = activeSolidHex || art.bg;
 
-      // Sync Admin span, aspect ratio & swap controls
+      // Sync Admin span & aspect ratio controls
       const swapBtn = document.getElementById('art-modal-swap-btn');
       const catalogBtn = document.getElementById('art-catalog-toggle-btn');
-      const catalogPanel = document.getElementById('art-catalog-panel');
       const spanBtn = document.getElementById('art-modal-span-btn');
       const aspectSel = document.getElementById('art-modal-aspect-select');
 
-      if (swapBtn) swapBtn.classList.toggle('hidden', isClockSlot);
-      if (catalogBtn) catalogBtn.classList.toggle('hidden', isClockSlot);
-      if (isClockSlot && catalogPanel) catalogPanel.classList.add('hidden');
+      if (swapBtn) swapBtn.classList.remove('hidden');
+      if (catalogBtn) catalogBtn.classList.remove('hidden');
 
       if (spanBtn && slotPlan) {
         spanBtn.textContent = `span: ${slotPlan.colSpan === 2 ? '2-col' : '1-col'}`;
@@ -5853,7 +5803,7 @@
         artCanvas.classList.remove('hidden');
         document.getElementById('art-hint-text').textContent = isSolid
           ? 'Matte pastel / charcoal color field'
-          : isClockSlot
+          : isRealtimeClock
             ? 'Live synchronized timepiece · Move cursor for parallax'
             : 'Move cursor over canvas to interact';
         resizeArtworkModalCanvas();
@@ -6386,7 +6336,7 @@
       if (!artModal.classList.contains('hidden')) {
         const rect = artCanvas.getBoundingClientRect();
         const art = ARTWORK_CATALOG[activeArtworkIdx];
-        const slotPlan = activeArtworkSlot === -1 ? getPinnedClockPlan() : currentFeedSlotAssignments[activeArtworkSlot];
+        const slotPlan = currentFeedSlotAssignments[activeArtworkSlot];
         const modalSolidHex = art && art.source === 'solid'
           ? ((slotPlan && slotPlan.artwork.id === art.id && slotPlan.customSolidColor) || art.solidColor || '#e4e0d8')
           : null;
@@ -6537,12 +6487,6 @@
               } else {
                 activeArtworkIdx = Math.max(0, Math.min(activeArtworkIdx, ARTWORK_CATALOG.length - 1));
               }
-            }
-            if (data.clockLayoutOverride) {
-              clockLayoutOverride = {
-                colSpan: data.clockLayoutOverride.colSpan === 2 ? 2 : 1,
-                aspect: data.clockLayoutOverride.aspect || CLOCK_ARTWORK.aspect
-              };
             }
             if (Array.isArray(data.customPostOrder)) {
               customPostOrder = data.customPostOrder;
