@@ -1,21 +1,26 @@
 <!-- Production Build | Connected to Firebase Project: life-is-full-of-good-people | Domain: https://lifeisfullofgoodpeople.com -->
 <!DOCTYPE html>
 <html lang="th" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>life is full of good people</title>
-  <meta name="description" content="Personal micro-blog, fleeting notes, and editorial diary archive — life is full of good people." />
-  <meta property="og:title" content="life is full of good people" />
+  <title>Life's full of good people</title>
+  <meta name="description"
+    content="Personal micro-blog, fleeting notes, and editorial diary archive — Life's full of good people." />
+  <meta property="og:title" content="Life's full of good people" />
   <meta property="og:description" content="สมุดบันทึกส่วนตัวและคลังเก็บเศษเสี้ยวความคิดระหว่างวัน" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lifeisfullofgoodpeople.com" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eeeeed'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23141414'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffffff'/%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Neucha&display=swap"
+    rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -31,7 +36,7 @@
             sans: ['Inter', 'IBM Plex Sans Thai', 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
             thai: ['IBM Plex Sans Thai', 'Inter', 'sans-serif'],
             mono: ['IBM Plex Mono', 'IBM Plex Sans Thai', 'monospace'],
-            hand: ['Gloria Hallelujah', 'Patrick Hand', 'cursive'],
+            hand: ['Neucha', 'cursive'],
           },
         },
       },
@@ -57,11 +62,13 @@
       --surface: #ffffff;
       --surface-alt: #f6f8f7;
     }
+
     :root[data-theme="light"][data-ambient="afternoon"] {
       --bg-canvas: #f1eee7;
       --surface: #fffefb;
       --surface-alt: #f7f4ee;
     }
+
     :root[data-theme="light"][data-ambient="night"] {
       --bg-canvas: #e9e9ec;
       --surface: #fdfdfe;
@@ -77,14 +84,17 @@
       --muted: #989892;
       --hairline: #303136;
     }
+
     :root[data-theme="dark"][data-ambient="morning"] {
       --bg-canvas: #141618;
       --surface: #1c1f22;
     }
+
     :root[data-theme="dark"][data-ambient="afternoon"] {
       --bg-canvas: #171513;
       --surface: #201d1a;
     }
+
     :root[data-theme="dark"][data-ambient="night"] {
       --bg-canvas: #101113;
       --surface: #191a1d;
@@ -143,8 +153,8 @@
     }
 
     .brand-handwriting {
-      font-family: 'Gloria Hallelujah', 'Patrick Hand', cursive;
-      letter-spacing: 0.01em;
+      font-family: 'Neucha', cursive;
+      letter-spacing: 0.02em;
     }
 
     /* Navigation item pill styling (Transparent Gray Selecting Box — No Outline) */
@@ -267,27 +277,33 @@
     body.bg-\[\#eeeeed\] {
       background-color: var(--bg-canvas) !important;
     }
+
     body.bg-\[\#ffffff\],
     #view-about {
       background-color: var(--surface) !important;
     }
+
     .post-card,
     .diary-card {
       background-color: var(--surface);
       border-color: var(--hairline);
     }
+
     .diary-card {
       border-top-color: var(--ink);
     }
+
     .post-card:hover,
     .diary-card:hover {
       border-color: var(--ink);
     }
+
     .nav-pill,
     .nav-pill:hover,
     .nav-pill.active {
       color: var(--ink);
     }
+
     .tag-chip {
       background-color: var(--bg-canvas);
       color: var(--ink);
@@ -296,33 +312,42 @@
     :root[data-theme="dark"] .bg-\[\#ffffff\] {
       background-color: var(--surface) !important;
     }
+
     :root[data-theme="dark"] .bg-\[\#ffffff\]\/92 {
       background-color: rgba(25, 26, 29, 0.92) !important;
     }
+
     :root[data-theme="dark"] .bg-\[\#eeeeed\] {
       background-color: var(--bg-canvas) !important;
     }
+
     :root[data-theme="dark"] .bg-\[\#f7f7f6\] {
       background-color: var(--surface-alt) !important;
     }
+
     :root[data-theme="dark"] .text-\[\#141414\] {
       color: var(--ink) !important;
     }
+
     :root[data-theme="dark"] .text-\[\#666664\] {
       color: var(--muted) !important;
     }
+
     :root[data-theme="dark"] .border-\[\#141414\] {
       border-color: var(--ink) !important;
     }
+
     :root[data-theme="dark"] .border-\[\#d6d6d4\],
     :root[data-theme="dark"] .border-\[\#eeeeed\] {
       border-color: var(--hairline) !important;
     }
+
     :root[data-theme="dark"] header span.bg-\[\#141414\] {
       background-color: var(--ink) !important;
     }
+
     :root[data-theme="dark"] #toast,
-    :root[data-theme="dark"] #new-post-banner-wrap > div {
+    :root[data-theme="dark"] #new-post-banner-wrap>div {
       background-color: var(--ink) !important;
       color: var(--bg-canvas) !important;
       border-color: var(--hairline) !important;
@@ -334,6 +359,7 @@
       border-width: 1.5px !important;
       opacity: 0.88;
     }
+
     .post-status-scheduled {
       border-style: dashed !important;
       border-width: 1.5px !important;
@@ -344,9 +370,11 @@
       cursor: grab !important;
       border-style: dashed !important;
     }
+
     .reorder-mode-card:active {
       cursor: grabbing !important;
     }
+
     .reorder-drag-over {
       outline: 2px solid var(--ink);
       outline-offset: 2px;
@@ -355,17 +383,39 @@
 
     /* Real-Time Sync Pulse on 10px square indicator dot */
     @keyframes syncDotPulse {
-      0%   { transform: scale(1);   box-shadow: 0 0 0 0 var(--select-solid); }
-      50%  { transform: scale(1.25); box-shadow: 0 0 0 5px rgba(184, 50, 39, 0.28); background-color: #b83227; }
-      100% { transform: scale(1);   box-shadow: 0 0 0 0 rgba(184, 50, 39, 0); }
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 var(--select-solid);
+      }
+
+      50% {
+        transform: scale(1.25);
+        box-shadow: 0 0 0 5px rgba(184, 50, 39, 0.28);
+        background-color: #b83227;
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(184, 50, 39, 0);
+      }
     }
+
     @keyframes syncDotBreathe {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0.45; }
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.45;
+      }
     }
+
     .sync-pulse-active {
       animation: syncDotPulse 0.9s ease-out 2;
     }
+
     .sync-pulse-recent {
       animation: syncDotBreathe 2.8s ease-in-out infinite;
     }
@@ -375,15 +425,154 @@
       width: 4px;
       height: 4px;
     }
+
     ::-webkit-scrollbar-track {
       background: var(--bg-canvas);
     }
+
     ::-webkit-scrollbar-thumb {
       background: var(--ink);
     }
+
+    @keyframes gateShake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      22% {
+        transform: translateX(-5px);
+      }
+
+      44% {
+        transform: translateX(5px);
+      }
+
+      66% {
+        transform: translateX(-3px);
+      }
+
+      88% {
+        transform: translateX(3px);
+      }
+    }
+
+    .gate-shake {
+      animation: gateShake 0.32s ease;
+    }
   </style>
 </head>
+
 <body class="bg-[#eeeeed] text-[#141414] min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL PASSCODE GATE (SYNCS WITH SITE LIGHT/DARK THEME)              -->
+  <!-- ===================================================================== -->
+  <div id="password-gate"
+    class="fixed inset-0 z-[45] bg-[#eeeeed] text-[#141414] flex flex-col transition-opacity duration-300" role="dialog"
+    aria-modal="true" aria-label="Private archive access">
+    <!-- Minimal Top Reference Bar -->
+    <div
+      class="h-[44px] px-[14px] sm:px-[18px] bg-[#ffffff] border-b border-[#141414] flex items-center justify-between gap-2 shrink-0">
+
+      <!--
+      <a href="https://lifeisfullofgoodpeople.com"
+        class="brand-handwriting text-[17px] leading-none text-[#141414] hover:opacity-75 transition-opacity truncate">
+        Life's full of good people
+      </a>
+      -->
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1 font-mono text-[10px] text-[#666664]">
+          <span data-clock-tz>BKK</span>
+          <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
+          <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[9px] tracking-wider">NIGHT</span>
+        </span>
+        <button type="button" data-theme-toggle onclick="cycleThemeMode()"
+          class="font-mono text-[10px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover uppercase"
+          title="Switch Light (Day) / Dark (Night) / Auto theme">
+          AUTO
+        </button>
+      </div>
+    </div>
+
+    <!-- Centered Minimal Swiss Passcode Card -->
+    <div class="flex-1 flex items-center justify-center p-4">
+      <div id="gate-card" class="w-full max-w-[380px] bg-[#ffffff] border border-[#141414] overflow-hidden">
+        <div class="h-[40px] px-4 border-b border-[#141414] flex items-center justify-between font-mono text-[10.5px]">
+          <span class="uppercase tracking-wider text-[#141414] font-medium">PRIVATE ARCHIVE | YOU KNOW A PASSCODE</span>
+          <span class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" aria-hidden="true"></span>
+        </div>
+
+        <form onsubmit="if (window.handleGateSubmit) { handleGateSubmit(event); } else { event.preventDefault(); }"
+          class="p-5 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <div class="brand-handwriting text-[22px] leading-tight text-[#141414]">
+              Life's full of good people
+            </div>
+            <p class="font-mono text-[11px] text-[#666664]">
+              Enter passcode to access this archive.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="gate-password-input"
+              class="block font-mono text-[10px] uppercase tracking-wider text-[#666664]">
+              Password
+            </label>
+            <input id="gate-password-input" type="password" autocomplete="off" spellcheck="false" placeholder="••••••••"
+              oninput="document.getElementById('gate-error-msg')?.classList.add('hidden')"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-mono text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+            <p id="gate-error-msg" class="hidden font-mono text-[10.5px] text-red-600">
+              Please enter the passcode.
+            </p>
+          </div>
+
+          <button id="gate-submit-btn" type="submit"
+            class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-85 transition-opacity">
+            Enter →
+          </button>
+
+          <div
+            class="pt-3 border-t border-[#d6d6d4] flex items-center justify-between font-mono text-[10px] text-[#666664]">
+
+            <!--
+            <a href="https://lifeisfullofgoodpeople.com" class="hover:text-[#141414] underline underline-offset-2">
+              lifeisfullofgoodpeople.com
+            </a>
+            -->
+            <span>lifeisfullofgoodpeople.com</span>
+            <span>RESTRICTED</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-flash theme & session gate pre-sync -->
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('lifgp_theme_mode_v1') || 'auto';
+        var tz = localStorage.getItem('lifgp_clock_tz_v1') || 'bkk';
+        var now = new Date();
+        var d = tz === 'bkk' ? new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 7 * 3600000) : now;
+        var h = d.getHours();
+        var period = (h >= 5 && h < 12) ? 'morning' : (h >= 12 && h < 18) ? 'afternoon' : 'night';
+        var effective = (mode === 'light' || mode === 'dark') ? mode : ((h >= 6 && h < 18) ? 'light' : 'dark');
+        document.documentElement.dataset.theme = effective;
+        document.documentElement.dataset.ambient = period;
+        var gate = document.getElementById('password-gate');
+        if (gate && sessionStorage.getItem('lifgp_gate_unlocked_v1') === '1') {
+          gate.classList.add('hidden');
+          gate.classList.remove('flex');
+        } else if (gate) {
+          document.body.style.overflow = 'hidden';
+        }
+      } catch (_) { }
+    })();
+  </script>
 
   <!-- ===================================================================== -->
   <!-- RESPONSIVE SWISS HEADBAR (DESKTOP 4-COL / TABLET 3-ZONE / MOBILE 2-ROW)-->
@@ -393,20 +582,14 @@
     <div class="hidden lg:grid swiss-grid-4 h-[44px] items-center">
       <!-- Column 1: Wordmark | Live Headbar Clock -->
       <div class="min-w-0 flex items-center gap-1.5">
-        <button
-          type="button"
-          onclick="resetAllFilters()"
-          class="brand-handwriting text-[14.5px] leading-none text-[#141414] text-left truncate hover:opacity-75 transition-opacity"
-        >
-          life is full of good people
+        <button type="button" onclick="resetAllFilters()"
+          class="brand-handwriting text-[17px] leading-none text-[#141414] text-left truncate hover:opacity-75 transition-opacity">
+          Life's full of good people
         </button>
         <span class="font-mono text-[10.5px] text-[#666664] select-none shrink-0">|</span>
-        <button
-          type="button"
-          onclick="toggleClockTimezone()"
+        <button type="button" onclick="toggleClockTimezone()"
           class="inline-flex items-center gap-1 font-mono text-[10px] text-[#666664] hover:text-[#141414] select-box-hover px-1 py-0.5 shrink-0 whitespace-nowrap"
-          title="Click to switch BKK / Local time"
-        >
+          title="Click to switch BKK / Local time">
           <span data-clock-tz>BKK</span>
           <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
           <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[9px] tracking-wider">NIGHT</span>
@@ -415,43 +598,29 @@
 
       <!-- Column 2: Feed + Admin Feed Display Mode Dropdown -->
       <div class="relative flex items-center">
-        <button
-          type="button"
-          data-nav="feed"
-          data-feed-mode-trigger
-          onclick="handleFeedNavClick('desktop')"
-          class="nav-pill active gap-1"
-        >
+        <button type="button" data-nav="feed" data-feed-mode-trigger onclick="handleFeedNavClick('desktop')"
+          class="nav-pill active gap-1">
           <span data-feed-nav-label>feed</span>
           <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
 
         <!-- Desktop Admin Feed Display Mode Dropdown -->
-        <div
-          id="feed-mode-dropdown"
-          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
-        >
+        <div id="feed-mode-dropdown"
+          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
           <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Admin // Feed Display</span>
-            <span data-feed-mode-badge class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
+            <span data-feed-mode-badge
+              class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <button
-              type="button"
-              data-feed-mode-opt="monthly"
-              onclick="selectFeedDisplayMode('monthly')"
-              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
-            >
+            <button type="button" data-feed-mode-opt="monthly" onclick="selectFeedDisplayMode('monthly')"
+              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left">
               <span>1. Month-by-Month Feed</span>
               <span class="text-[9.5px] opacity-65">default</span>
             </button>
-            <button
-              type="button"
-              data-feed-mode-opt="period"
-              onclick="selectFeedDisplayMode('period')"
-              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
-            >
+            <button type="button" data-feed-mode-opt="period" onclick="selectFeedDisplayMode('period')"
+              class="tag-chip justify-between w-full py-1.5 px-2.5 text-left">
               <span>2. Period Feed (Date Range)</span>
               <span class="text-[9.5px] opacity-65">from–to</span>
             </button>
@@ -460,35 +629,25 @@
           <div data-feed-period-fields class="hidden pt-2 border-t border-[#d6d6d4] space-y-2">
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label for="feed-period-start" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From Date</label>
-                <input
-                  id="feed-period-start"
-                  type="date"
-                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-                />
+                <label for="feed-period-start" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From
+                  Date</label>
+                <input id="feed-period-start" type="date"
+                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
               </div>
               <div>
-                <label for="feed-period-end" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To Date</label>
-                <input
-                  id="feed-period-end"
-                  type="date"
-                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-                />
+                <label for="feed-period-end" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To
+                  Date</label>
+                <input id="feed-period-end" type="date"
+                  class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
               </div>
             </div>
             <div class="flex items-center justify-between gap-2 pt-0.5">
-              <button
-                type="button"
-                onclick="clearFeedPeriodDates()"
-                class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
-              >
+              <button type="button" onclick="clearFeedPeriodDates()"
+                class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
                 Reset dates
               </button>
-              <button
-                type="button"
-                onclick="applyFeedPeriodFilter('desktop')"
-                class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85"
-              >
+              <button type="button" onclick="applyFeedPeriodFilter('desktop')"
+                class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85">
                 Apply Period →
               </button>
             </div>
@@ -498,28 +657,18 @@
 
       <!-- Column 3: Archive Year/Month Filter -->
       <div class="relative flex items-center">
-        <button
-          type="button"
-          data-archive-trigger
-          onclick="toggleArchiveDropdown()"
-          class="nav-pill gap-1"
-        >
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdown()" class="nav-pill gap-1">
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
 
         <!-- Desktop Year / Month Archive Dropdown -->
-        <div
-          id="archive-dropdown"
-          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
-        >
+        <div id="archive-dropdown"
+          class="hidden absolute left-0 top-[calc(100%+10px)] z-50 w-[290px] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
           <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
             <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
-            <button
-              type="button"
-              onclick="resetArchiveFilter()"
-              class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
-            >
+            <button type="button" onclick="resetArchiveFilter()"
+              class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
               Reset
             </button>
           </div>
@@ -536,40 +685,24 @@
 
       <!-- Column 4: About + Right Controls -->
       <div class="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          data-nav="about"
-          onclick="switchView('about')"
-          class="nav-pill"
-        >
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
           about
         </button>
         <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            data-theme-toggle
-            onclick="cycleThemeMode()"
+          <button type="button" data-theme-toggle onclick="cycleThemeMode()"
             class="font-mono text-[10px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover uppercase"
-            title="Switch Light (Day) / Dark (Night) / Auto theme"
-          >
+            title="Switch Light (Day) / Dark (Night) / Auto theme">
             AUTO
           </button>
-          <button
-            type="button"
-            data-admin-post-btn
-            onclick="openComposerModal()"
-            class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-80"
-          >
+          <button type="button" data-admin-post-btn onclick="openComposerModal()"
+            class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-80">
             + post
           </button>
-          <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
-          <button
-            type="button"
-            onclick="toggleSearchDrawer()"
+          <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0"
+            title="Live Firestore sync status" aria-hidden="true"></span>
+          <button type="button" onclick="toggleSearchDrawer()"
             class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-            aria-label="Toggle search, tags, and menu"
-            title="Search & Tags (/)"
-          >
+            aria-label="Toggle search, tags, and menu" title="Search & Tags (/)">
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           </button>
@@ -581,81 +714,51 @@
     <!-- Tablet / Half-Screen Balanced 3-Zone Bar (640px – 1023px) -->
     <div class="hidden sm:flex lg:hidden h-[44px] px-[18px] items-center justify-between gap-3">
       <div class="flex items-center gap-1.5 min-w-0 max-w-[54%]">
-        <button
-          type="button"
-          onclick="resetAllFilters()"
-          class="brand-handwriting text-[14px] leading-none text-[#141414] truncate hover:opacity-75"
-        >
-          life is full of good people
+        <button type="button" onclick="resetAllFilters()"
+          class="brand-handwriting text-[16px] leading-none text-[#141414] truncate hover:opacity-75">
+          Life's full of good people
         </button>
         <span class="font-mono text-[10px] text-[#666664] select-none shrink-0">|</span>
-        <button
-          type="button"
-          onclick="toggleClockTimezone()"
+        <button type="button" onclick="toggleClockTimezone()"
           class="inline-flex items-center gap-1 font-mono text-[9.5px] text-[#666664] hover:text-[#141414] select-box-hover px-1 py-0.5 shrink-0 whitespace-nowrap"
-          title="Click to switch BKK / Local time"
-        >
+          title="Click to switch BKK / Local time">
           <span data-clock-tz>BKK</span>
           <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
-          <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[8.5px] tracking-wider">NIGHT</span>
+          <span data-day-period
+            class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[8.5px] tracking-wider">NIGHT</span>
         </button>
       </div>
 
       <nav class="flex items-center justify-center gap-3 shrink-0">
-        <button
-          type="button"
-          data-nav="feed"
-          data-feed-mode-trigger
-          onclick="handleFeedNavClick('mobile')"
-          class="nav-pill active gap-1"
-        >
+        <button type="button" data-nav="feed" data-feed-mode-trigger onclick="handleFeedNavClick('mobile')"
+          class="nav-pill active gap-1">
           <span data-feed-nav-label>feed</span>
           <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
-        <button
-          type="button"
-          data-archive-trigger
-          onclick="toggleArchiveDropdownMobile()"
-          class="nav-pill gap-1"
-        >
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
-        <button
-          type="button"
-          data-nav="about"
-          onclick="switchView('about')"
-          class="nav-pill"
-        >
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
           about
         </button>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button
-          type="button"
-          data-theme-toggle
-          onclick="cycleThemeMode()"
+        <button type="button" data-theme-toggle onclick="cycleThemeMode()"
           class="font-mono text-[9.5px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] uppercase"
-          title="Toggle Day / Night / Auto theme"
-        >
+          title="Toggle Day / Night / Auto theme">
           AUTO
         </button>
-        <button
-          type="button"
-          data-admin-post-btn
-          onclick="openComposerModal()"
-          class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
-        >
+        <button type="button" data-admin-post-btn onclick="openComposerModal()"
+          class="hidden font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
           + post
         </button>
-        <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
-        <button
-          type="button"
-          onclick="toggleSearchDrawer()"
+        <span data-sync-dot class="w-[10px] h-[10px] select-indicator-dot inline-block shrink-0"
+          title="Live Firestore sync status" aria-hidden="true"></span>
+        <button type="button" onclick="toggleSearchDrawer()"
           class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-          aria-label="Toggle search, tags, and menu"
-        >
+          aria-label="Toggle search, tags, and menu">
           <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
         </button>
@@ -667,99 +770,64 @@
     <div class="flex sm:hidden flex-col">
       <div class="h-[40px] px-[14px] flex items-center justify-between gap-1.5 border-b border-[#eeeeed]">
         <div class="flex items-center gap-1 min-w-0">
-          <button
-            type="button"
-            onclick="resetAllFilters()"
-            class="brand-handwriting text-[13px] leading-none text-[#141414] truncate hover:opacity-75"
-          >
-            life is full of good people
+          <button type="button" onclick="resetAllFilters()"
+            class="brand-handwriting text-[15px] leading-none text-[#141414] truncate hover:opacity-75">
+            Life's full of good people
           </button>
           <span class="font-mono text-[9.5px] text-[#666664] select-none shrink-0">|</span>
-          <button
-            type="button"
-            onclick="toggleClockTimezone()"
+          <button type="button" onclick="toggleClockTimezone()"
             class="inline-flex items-center gap-1 font-mono text-[9px] text-[#666664] shrink-0 whitespace-nowrap"
-            title="Switch BKK / Local time"
-          >
+            title="Switch BKK / Local time">
             <span data-clock-tz>BKK</span>
             <span data-live-clock class="text-[#141414] tabular-nums">--:--:--</span>
             <span data-day-period class="px-1 py-[2px] bg-[#eeeeed] text-[#141414] text-[8px]">NIGHT</span>
           </button>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            data-theme-toggle
-            onclick="cycleThemeMode()"
-            class="font-mono text-[9.5px] px-1 py-[2px] border border-[#d6d6d4] text-[#666664] uppercase"
-          >
+          <button type="button" data-theme-toggle onclick="cycleThemeMode()"
+            class="font-mono text-[9.5px] px-1 py-[2px] border border-[#d6d6d4] text-[#666664] uppercase">
             AUTO
           </button>
-          <button
-            type="button"
-            data-admin-post-btn
-            onclick="openComposerModal()"
-            class="hidden font-mono text-[10.5px] px-1.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
-          >
+          <button type="button" data-admin-post-btn onclick="openComposerModal()"
+            class="hidden font-mono text-[10.5px] px-1.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
             + post
           </button>
-          <span data-sync-dot class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0" title="Live Firestore sync status" aria-hidden="true"></span>
-          <button
-            type="button"
-            onclick="toggleSearchDrawer()"
+          <span data-sync-dot class="w-[9px] h-[9px] select-indicator-dot inline-block shrink-0"
+            title="Live Firestore sync status" aria-hidden="true"></span>
+          <button type="button" onclick="toggleSearchDrawer()"
             class="p-1 text-[#141414] select-box-hover flex flex-col justify-center gap-[3px]"
-            aria-label="Toggle search, tags, and menu"
-          >
+            aria-label="Toggle search, tags, and menu">
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
             <span class="block w-[14px] h-[1px] bg-[#141414]"></span>
           </button>
-          <span data-scroll-pct class="font-mono text-[10.5px] text-[#141414] w-[28px] text-right tabular-nums">0%</span>
+          <span data-scroll-pct
+            class="font-mono text-[10.5px] text-[#141414] w-[28px] text-right tabular-nums">0%</span>
         </div>
       </div>
 
       <nav class="h-[34px] px-[14px] flex items-center justify-around gap-2">
-        <button
-          type="button"
-          data-nav="feed"
-          data-feed-mode-trigger
-          onclick="handleFeedNavClick('mobile')"
-          class="nav-pill active gap-1"
-        >
+        <button type="button" data-nav="feed" data-feed-mode-trigger onclick="handleFeedNavClick('mobile')"
+          class="nav-pill active gap-1">
           <span data-feed-nav-label>feed</span>
           <span data-admin-feed-caret class="hidden text-[9px] opacity-70">▾</span>
         </button>
-        <button
-          type="button"
-          data-archive-trigger
-          onclick="toggleArchiveDropdownMobile()"
-          class="nav-pill gap-1"
-        >
+        <button type="button" data-archive-trigger onclick="toggleArchiveDropdownMobile()" class="nav-pill gap-1">
           <span data-archive-label>archive: all</span>
           <span class="text-[9px] opacity-70">▾</span>
         </button>
-        <button
-          type="button"
-          data-nav="about"
-          onclick="switchView('about')"
-          class="nav-pill"
-        >
+        <button type="button" data-nav="about" onclick="switchView('about')" class="nav-pill">
           about
         </button>
       </nav>
     </div>
 
     <!-- Tablet & Mobile Shared Archive Dropdown -->
-    <div
-      id="archive-dropdown-mobile"
-      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
-    >
+    <div id="archive-dropdown-mobile"
+      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
       <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
         <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Archive Filter</span>
-        <button
-          type="button"
-          onclick="resetArchiveFilter()"
-          class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
-        >
+        <button type="button" onclick="resetArchiveFilter()"
+          class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
           Reset
         </button>
       </div>
@@ -774,31 +842,22 @@
     </div>
 
     <!-- Tablet & Mobile Shared Admin Feed Display Mode Dropdown -->
-    <div
-      id="feed-mode-dropdown-mobile"
-      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3"
-    >
+    <div id="feed-mode-dropdown-mobile"
+      class="hidden lg:hidden absolute left-1/2 -translate-x-1/2 top-full mt-1 z-50 w-[min(92vw,340px)] bg-[#ffffff] border border-[#141414] p-3.5 shadow-sm space-y-3">
       <div class="flex items-center justify-between border-b border-[#d6d6d4] pb-2">
         <span class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">Admin // Feed Display</span>
-        <span data-feed-mode-badge class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
+        <span data-feed-mode-badge
+          class="font-mono text-[9.5px] px-1.5 py-0.2 bg-[#eeeeed] text-[#141414] uppercase">MONTHLY</span>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <button
-          type="button"
-          data-feed-mode-opt="monthly"
-          onclick="selectFeedDisplayMode('monthly')"
-          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
-        >
+        <button type="button" data-feed-mode-opt="monthly" onclick="selectFeedDisplayMode('monthly')"
+          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left">
           <span>1. Month-by-Month Feed</span>
           <span class="text-[9.5px] opacity-65">default</span>
         </button>
-        <button
-          type="button"
-          data-feed-mode-opt="period"
-          onclick="selectFeedDisplayMode('period')"
-          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left"
-        >
+        <button type="button" data-feed-mode-opt="period" onclick="selectFeedDisplayMode('period')"
+          class="tag-chip justify-between w-full py-1.5 px-2.5 text-left">
           <span>2. Period Feed (Date Range)</span>
           <span class="text-[9.5px] opacity-65">from–to</span>
         </button>
@@ -807,35 +866,25 @@
       <div data-feed-period-fields class="hidden pt-2 border-t border-[#d6d6d4] space-y-2">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="feed-period-start-mobile" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From Date</label>
-            <input
-              id="feed-period-start-mobile"
-              type="date"
-              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-            />
+            <label for="feed-period-start-mobile"
+              class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">From Date</label>
+            <input id="feed-period-start-mobile" type="date"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
           </div>
           <div>
-            <label for="feed-period-end-mobile" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To Date</label>
-            <input
-              id="feed-period-end-mobile"
-              type="date"
-              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-            />
+            <label for="feed-period-end-mobile" class="block font-mono text-[9.5px] uppercase text-[#666664] mb-1">To
+              Date</label>
+            <input id="feed-period-end-mobile" type="date"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-1.5 py-1 font-mono text-[10.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
           </div>
         </div>
         <div class="flex items-center justify-between gap-2 pt-0.5">
-          <button
-            type="button"
-            onclick="clearFeedPeriodDates()"
-            class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline"
-          >
+          <button type="button" onclick="clearFeedPeriodDates()"
+            class="font-mono text-[10px] text-[#666664] hover:text-[#141414] underline">
             Reset dates
           </button>
-          <button
-            type="button"
-            onclick="applyFeedPeriodFilter('mobile')"
-            class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85"
-          >
+          <button type="button" onclick="applyFeedPeriodFilter('mobile')"
+            class="font-mono text-[10.5px] font-medium px-2.5 py-1 border border-[#141414] select-box-fill text-[#141414] hover:opacity-85">
             Apply Period →
           </button>
         </div>
@@ -846,26 +895,16 @@
   <!-- ===================================================================== -->
   <!-- HIDDEN SEARCH, TAG DIRECTORY & ADMIN THEME DRAWER ('=')               -->
   <!-- ===================================================================== -->
-  <section
-    id="search-drawer"
-    class="hidden sticky top-[75px] sm:top-[45px] z-30 w-full bg-[#ffffff] border-b border-[#141414]"
-  >
+  <section id="search-drawer"
+    class="hidden sticky top-[75px] sm:top-[45px] z-30 w-full bg-[#ffffff] border-b border-[#141414]">
     <div class="px-[14px] sm:px-[18px] py-4 space-y-4">
       <!-- Top Row: Search Input + Match Count + Login -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="relative flex-1 max-w-[520px]">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="ค้นหาข้อความ พาดหัว หรือแท็ก... (Press / to search)"
-            class="w-full bg-[#eeeeed] border border-[#141414] pl-3 pr-16 py-1.5 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-          />
-          <button
-            type="button"
-            id="search-clear-x"
-            onclick="clearSearchInput()"
-            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10.5px] px-1.5 py-0.5 text-[#666664] hover:text-[#141414]"
-          >
+          <input id="search-input" type="text" placeholder="There is nothing to search... (Press / to search)"
+            class="w-full bg-[#eeeeed] border border-[#141414] pl-3 pr-16 py-1.5 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <button type="button" id="search-clear-x" onclick="clearSearchInput()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10.5px] px-1.5 py-0.5 text-[#666664] hover:text-[#141414]">
             clear ×
           </button>
         </div>
@@ -874,46 +913,38 @@
           <span class="text-[#666664]">
             MATCHES: <strong id="drawer-match-count" class="text-[#141414] font-medium">0</strong>
           </span>
-          <button
-            type="button"
-            id="drawer-clear-filters-btn"
-            onclick="resetAllFilters()"
-            class="hidden px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#141414] select-box-hover"
-          >
+          <button type="button" id="drawer-clear-filters-btn" onclick="resetAllFilters()"
+            class="hidden px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#141414] select-box-hover">
             Reset filters
           </button>
-          <button
-            type="button"
-            id="drawer-auth-btn"
-            onclick="handleAuthToggleClick()"
-            class="px-2.5 py-0.5 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]"
-          >
+          <button type="button" id="drawer-auth-btn" onclick="handleAuthToggleClick()"
+            class="px-2.5 py-0.5 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
             Login
           </button>
-          <button
-            type="button"
-            onclick="toggleSearchDrawer(false)"
-            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414]"
-          >
+          <button type="button" onclick="toggleSearchDrawer(false)"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414]">
             [×]
           </button>
         </div>
       </div>
 
-      <!-- News-Style Tag Directory -->
-      <div>
+      <!-- News-Style Tag Directory (Admin Only) -->
+      <div id="tag-directory-section" class="hidden">
         <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-2">
-          Tag Directory // Filter by Keyword
+          Tag Directory // Filter by Keyword (Admin)
         </div>
         <div id="tag-directory-list" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <!-- Display Theme Selector (Light / Dark / Auto Ambient) -->
-      <div class="pt-3 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
-        <span class="text-[#666664] uppercase tracking-wider">Display Theme // Ambient Daylight-to-Night</span>
+      <div
+        class="pt-3 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px]">
+        <span class="text-[#666664] uppercase tracking-wider">Display Theme | Ambient Daylight-to-Night</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" class="tag-chip">Day (Light)</button>
-          <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" class="tag-chip">Night (Dark)</button>
+          <button type="button" data-theme-opt="light" onclick="setThemeMode('light')" class="tag-chip">Day
+            (Light)</button>
+          <button type="button" data-theme-opt="dark" onclick="setThemeMode('dark')" class="tag-chip">Night
+            (Dark)</button>
           <button type="button" data-theme-opt="auto" onclick="setThemeMode('auto')" class="tag-chip">Auto Sync</button>
         </div>
       </div>
@@ -927,23 +958,13 @@
           <span id="tag-mgr-status" class="font-mono text-[10px] text-[#666664]"></span>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <select
-            id="tag-mgr-source"
-            class="bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none sm:w-[220px]"
-          ></select>
+          <select id="tag-mgr-source"
+            class="bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none sm:w-[220px]"></select>
           <span class="font-mono text-[11px] text-[#666664] text-center">→</span>
-          <input
-            id="tag-mgr-target"
-            type="text"
-            placeholder="ชื่อแท็กใหม่ หรือชื่อแท็กเดิมเพื่อรวม (Merge)..."
-            class="flex-1 bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-          />
-          <button
-            type="button"
-            id="tag-mgr-apply-btn"
-            onclick="handleBatchTagRenameMerge()"
-            class="font-mono text-[11px] px-3 py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85 shrink-0"
-          >
+          <input id="tag-mgr-target" type="text" placeholder="ชื่อแท็กใหม่ หรือชื่อแท็กเดิมเพื่อรวม (Merge)..."
+            class="flex-1 bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-thai text-[12.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
+          <button type="button" id="tag-mgr-apply-btn" onclick="handleBatchTagRenameMerge()"
+            class="font-mono text-[11px] px-3 py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85 shrink-0">
             Rename / Merge →
           </button>
         </div>
@@ -956,12 +977,10 @@
             ADMIN THEME // Selecting Box Highlight Color
           </span>
           <div class="flex items-center gap-2 font-mono text-[10.5px]">
-            <span id="select-theme-label" class="px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">rgba(20, 20, 20, 0.11)</span>
-            <button
-              type="button"
-              onclick="resetSelectBoxTheme()"
-              class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-            >
+            <span id="select-theme-label"
+              class="px-2 py-0.5 bg-[#eeeeed] border border-[#d6d6d4] text-[#141414]">rgba(20, 20, 20, 0.11)</span>
+            <button type="button" onclick="resetSelectBoxTheme()"
+              class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
               Reset
             </button>
           </div>
@@ -970,25 +989,14 @@
         <div class="flex flex-wrap items-center gap-4 font-mono text-[10.5px] text-[#666664]">
           <label class="inline-flex items-center gap-2">
             <span>Base Color:</span>
-            <input
-              id="select-theme-color-input"
-              type="color"
-              value="#141414"
+            <input id="select-theme-color-input" type="color" value="#141414"
               onchange="handleCustomSelectColorChange(this.value)"
-              class="w-7 h-5 p-0 border border-[#141414] bg-transparent cursor-pointer"
-            />
+              class="w-7 h-5 p-0 border border-[#141414] bg-transparent cursor-pointer" />
           </label>
           <label class="inline-flex items-center gap-2">
             <span>Opacity:</span>
-            <input
-              id="select-theme-alpha-input"
-              type="range"
-              min="5"
-              max="45"
-              value="11"
-              oninput="handleCustomSelectAlphaChange(this.value)"
-              class="w-24 accent-[#141414] cursor-pointer"
-            />
+            <input id="select-theme-alpha-input" type="range" min="5" max="45" value="11"
+              oninput="handleCustomSelectAlphaChange(this.value)" class="w-24 accent-[#141414] cursor-pointer" />
             <span id="select-theme-alpha-val" class="text-[#141414]">11%</span>
           </label>
         </div>
@@ -1002,21 +1010,14 @@
   <main id="view-feed" class="flex-1 w-full pt-[18px] pb-16">
     <!-- Floating Real-Time New-Post Banner (shown when scrolled down) -->
     <div id="new-post-banner-wrap" class="hidden fixed top-[58px] sm:top-[56px] left-1/2 -translate-x-1/2 z-40">
-      <div class="flex items-center gap-1.5 bg-[#141414] text-[#ffffff] border border-[#141414] shadow-md px-3 py-1.5 font-mono text-[11px]">
-        <button
-          id="new-post-banner"
-          type="button"
-          onclick="jumpToNewPublishedPost()"
-          class="hover:underline cursor-pointer"
-        >
+      <div
+        class="flex items-center gap-1.5 bg-[#141414] text-[#ffffff] border border-[#141414] shadow-md px-3 py-1.5 font-mono text-[11px]">
+        <button id="new-post-banner" type="button" onclick="jumpToNewPublishedPost()"
+          class="hover:underline cursor-pointer">
           New note just published ↑
         </button>
-        <button
-          type="button"
-          onclick="dismissNewPostBanner()"
-          class="ml-1 opacity-70 hover:opacity-100"
-          aria-label="Dismiss"
-        >
+        <button type="button" onclick="dismissNewPostBanner()" class="ml-1 opacity-70 hover:opacity-100"
+          aria-label="Dismiss">
           ×
         </button>
       </div>
@@ -1024,31 +1025,23 @@
 
     <!-- Admin Re-order Mode Floating Toolbar -->
     <div id="reorder-mode-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
-      <div class="bg-[#ffffff] border-2 border-dashed border-[#141414] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+      <div
+        class="bg-[#ffffff] border-2 border-dashed border-[#141414] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
         <div class="flex items-center gap-2 text-[#141414]">
           <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] font-medium">RE-ORDER MODE</span>
           <span class="text-[#666664]">Drag post cards or use ← / → controls to arrange custom order</span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onclick="toggleShowAllMonths(true)"
-            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414]"
-          >
+          <button type="button" onclick="toggleShowAllMonths(true)"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414]">
             All months
           </button>
-          <button
-            type="button"
-            onclick="resetCustomPostOrder()"
-            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414]"
-          >
+          <button type="button" onclick="resetCustomPostOrder()"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414]">
             Reset to date order
           </button>
-          <button
-            type="button"
-            onclick="saveCustomPostOrderAndExit()"
-            class="px-2.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
-          >
+          <button type="button" onclick="saveCustomPostOrderAndExit()"
+            class="px-2.5 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
             Save & Done ✓
           </button>
         </div>
@@ -1057,13 +1050,11 @@
 
     <!-- Active Filter Indicator Strip -->
     <div id="active-filter-bar" class="hidden px-[14px] sm:px-[18px] mb-4">
-      <div class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+      <div
+        class="bg-[#ffffff] border border-[#141414] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
         <span id="active-filter-summary" class="text-[#141414]"></span>
-        <button
-          type="button"
-          onclick="resetAllFilters()"
-          class="px-2 py-0.5 border border-[#141414] select-box-hover text-[#141414]"
-        >
+        <button type="button" onclick="resetAllFilters()"
+          class="px-2 py-0.5 border border-[#141414] select-box-hover text-[#141414]">
           Clear all [×]
         </button>
       </div>
@@ -1071,7 +1062,8 @@
 
     <!-- Initial Cloud Sync Loading State -->
     <div id="feed-loading-state" class="px-[14px] sm:px-[18px] py-16">
-      <div class="max-w-[320px] mx-auto bg-[#ffffff] border border-[#d6d6d4] p-5 text-center font-mono text-[11px] text-[#666664]">
+      <div
+        class="max-w-[320px] mx-auto bg-[#ffffff] border border-[#d6d6d4] p-5 text-center font-mono text-[11px] text-[#666664]">
         Loading archive...
       </div>
     </div>
@@ -1084,50 +1076,32 @@
       <div class="max-w-[440px] mx-auto bg-[#ffffff] border border-[#141414] p-6 text-center space-y-3">
         <p class="font-thai text-[14px] text-[#141414]">ยังไม่มีโพสต์ที่ตรงกับเงื่อนไขนี้</p>
         <p class="font-mono text-[11px] text-[#666664]">No matching entries found in this view.</p>
-        <button
-          type="button"
-          onclick="resetAllFilters()"
-          class="font-mono text-[11px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414]"
-        >
+        <button type="button" onclick="resetAllFilters()"
+          class="font-mono text-[11px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414]">
           Show all entries
         </button>
       </div>
     </div>
 
     <!-- Month-by-Month Pagination Footer Bar -->
-    <nav
-      id="month-pagination-bar"
-      aria-label="Month pagination"
-      class="hidden px-[14px] sm:px-[18px] mt-10"
-    >
-      <div class="bg-[#ffffff] border border-[#141414] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-        <button
-          type="button"
-          id="month-prev-btn"
-          onclick="stepFeedMonth(1)"
-          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none"
-        >
+    <nav id="month-pagination-bar" aria-label="Month pagination" class="hidden px-[14px] sm:px-[18px] mt-10">
+      <div
+        class="bg-[#ffffff] border border-[#141414] px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+        <button type="button" id="month-prev-btn" onclick="stepFeedMonth(1)"
+          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none">
           ← Older Month
         </button>
 
         <div class="flex flex-wrap items-center justify-center gap-2 text-center">
           <span id="month-current-label" class="font-medium text-[#141414] uppercase"></span>
-          <button
-            type="button"
-            id="month-toggle-all-btn"
-            onclick="toggleShowAllMonths()"
-            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[10px] text-[#666664] hover:text-[#141414] select-box-hover"
-          >
+          <button type="button" id="month-toggle-all-btn" onclick="toggleShowAllMonths()"
+            class="px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[10px] text-[#666664] hover:text-[#141414] select-box-hover">
             View all archive
           </button>
         </div>
 
-        <button
-          type="button"
-          id="month-next-btn"
-          onclick="stepFeedMonth(-1)"
-          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none"
-        >
+        <button type="button" id="month-next-btn" onclick="stepFeedMonth(-1)"
+          class="px-2.5 py-1 border border-[#d6d6d4] hover:border-[#141414] select-box-hover text-[#141414] disabled:opacity-35 disabled:pointer-events-none">
           Newer Month →
         </button>
       </div>
@@ -1148,42 +1122,28 @@
 
       <!-- Columns 2–3: Clean Editable Bio Area -->
       <div class="lg:col-span-2 space-y-4 max-w-[640px]">
-        <div
-          id="about-bio-display"
-          class="font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] whitespace-pre-line"
-        ></div>
+        <div id="about-bio-display"
+          class="font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] whitespace-pre-line"></div>
 
         <!-- Admin-only inline edit trigger -->
         <div id="about-admin-actions" class="hidden pt-1">
-          <button
-            type="button"
-            onclick="toggleAboutBioEditor()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover transition-colors"
-          >
+          <button type="button" onclick="toggleAboutBioEditor()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] text-[#666664] hover:text-[#141414] select-box-hover transition-colors">
             edit
           </button>
         </div>
 
         <!-- Admin-only inline bio editor -->
         <div id="about-bio-editor" class="hidden space-y-3">
-          <textarea
-            id="about-bio-textarea"
-            rows="6"
-            class="w-full bg-[#ffffff] border border-[#141414] p-3 font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] focus:outline-none"
-          ></textarea>
+          <textarea id="about-bio-textarea" rows="6"
+            class="w-full bg-[#ffffff] border border-[#141414] p-3 font-thai text-[14.5px] sm:text-[15px] leading-[1.75] text-[#141414] focus:outline-none"></textarea>
           <div class="flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onclick="toggleAboutBioEditor(false)"
-              class="font-mono text-[11px] px-3 py-1 border border-[#d6d6d4] hover:border-[#141414]"
-            >
+            <button type="button" onclick="toggleAboutBioEditor(false)"
+              class="font-mono text-[11px] px-3 py-1 border border-[#d6d6d4] hover:border-[#141414]">
               Cancel
             </button>
-            <button
-              type="button"
-              onclick="saveAboutBio()"
-              class="font-mono text-[11px] font-medium px-3.5 py-1 border border-[#141414] select-box-fill text-[#141414]"
-            >
+            <button type="button" onclick="saveAboutBio()"
+              class="font-mono text-[11px] font-medium px-3.5 py-1 border border-[#141414] select-box-fill text-[#141414]">
               Save →
             </button>
           </div>
@@ -1195,52 +1155,32 @@
   <!-- ===================================================================== -->
   <!-- ADMIN LOGIN MODAL (FIREBASE EMAIL / PASSWORD AUTH)                    -->
   <!-- ===================================================================== -->
-  <div
-    id="login-modal"
-    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
+  <div id="login-modal"
+    class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-4" role="dialog"
+    aria-modal="true">
     <div class="w-full max-w-[380px] bg-[#ffffff] border border-[#141414] overflow-hidden">
       <div class="h-[40px] px-4 border-b border-[#141414] flex items-center justify-between font-mono text-[11px]">
         <span class="font-medium">LOGIN</span>
-        <button
-          type="button"
-          onclick="closeLoginModal()"
-          class="px-2 py-0.5 border border-[#141414] select-box-hover"
-        >
+        <button type="button" onclick="closeLoginModal()" class="px-2 py-0.5 border border-[#141414] select-box-hover">
           [×]
         </button>
       </div>
       <form onsubmit="handleLoginSubmit(event)" class="p-5 space-y-3.5">
         <div>
           <label for="login-username" class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Email</label>
-          <input
-            id="login-username"
-            type="email"
-            autocomplete="username"
-            required
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]"
-          />
+          <input id="login-username" type="email" autocomplete="username" required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
         </div>
         <div>
           <label for="login-password" class="block font-mono text-[10px] uppercase text-[#666664] mb-1">Password</label>
-          <input
-            id="login-password"
-            type="password"
-            autocomplete="current-password"
-            required
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]"
-          />
+          <input id="login-password" type="password" autocomplete="current-password" required
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-1.5 font-mono text-[12.5px] focus:outline-none focus:bg-[#ffffff]" />
         </div>
         <p id="login-error-msg" class="hidden font-thai text-[12px] text-red-600">
           อีเมลหรือรหัสผ่านไม่ถูกต้อง
         </p>
-        <button
-          id="login-submit-btn"
-          type="submit"
-          class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-90"
-        >
+        <button id="login-submit-btn" type="submit"
+          class="w-full py-2 font-mono text-[11.5px] font-medium select-box-fill border border-[#141414] text-[#141414] hover:opacity-90">
           Login →
         </button>
       </form>
@@ -1250,83 +1190,60 @@
   <!-- ===================================================================== -->
   <!-- NEWS-STYLE EDITORIAL POST READER MODAL                                -->
   <!-- ===================================================================== -->
-  <div
-    id="reader-modal"
+  <div id="reader-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-  >
+    role="dialog" aria-modal="true">
     <div class="w-full max-w-[740px] max-h-[90vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
-      <div class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] shrink-0">
+      <div
+        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between gap-2 bg-[#ffffff] shrink-0">
         <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
-          <span id="reader-badge" class="px-1.5 py-0.5 select-box-fill text-[#141414] font-medium uppercase shrink-0">NOTE</span>
+          <span id="reader-badge"
+            class="px-1.5 py-0.5 select-box-fill text-[#141414] font-medium uppercase shrink-0">NOTE</span>
           <span id="reader-date" class="text-[#666664] truncate"></span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="stepReaderPost(-1)"
+          <button type="button" onclick="stepReaderPost(-1)"
             class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-            title="Previous post (←)"
-          >
+            title="Previous post (←)">
             ←
           </button>
-          <button
-            type="button"
-            onclick="stepReaderPost(1)"
+          <button type="button" onclick="stepReaderPost(1)"
             class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-            title="Next post (→)"
-          >
+            title="Next post (→)">
             →
           </button>
-          <button
-            type="button"
-            onclick="closeReaderModal()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover ml-1"
-          >
+          <button type="button" onclick="closeReaderModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover ml-1">
             close [×]
           </button>
         </div>
       </div>
 
       <div class="p-4 sm:p-8 overflow-y-auto space-y-5">
-        <h2
-          id="reader-headline"
-          class="hidden font-thai text-[20px] sm:text-[25px] font-bold leading-[1.35] tracking-[-0.015em] text-[#141414]"
-        ></h2>
+        <h2 id="reader-headline"
+          class="hidden font-thai text-[20px] sm:text-[25px] font-bold leading-[1.35] tracking-[-0.015em] text-[#141414]">
+        </h2>
 
-        <div
-          id="reader-body"
-          class="font-thai text-[15px] sm:text-[15.5px] leading-[1.85] text-[#141414] whitespace-pre-line"
-        ></div>
+        <div id="reader-body"
+          class="font-thai text-[15px] sm:text-[15.5px] leading-[1.85] text-[#141414] whitespace-pre-line"></div>
 
         <!-- Attached Photos Gallery -->
         <div id="reader-photos-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
 
-        <!-- Footer Tags & Admin Edit / Ratio / Delete -->
-        <div class="pt-4 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-3">
+        <!-- Footer Tags & Admin Edit / Ratio / Delete (Admin Only) -->
+        <div id="reader-footer-bar"
+          class="hidden pt-4 border-t border-[#d6d6d4] flex flex-wrap items-center justify-between gap-3">
           <div id="reader-tags" class="flex flex-wrap gap-1.5"></div>
           <div id="reader-admin-actions" class="hidden flex flex-wrap items-center gap-2 ml-auto">
-            <select
-              id="reader-aspect-select"
-              onchange="handleReaderAspectChange(this.value)"
+            <select id="reader-aspect-select" onchange="handleReaderAspectChange(this.value)"
               class="font-mono text-[11px] px-2 py-1 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] text-[#141414] focus:outline-none cursor-pointer"
-              title="Card Aspect Ratio"
-            ></select>
-            <button
-              type="button"
-              id="reader-edit-btn"
-              onclick="handleReaderEditClick()"
-              class="font-mono text-[11px] px-2.5 py-1 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]"
-            >
+              title="Card Aspect Ratio"></select>
+            <button type="button" id="reader-edit-btn" onclick="handleReaderEditClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#141414] bg-[#eeeeed] select-box-hover text-[#141414]">
               Edit post
             </button>
-            <button
-              type="button"
-              id="reader-delete-btn"
-              onclick="handleReaderDeleteClick()"
-              class="font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600"
-            >
+            <button type="button" id="reader-delete-btn" onclick="handleReaderDeleteClick()"
+              class="font-mono text-[11px] px-2.5 py-1 border border-[#d6d6d4] text-[#666664] hover:border-red-600 hover:text-red-600">
               Delete post
             </button>
           </div>
@@ -1338,32 +1255,22 @@
   <!-- ===================================================================== -->
   <!-- PHOTO ZOOM LIGHTBOX MODAL                                             -->
   <!-- ===================================================================== -->
-  <div
-    id="photo-zoom-modal"
-    onclick="closePhotoZoom()"
+  <div id="photo-zoom-modal" onclick="closePhotoZoom()"
     class="fixed inset-0 z-[60] bg-[#141414]/80 backdrop-blur-[2px] hidden items-center justify-center p-4 cursor-zoom-out"
-    role="dialog"
-    aria-modal="true"
-  >
-    <img
-      id="photo-zoom-img"
-      src=""
-      alt="Zoomed attachment"
-      class="max-w-full max-h-[90vh] object-contain border border-[#ffffff] shadow-lg"
-    />
+    role="dialog" aria-modal="true">
+    <img id="photo-zoom-img" src="" alt="Zoomed attachment"
+      class="max-w-full max-h-[90vh] object-contain border border-[#ffffff] shadow-lg" />
   </div>
 
   <!-- ===================================================================== -->
   <!-- ARTWORK LIGHTBOX & ADMIN-ONLY SWAP / SOLID COLOR CUSTOMIZER MODAL     -->
   <!-- ===================================================================== -->
-  <div
-    id="artwork-modal"
+  <div id="artwork-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-  >
+    role="dialog" aria-modal="true">
     <div class="w-full max-w-[780px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
-      <div class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between bg-[#ffffff] shrink-0 gap-2">
+      <div
+        class="min-h-[42px] px-3 sm:px-4 py-1.5 border-b border-[#141414] flex flex-wrap items-center justify-between bg-[#ffffff] shrink-0 gap-2">
         <div class="flex items-center gap-2 font-mono text-[11px] min-w-0">
           <span class="px-1.5 py-0.5 select-box-fill border border-[#141414] text-[#141414] font-medium shrink-0">
             ART // <span id="art-index">01</span>
@@ -1374,58 +1281,34 @@
         <div class="flex flex-wrap items-center gap-1.5 shrink-0 ml-auto">
           <!-- Admin-only Artwork Management Buttons -->
           <div id="art-modal-admin-controls" class="hidden flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              id="art-modal-span-btn"
-              onclick="toggleActiveModalArtworkSpan()"
+            <button type="button" id="art-modal-span-btn" onclick="toggleActiveModalArtworkSpan()"
               class="font-mono text-[10.5px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover"
-              title="Toggle 1-column vs 2-column width span"
-            >
+              title="Toggle 1-column vs 2-column width span">
               span: 1-col
             </button>
-            <select
-              id="art-modal-aspect-select"
-              onchange="setActiveModalArtworkAspect(this.value)"
+            <select id="art-modal-aspect-select" onchange="setActiveModalArtworkAspect(this.value)"
               class="font-mono text-[10.5px] px-1.5 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] text-[#141414] focus:outline-none cursor-pointer"
-              title="Select card aspect ratio"
-            ></select>
-            <button
-              type="button"
-              id="art-modal-swap-btn"
-              onclick="swapActiveModalArtwork()"
+              title="Select card aspect ratio"></select>
+            <button type="button" id="art-modal-swap-btn" onclick="swapActiveModalArtwork()"
               class="font-mono text-[11px] px-2 py-0.5 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
-              title="Replace this artwork slot & reorganize seeds (Admin only)"
-            >
+              title="Replace this artwork slot & reorganize seeds (Admin only)">
               ↻ swap
             </button>
-            <button
-              type="button"
-              onclick="toggleArtworkCatalogDrawer()"
-              id="art-catalog-toggle-btn"
-              class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover"
-            >
+            <button type="button" onclick="toggleArtworkCatalogDrawer()" id="art-catalog-toggle-btn"
+              class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] bg-[#eeeeed] select-box-hover">
               catalog (35)
             </button>
           </div>
-          <button
-            type="button"
-            onclick="stepArtworkModal(-1)"
-            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-          >
+          <button type="button" onclick="stepArtworkModal(-1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
             ←
           </button>
-          <button
-            type="button"
-            onclick="stepArtworkModal(1)"
-            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover"
-          >
+          <button type="button" onclick="stepArtworkModal(1)"
+            class="font-mono text-[11px] px-2 py-0.5 border border-[#d6d6d4] hover:border-[#141414] select-box-hover">
             →
           </button>
-          <button
-            type="button"
-            onclick="closeArtworkModal()"
-            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover"
-          >
+          <button type="button" onclick="closeArtworkModal()"
+            class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
             close [×]
           </button>
         </div>
@@ -1433,18 +1316,15 @@
 
       <div class="overflow-y-auto">
         <!-- Stage: Supports Live Canvas (Procedural & Solid Field) and External Open-Source Artwork -->
-        <div id="art-canvas-wrap" class="relative w-full aspect-[16/10] bg-[#e5e5e5] border-b border-[#141414] overflow-hidden flex items-center justify-center">
+        <div id="art-canvas-wrap"
+          class="relative w-full aspect-[16/10] bg-[#e5e5e5] border-b border-[#141414] overflow-hidden flex items-center justify-center">
           <canvas id="art-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-          <img
-            id="art-external-img"
-            src=""
-            alt=""
-            class="hidden w-full h-full object-contain p-3 sm:p-5 select-none"
-          />
+          <img id="art-external-img" src="" alt="" class="hidden w-full h-full object-contain p-3 sm:p-5 select-none" />
         </div>
 
         <!-- Metadata & Reorganized Seed Counter -->
-        <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d6d6d4]">
+        <div
+          class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#d6d6d4]">
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <span id="art-heading" class="text-[14px] font-bold text-[#141414]"></span>
@@ -1466,21 +1346,19 @@
             <span class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
               ADMIN SOLID FIELD EDITOR // Muted Pastel &amp; Soft Charcoal Palette
             </span>
-            <span id="art-solid-current-hex" class="font-mono text-[11px] px-2 py-0.5 bg-[#ffffff] border border-[#141414]">
+            <span id="art-solid-current-hex"
+              class="font-mono text-[11px] px-2 py-0.5 bg-[#ffffff] border border-[#141414]">
               #E4E0D8
             </span>
           </div>
-          <div id="art-solid-swatches" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5"></div>
+          <div id="art-solid-swatches" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5">
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[10.5px]">
             <div class="flex items-center gap-2">
               <label for="art-solid-custom-picker" class="text-[#666664]">Custom Pastel / Charcoal:</label>
-              <input
-                id="art-solid-custom-picker"
-                type="color"
-                value="#e4e0d8"
+              <input id="art-solid-custom-picker" type="color" value="#e4e0d8"
                 onchange="applySlotSolidColor(null, this.value, 'Custom Muted Tone')"
-                class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer"
-              />
+                class="w-7 h-6 p-0 border border-[#141414] bg-transparent cursor-pointer" />
             </div>
             <span class="text-[#666664]">Synced directly to Firestore</span>
           </div>
@@ -1497,36 +1375,18 @@
               <span id="custom-art-upload-status" class="font-mono text-[10px] text-[#666664]"></span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input
-                id="custom-art-title"
-                type="text"
-                placeholder="Poster / Artwork title..."
-                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-thai text-[12px] text-[#141414] focus:outline-none"
-              />
-              <input
-                id="custom-art-tag"
-                type="text"
-                placeholder="Tag / Medium (e.g. Print / Poster)"
-                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none"
-              />
+              <input id="custom-art-title" type="text" placeholder="Poster / Artwork title..."
+                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-thai text-[12px] text-[#141414] focus:outline-none" />
+              <input id="custom-art-tag" type="text" placeholder="Tag / Medium (e.g. Print / Poster)"
+                class="bg-[#eeeeed] border border-[#d6d6d4] focus:border-[#141414] px-2.5 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <input
-                id="custom-art-file"
-                type="file"
-                accept="image/*"
-                class="flex-1 min-w-[160px] font-mono text-[10.5px] text-[#141414]"
-              />
-              <select
-                id="custom-art-aspect"
-                class="bg-[#eeeeed] border border-[#d6d6d4] px-2 py-1 font-mono text-[10px] text-[#141414]"
-              ></select>
-              <button
-                type="button"
-                id="custom-art-upload-btn"
-                onclick="handleUploadCustomArtwork()"
-                class="font-mono text-[10.5px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85"
-              >
+              <input id="custom-art-file" type="file" accept="image/*"
+                class="flex-1 min-w-[160px] font-mono text-[10.5px] text-[#141414]" />
+              <select id="custom-art-aspect"
+                class="bg-[#eeeeed] border border-[#d6d6d4] px-2 py-1 font-mono text-[10px] text-[#141414]"></select>
+              <button type="button" id="custom-art-upload-btn" onclick="handleUploadCustomArtwork()"
+                class="font-mono text-[10.5px] px-3 py-1 border border-[#141414] select-box-fill text-[#141414] font-medium hover:opacity-85">
                 + Upload & Assign
               </button>
             </div>
@@ -1536,15 +1396,13 @@
             <div class="font-mono text-[10.5px] uppercase tracking-wider text-[#141414]">
               ADMIN CATALOG // Select Replacement Artwork (Reorganizes Feed Seeds & Counts Usage)
             </div>
-            <button
-              type="button"
-              onclick="resetArtworkOverrides()"
-              class="font-mono text-[10px] px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover"
-            >
+            <button type="button" onclick="resetArtworkOverrides()"
+              class="font-mono text-[10px] px-2 py-0.5 border border-[#141414] bg-[#ffffff] select-box-hover">
               Reset all swaps
             </button>
           </div>
-          <div id="art-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+          <div id="art-catalog-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </div>
@@ -1553,23 +1411,17 @@
   <!-- ===================================================================== -->
   <!-- DIRECT WEB POST COMPOSER / EDITOR MODAL ('+ post' — ADMIN ONLY)       -->
   <!-- ===================================================================== -->
-  <div
-    id="composer-modal"
+  <div id="composer-modal"
     class="fixed inset-0 z-50 bg-[#141414]/45 backdrop-blur-[2px] hidden items-center justify-center p-2.5 sm:p-6"
-    role="dialog"
-    aria-modal="true"
-  >
+    role="dialog" aria-modal="true">
     <div class="w-full max-w-[620px] max-h-[92vh] bg-[#ffffff] border border-[#141414] flex flex-col overflow-hidden">
       <div class="h-[42px] px-4 border-b border-[#141414] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2 font-mono text-[11px]">
           <span class="w-2 h-2 select-indicator-dot inline-block"></span>
           <span id="composer-modal-title" class="font-medium">NEW ENTRY // ADMIN COMPOSER</span>
         </div>
-        <button
-          type="button"
-          onclick="closeComposerModal()"
-          class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover"
-        >
+        <button type="button" onclick="closeComposerModal()"
+          class="font-mono text-[11px] px-2.5 py-0.5 border border-[#141414] select-box-hover">
           close [×]
         </button>
       </div>
@@ -1579,20 +1431,12 @@
         <div>
           <div class="font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1.5">Entry Format</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button
-              type="button"
-              id="format-btn-note"
-              onclick="setComposerFormat('note')"
-              class="font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left"
-            >
+            <button type="button" id="format-btn-note" onclick="setComposerFormat('note')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#141414] select-box-fill text-[#141414] font-medium text-left">
               Short Note (ข้อความสั้น)
             </button>
-            <button
-              type="button"
-              id="format-btn-diary"
-              onclick="setComposerFormat('diary')"
-              class="font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]"
-            >
+            <button type="button" id="format-btn-diary" onclick="setComposerFormat('diary')"
+              class="font-thai text-[12.5px] py-2 px-3 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] text-left hover:border-[#141414]">
               Long Diary (ไดอารี่ยาว + รูปภาพ)
             </button>
           </div>
@@ -1601,13 +1445,12 @@
         <!-- Status, Editable Timestamp, Grid Span & Aspect Ratio Controls (Admin) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label for="composer-status" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+            <label for="composer-status"
+              class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
               Status
             </label>
-            <select
-              id="composer-status"
-              class="w-full bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-mono text-[12px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-            >
+            <select id="composer-status"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-mono text-[12px] text-[#141414] focus:outline-none focus:bg-[#ffffff]">
               <option value="published">Published (Live)</option>
               <option value="draft">Draft (Admin only)</option>
               <option value="scheduled">Scheduled (Future)</option>
@@ -1619,19 +1462,13 @@
               <label for="composer-timestamp" class="font-mono text-[10px] uppercase tracking-wider text-[#666664]">
                 Post Timestamp
               </label>
-              <button
-                type="button"
-                onclick="setComposerTimestampNow()"
-                class="font-mono text-[9.5px] text-[#666664] hover:text-[#141414] underline"
-              >
+              <button type="button" onclick="setComposerTimestampNow()"
+                class="font-mono text-[9.5px] text-[#666664] hover:text-[#141414] underline">
                 Now
               </button>
             </div>
-            <input
-              id="composer-timestamp"
-              type="datetime-local"
-              class="w-full bg-[#eeeeed] border border-[#141414] px-2 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-            />
+            <input id="composer-timestamp" type="datetime-local"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-2 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
           </div>
 
           <div>
@@ -1639,47 +1476,35 @@
               Card Width Span
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                id="composer-span-1"
-                onclick="setComposerColSpan(1)"
-                class="font-mono text-[11px] py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium"
-              >
+              <button type="button" id="composer-span-1" onclick="setComposerColSpan(1)"
+                class="font-mono text-[11px] py-1.5 border border-[#141414] select-box-fill text-[#141414] font-medium">
                 1-col
               </button>
-              <button
-                type="button"
-                id="composer-span-2"
-                onclick="setComposerColSpan(2)"
-                class="font-mono text-[11px] py-1.5 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] hover:border-[#141414]"
-              >
+              <button type="button" id="composer-span-2" onclick="setComposerColSpan(2)"
+                class="font-mono text-[11px] py-1.5 border border-[#d6d6d4] bg-[#eeeeed] text-[#141414] hover:border-[#141414]">
                 2-col
               </button>
             </div>
           </div>
 
           <div>
-            <label for="composer-aspect" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+            <label for="composer-aspect"
+              class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
               Card Aspect Ratio
             </label>
-            <select
-              id="composer-aspect"
-              class="w-full bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-            ></select>
+            <select id="composer-aspect"
+              class="w-full bg-[#eeeeed] border border-[#141414] px-2.5 py-1.5 font-mono text-[11.5px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"></select>
           </div>
         </div>
 
         <!-- Optional / Diary Headline -->
         <div id="composer-headline-wrap" class="hidden">
-          <label for="composer-headline" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
+          <label for="composer-headline"
+            class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             News Headline (พาดหัวเรื่อง)
           </label>
-          <input
-            id="composer-headline"
-            type="text"
-            placeholder="เช่น บันทึกวันผ่าตัดเล็ก หรือ สองชั่วโมงบนทางด่วน..."
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[14px] font-semibold text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-          />
+          <input id="composer-headline" type="text" placeholder="เช่น บันทึกวันผ่าตัดเล็ก หรือ สองชั่วโมงบนทางด่วน..."
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[14px] font-semibold text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
         </div>
 
         <!-- Main Body -->
@@ -1687,12 +1512,9 @@
           <label for="composer-body" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             Content (เนื้อหา — เว้นว่างได้หากอัปโหลดเฉพาะรูปภาพ)
           </label>
-          <textarea
-            id="composer-body"
-            rows="5"
+          <textarea id="composer-body" rows="5"
             placeholder="เขียนความคิดช่วงนี้ หรือเว้นว่างไว้เพื่อโพสต์รูปภาพอย่างเดียว..."
-            class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-          ></textarea>
+            class="w-full bg-[#eeeeed] border border-[#141414] p-3 font-thai text-[14.5px] leading-[1.7] text-[#141414] focus:outline-none focus:bg-[#ffffff]"></textarea>
         </div>
 
         <!-- News-style Tags -->
@@ -1700,12 +1522,8 @@
           <label for="composer-tags" class="block font-mono text-[10px] uppercase tracking-wider text-[#666664] mb-1">
             Tags (คั่นด้วยเครื่องหมายจุลภาค , เช่น รถติด, ผ่าตัดเล็ก)
           </label>
-          <input
-            id="composer-tags"
-            type="text"
-            placeholder="รถติด, กาแฟเช้า, ความคิดกลางคืน"
-            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]"
-          />
+          <input id="composer-tags" type="text" placeholder="รถติด, กาแฟเช้า, ความคิดกลางคืน"
+            class="w-full bg-[#eeeeed] border border-[#141414] px-3 py-2 font-thai text-[13px] text-[#141414] focus:outline-none focus:bg-[#ffffff]" />
           <div id="composer-tag-suggestions" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
 
@@ -1718,39 +1536,24 @@
             <span id="composer-status-msg" class="font-mono text-[10.5px] text-[#666664]"></span>
           </div>
 
-          <label
-            id="composer-dropzone"
-            for="composer-image-input"
-            class="block border border-dashed border-[#141414] bg-[#eeeeed] hover:bg-[#ffffff] transition-colors p-4 text-center cursor-pointer"
-          >
+          <label id="composer-dropzone" for="composer-image-input"
+            class="block border border-dashed border-[#141414] bg-[#eeeeed] hover:bg-[#ffffff] transition-colors p-4 text-center cursor-pointer">
             <span class="font-thai text-[12.5px] text-[#141414]">
               คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่ (รองรับหลายรูป)
             </span>
-            <input
-              id="composer-image-input"
-              type="file"
-              accept="image/*"
-              multiple
-              class="hidden"
-            />
+            <input id="composer-image-input" type="file" accept="image/*" multiple class="hidden" />
           </label>
 
           <div id="composer-preview-grid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2.5"></div>
         </div>
 
         <div class="pt-2 border-t border-[#d6d6d4] flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onclick="closeComposerModal()"
-            class="font-mono text-[11px] px-3 py-1.5 border border-[#d6d6d4] hover:border-[#141414]"
-          >
+          <button type="button" onclick="closeComposerModal()"
+            class="font-mono text-[11px] px-3 py-1.5 border border-[#d6d6d4] hover:border-[#141414]">
             Cancel
           </button>
-          <button
-            type="submit"
-            id="composer-submit-btn"
-            class="font-mono text-[11px] font-medium px-4 py-1.5 border border-[#141414] select-box-fill text-[#141414] hover:opacity-90"
-          >
+          <button type="submit" id="composer-submit-btn"
+            class="font-mono text-[11px] font-medium px-4 py-1.5 border border-[#141414] select-box-fill text-[#141414] hover:opacity-90">
             Publish entry →
           </button>
         </div>
@@ -1759,10 +1562,9 @@
   </div>
 
   <!-- Minimalist Floating Toast Notification -->
-  <div
-    id="toast"
-    class="fixed bottom-5 right-5 z-[70] bg-[#141414] text-[#ffffff] border border-[#666664] px-3.5 py-2 font-mono text-[11px] opacity-0 pointer-events-none transition-opacity duration-200"
-  ></div>
+  <div id="toast"
+    class="fixed bottom-5 right-5 z-[70] bg-[#141414] text-[#ffffff] border border-[#666664] px-3.5 py-2 font-mono text-[11px] opacity-0 pointer-events-none transition-opacity duration-200">
+  </div>
 
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT: FIREBASE CLOUD ENGINE + INFINITE SEEDED ARTWORK ENGINE    -->
@@ -1822,22 +1624,22 @@
       if (['auto', 'light', 'dark'].includes(savedTheme)) themeMode = savedTheme;
       const savedTz = localStorage.getItem(CLOCK_TZ_KEY);
       if (['bkk', 'local'].includes(savedTz)) clockTzMode = savedTz;
-    } catch (_) {}
+    } catch (_) { }
 
     const ARTWORK_ASPECT_OPTIONS = [
-      { value: '1 / 1',    label: '1:1 Square' },
+      { value: '1 / 1', label: '1:1 Square' },
       { value: '1 / 1.05', label: '1:1.05 Dial' },
-      { value: '4 / 5',    label: '4:5 Portrait' },
-      { value: '3 / 4',    label: '3:4 Editorial' },
-      { value: '2 / 3',    label: '2:3 Poster' },
-      { value: '9 / 16',   label: '9:16 Tall' },
-      { value: '5 / 4',    label: '5:4 Classic' },
-      { value: '4 / 3',    label: '4:3 Print' },
-      { value: '3 / 2',    label: '3:2 Photo' },
-      { value: '16 / 10',  label: '16:10 Wide' },
-      { value: '16 / 9',   label: '16:9 Cinema' },
-      { value: '21 / 9',   label: '21:9 Ultra' },
-      { value: '2 / 1',    label: '2:1 Banner' }
+      { value: '4 / 5', label: '4:5 Portrait' },
+      { value: '3 / 4', label: '3:4 Editorial' },
+      { value: '2 / 3', label: '2:3 Poster' },
+      { value: '9 / 16', label: '9:16 Tall' },
+      { value: '5 / 4', label: '5:4 Classic' },
+      { value: '4 / 3', label: '4:3 Print' },
+      { value: '3 / 2', label: '3:2 Photo' },
+      { value: '16 / 10', label: '16:10 Wide' },
+      { value: '16 / 9', label: '16:9 Cinema' },
+      { value: '21 / 9', label: '21:9 Ultra' },
+      { value: '2 / 1', label: '2:1 Banner' }
     ];
 
     function getSyncedClockDate() {
@@ -1890,10 +1692,10 @@
         ambientTint: isDark
           ? (period === 'AFTERNOON' ? 'rgba(18, 15, 12, 0.24)' : 'rgba(10, 14, 22, 0.28)')
           : (period === 'AFTERNOON'
-              ? 'rgba(255, 224, 178, 0.08)'
-              : period === 'MORNING'
-                ? 'rgba(220, 238, 255, 0.06)'
-                : 'rgba(18, 24, 42, 0.09)')
+            ? 'rgba(255, 224, 178, 0.08)'
+            : period === 'MORNING'
+              ? 'rgba(220, 238, 255, 0.06)'
+              : 'rgba(18, 24, 42, 0.09)')
       };
     }
 
@@ -1915,7 +1717,7 @@
     function setThemeMode(mode) {
       if (!['light', 'dark', 'auto'].includes(mode)) return;
       themeMode = mode;
-      try { localStorage.setItem(THEME_MODE_KEY, mode); } catch (_) {}
+      try { localStorage.setItem(THEME_MODE_KEY, mode); } catch (_) { }
       applyThemeAndAmbient();
       showToast(`Theme → ${mode.toUpperCase()}`);
     }
@@ -1928,7 +1730,7 @@
 
     function toggleClockTimezone() {
       clockTzMode = clockTzMode === 'bkk' ? 'local' : 'bkk';
-      try { localStorage.setItem(CLOCK_TZ_KEY, clockTzMode); } catch (_) {}
+      try { localStorage.setItem(CLOCK_TZ_KEY, clockTzMode); } catch (_) { }
       updateLiveHeadbarClock();
       applyThemeAndAmbient();
       showToast(`Clock synced → ${clockTzMode === 'bkk' ? 'Bangkok (UTC+7)' : 'Local Time'}`);
@@ -2132,9 +1934,8 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10.5px] border transition-colors ${
-          isCurrent ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
-        }`;
+        btn.className = `inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[10.5px] border transition-colors ${isCurrent ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+          }`;
         btn.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${preset.alpha})`;
         btn.innerHTML = `
           <span class="w-2.5 h-2.5 inline-block border border-[#141414]/40" style="background-color: rgba(${r}, ${g}, ${b}, ${Math.min(0.6, preset.alpha + 0.2)})"></span>
@@ -2755,13 +2556,14 @@
         }
         if (paginatedMonthKey) return paginatedMonthKey;
       }
-      if (selectedYear !== null && selectedMonth !== null && !currentTagFilter && !currentSearchQuery.trim()) {
+      const activeTag = isAdmin ? currentTagFilter : null;
+      if (selectedYear !== null && selectedMonth !== null && !activeTag && !currentSearchQuery.trim()) {
         return `${selectedYear}-${String(selectedMonth + 1).padStart(2, '0')}`;
       }
       const parts = [];
       if (selectedYear !== null) parts.push(`y:${selectedYear}`);
       if (selectedMonth !== null) parts.push(`m:${selectedMonth + 1}`);
-      if (currentTagFilter) parts.push(`t:${currentTagFilter}`);
+      if (activeTag) parts.push(`t:${activeTag}`);
       if (currentSearchQuery.trim()) parts.push(`q:${currentSearchQuery.trim().toLowerCase()}`);
       return parts.length > 0 ? parts.join('|') : 'all';
     }
@@ -3296,7 +3098,7 @@
             for (let i = 0; i <= pts; i++) {
               const a = (i / pts) * Math.PI * 2;
               const warp = Math.sin(a * 3 + k * 0.4 + r1 * 4) * 0.16
-                         + Math.cos(a * 2 - t * 0.7 + seed) * 0.08 * hoverAmt;
+                + Math.cos(a * 2 - t * 0.7 + seed) * 0.08 * hoverAmt;
               const px = cx + Math.cos(a) * baseR * (1 + warp);
               const py = cy + Math.sin(a) * baseR * (0.85 - warp * 0.6);
               if (i === 0) ctx.moveTo(px, py);
@@ -3575,8 +3377,8 @@
           for (let i = 0; i <= pts; i++) {
             const a = (i / pts) * Math.PI * 2;
             const lobe = Math.cos(a * harmonicA + r1 * 3) * 0.24
-                       + Math.sin(a * harmonicB + t * 1.9 + seed) * (0.09 + 0.06 * hoverAmt)
-                       + Math.cos(a * 4 - t * 1.4) * 0.05;
+              + Math.sin(a * harmonicB + t * 1.9 + seed) * (0.09 + 0.06 * hoverAmt)
+              + Math.cos(a * 4 - t * 1.4) * 0.05;
             const px = cx + Math.cos(a) * rx * (1 + lobe);
             const py = cy + Math.sin(a) * ry * (1 - lobe * 0.55);
             if (i === 0) ctx.moveTo(px, py);
@@ -3629,10 +3431,10 @@
 
           const lobes = [
             { x: -0.52 * unit, y: -0.44 * unit, r: 0.42 * unit },
-            { x: 0.46 * unit,  y: -0.48 * unit, r: 0.34 * unit },
-            { x: 0.58 * unit,  y: 0.14 * unit,  r: 0.42 * unit },
-            { x: -0.34 * unit, y: 0.46 * unit,  r: 0.44 * unit },
-            { x: 0.04 * unit,  y: -0.05 * unit, r: 0.38 * unit }
+            { x: 0.46 * unit, y: -0.48 * unit, r: 0.34 * unit },
+            { x: 0.58 * unit, y: 0.14 * unit, r: 0.42 * unit },
+            { x: -0.34 * unit, y: 0.46 * unit, r: 0.44 * unit },
+            { x: 0.04 * unit, y: -0.05 * unit, r: 0.38 * unit }
           ];
 
           ctx.save();
@@ -3797,7 +3599,7 @@
               const ny = y / h;
               const d = Math.hypot(nx - mx, ny - my);
               const v = Math.sin(nx * freqX + t * 2 + r1 * 4) * Math.cos(ny * freqY - t * 1.5)
-                      + Math.sin(d * 14 - t * 3) * (0.4 + hoverAmt * 0.45);
+                + Math.sin(d * 14 - t * 3) * (0.4 + hoverAmt * 0.45);
               const norm = Math.max(0, Math.min(0.99, (v + 1.4) / 2.8));
               ctx.fillStyle = norm > 0.6 ? '#ffffff' : 'rgba(255,255,255,0.38)';
               ctx.fillText(glyphs[Math.floor(norm * glyphs.length)], x, y);
@@ -4509,7 +4311,7 @@
       return Boolean(
         selectedYear !== null ||
         selectedMonth !== null ||
-        currentTagFilter ||
+        (isAdmin && currentTagFilter) ||
         currentSearchQuery.trim()
       );
     }
@@ -4555,11 +4357,11 @@
         const d = new Date(post.createdAt);
         if (selectedYear !== null && d.getFullYear() !== selectedYear) return false;
         if (selectedMonth !== null && d.getMonth() !== selectedMonth) return false;
-        if (currentTagFilter && !(post.tags || []).includes(currentTagFilter)) return false;
+        if (isAdmin && currentTagFilter && !(post.tags || []).includes(currentTagFilter)) return false;
         if (q) {
           const inHeadline = (post.headline || '').toLowerCase().includes(q);
           const inBody = (post.body || '').toLowerCase().includes(q);
-          const inTags = (post.tags || []).some((t) => t.toLowerCase().includes(q));
+          const inTags = isAdmin && (post.tags || []).some((t) => t.toLowerCase().includes(q));
           if (!inHeadline && !inBody && !inTags) return false;
         }
         if (!globalMode && !showAllMonthsOverride) {
@@ -4632,7 +4434,7 @@
     function persistFeedDisplayConfig() {
       try {
         localStorage.setItem(FEED_DISPLAY_KEY, JSON.stringify(feedDisplayConfig));
-      } catch (_) {}
+      } catch (_) { }
       saveCloudPreferences({ feedDisplayConfig });
     }
 
@@ -5121,7 +4923,9 @@
 
     function renderTagDirectory() {
       const list = document.getElementById('tag-directory-list');
+      if (!list) return;
       list.innerHTML = '';
+      if (!isAdmin) return;
 
       const tagCounts = new Map();
       getVisiblePosts().forEach((p) => {
@@ -5241,8 +5045,9 @@
 
       const activeBar = document.getElementById('active-filter-bar');
       const drawerClearBtn = document.getElementById('drawer-clear-filters-btn');
+      const activeTag = isAdmin ? currentTagFilter : null;
       const hasAnyFilter = Boolean(
-        selectedYear !== null || selectedMonth !== null || currentTagFilter || currentSearchQuery.trim()
+        selectedYear !== null || selectedMonth !== null || activeTag || currentSearchQuery.trim()
       );
 
       if (hasAnyFilter) {
@@ -5252,7 +5057,7 @@
           const mText = selectedMonth !== null ? MONTH_NAMES_SHORT[selectedMonth] : 'All Months';
           parts.push(`Archive: ${yText} / ${mText}`);
         }
-        if (currentTagFilter) parts.push(`Tag: #${currentTagFilter}`);
+        if (activeTag) parts.push(`Tag: #${activeTag}`);
         if (currentSearchQuery.trim()) parts.push(`Search: "${currentSearchQuery.trim()}"`);
         document.getElementById('active-filter-summary').textContent = `${parts.join('  ·  ')} (${filtered.length})`;
         activeBar.classList.remove('hidden');
@@ -5480,23 +5285,25 @@
         ? `${rawBody.slice(0, 190).trim()}…`
         : rawBody;
       const hasTextContent = Boolean(post.headline || previewBody);
-      const hasTags = Array.isArray(post.tags) && post.tags.length > 0;
+      const hasTags = isAdmin && Array.isArray(post.tags) && post.tags.length > 0;
 
-      const tagsHTML = (post.tags || [])
-        .map(
-          (t) => `<button type="button" data-tag="${escapeHTML(t)}" class="tag-chip ${currentTagFilter === t ? 'active' : ''}">#${escapeHTML(t)}</button>`
-        )
-        .join('');
+      const tagsHTML = hasTags
+        ? (post.tags || [])
+          .map(
+            (t) => `<button type="button" data-tag="${escapeHTML(t)}" class="tag-chip ${currentTagFilter === t ? 'active' : ''}">#${escapeHTML(t)}</button>`
+          )
+          .join('')
+        : '';
 
       const thumbHTML = hasImages
         ? (hasCustomAspect
-            ? `<div class="pt-0.5 flex-1 min-h-[48px] flex flex-col">
+          ? `<div class="pt-0.5 flex-1 min-h-[48px] flex flex-col">
                  <div class="relative flex-1 w-full overflow-hidden border border-[#d6d6d4] bg-[#eeeeed]">
                    <img src="${post.images[0]}" alt="" loading="lazy" class="w-full h-full object-cover block" />
                    ${post.images.length > 1 ? `<span class="absolute bottom-1.5 right-1.5 bg-[#141414] text-[#ffffff] font-mono text-[10px] px-1.5 py-0.5">+${post.images.length - 1}</span>` : ''}
                  </div>
                </div>`
-            : `<div class="pt-0.5">
+          : `<div class="pt-0.5">
                  <div class="relative aspect-[16/10] w-full overflow-hidden border border-[#d6d6d4] bg-[#eeeeed]">
                    <img src="${post.images[0]}" alt="" loading="lazy" class="w-full h-full object-cover block" />
                    ${post.images.length > 1 ? `<span class="absolute bottom-1.5 right-1.5 bg-[#141414] text-[#ffffff] font-mono text-[10px] px-1.5 py-0.5">+${post.images.length - 1}</span>` : ''}
@@ -5723,7 +5530,7 @@
       card.querySelectorAll('[data-tag]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (isReorderMode) return;
+          if (!isAdmin || isReorderMode) return;
           const tag = btn.getAttribute('data-tag');
           currentTagFilter = currentTagFilter === tag ? null : tag;
           refreshFeedAndUI();
@@ -5872,13 +5679,17 @@
       const aboutAdminActions = document.getElementById('about-admin-actions');
       const adminThemeCustomizer = document.getElementById('admin-theme-customizer');
       const adminTagManager = document.getElementById('admin-tag-manager');
+      const tagDirectorySection = document.getElementById('tag-directory-section');
+      const searchInput = document.getElementById('search-input');
       const artModalAdminControls = document.getElementById('art-modal-admin-controls');
       const artUsageBadge = document.getElementById('art-usage-badge');
       const reorderBar = document.getElementById('reorder-mode-bar');
+      const readerFooterBar = document.getElementById('reader-footer-bar');
 
       const feedCarets = document.querySelectorAll('[data-admin-feed-caret]');
 
       if (isAdmin) {
+        unlockPasswordGate(true);
         postBtns.forEach((btn) => btn.classList.remove('hidden'));
         feedCarets.forEach((el) => el.classList.remove('hidden'));
         if (drawerAuthBtn) drawerAuthBtn.textContent = 'logout (admin)';
@@ -5886,23 +5697,31 @@
         if (aboutAdminActions) aboutAdminActions.classList.remove('hidden');
         if (adminThemeCustomizer) adminThemeCustomizer.classList.remove('hidden');
         if (adminTagManager) adminTagManager.classList.remove('hidden');
+        if (tagDirectorySection) tagDirectorySection.classList.remove('hidden');
+        if (searchInput) searchInput.placeholder = 'There is nothing to search... (Press / to search)';
         if (artModalAdminControls) {
           artModalAdminControls.classList.remove('hidden');
           artModalAdminControls.classList.add('flex');
         }
         if (artUsageBadge) artUsageBadge.classList.remove('hidden');
         applySelectBoxTheme(false);
+        renderTagDirectory();
       } else {
         isReorderMode = false;
+        currentTagFilter = null;
         closeFeedModeDropdowns();
         if (reorderBar) reorderBar.classList.add('hidden');
         postBtns.forEach((btn) => btn.classList.add('hidden'));
         feedCarets.forEach((el) => el.classList.add('hidden'));
         if (drawerAuthBtn) drawerAuthBtn.textContent = 'Login';
+        if (readerFooterBar) readerFooterBar.classList.add('hidden');
         if (readerAdminActions) readerAdminActions.classList.add('hidden');
         if (aboutAdminActions) aboutAdminActions.classList.add('hidden');
         if (adminThemeCustomizer) adminThemeCustomizer.classList.add('hidden');
         if (adminTagManager) adminTagManager.classList.add('hidden');
+        if (tagDirectorySection) tagDirectorySection.classList.add('hidden');
+        if (searchInput) searchInput.placeholder = 'There is nothing to search... (Press / to search)';
+        renderTagDirectory();
         if (artModalAdminControls) {
           artModalAdminControls.classList.add('hidden');
           artModalAdminControls.classList.remove('flex');
@@ -5959,13 +5778,12 @@
       badgeEl.textContent = postStatus !== 'published'
         ? `${postStatus.toUpperCase()} · ${isDiary ? 'DIARY' : 'NOTE'}`
         : (isDiary ? 'DIARY' : 'NOTE');
-      badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${
-        postStatus !== 'published'
-          ? 'border border-dashed border-[#141414] select-box-fill text-[#141414]'
-          : isDiary
-            ? 'select-box-fill border border-[#141414]/30 text-[#141414]'
-            : 'bg-[#eeeeed] text-[#141414]'
-      }`;
+      badgeEl.className = `px-1.5 py-0.5 font-medium uppercase shrink-0 ${postStatus !== 'published'
+        ? 'border border-dashed border-[#141414] select-box-fill text-[#141414]'
+        : isDiary
+          ? 'select-box-fill border border-[#141414]/30 text-[#141414]'
+          : 'bg-[#eeeeed] text-[#141414]'
+        }`;
 
       document.getElementById('reader-date').textContent = post.dateLabel;
 
@@ -6003,20 +5821,23 @@
       }
 
       const tagsWrap = document.getElementById('reader-tags');
+      const footerBar = document.getElementById('reader-footer-bar');
       tagsWrap.innerHTML = '';
-      (post.tags || []).forEach((t) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `tag-chip ${currentTagFilter === t ? 'active' : ''}`;
-        btn.textContent = `#${t}`;
-        btn.onclick = () => {
-          currentTagFilter = t;
-          closeReaderModal();
-          if (currentView !== 'feed') switchView('feed');
-          refreshFeedAndUI();
-        };
-        tagsWrap.appendChild(btn);
-      });
+      if (isAdmin) {
+        (post.tags || []).forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tag-chip ${currentTagFilter === t ? 'active' : ''}`;
+          btn.textContent = `#${t}`;
+          btn.onclick = () => {
+            currentTagFilter = t;
+            closeReaderModal();
+            if (currentView !== 'feed') switchView('feed');
+            refreshFeedAndUI();
+          };
+          tagsWrap.appendChild(btn);
+        });
+      }
 
       const delBtn = document.getElementById('reader-delete-btn');
       delBtn.disabled = false;
@@ -6036,8 +5857,13 @@
       }
 
       const adminActionsWrap = document.getElementById('reader-admin-actions');
-      if (isAdmin) adminActionsWrap.classList.remove('hidden');
-      else adminActionsWrap.classList.add('hidden');
+      if (isAdmin) {
+        if (footerBar) footerBar.classList.remove('hidden');
+        adminActionsWrap.classList.remove('hidden');
+      } else {
+        if (footerBar) footerBar.classList.add('hidden');
+        adminActionsWrap.classList.add('hidden');
+      }
 
       const modal = document.getElementById('reader-modal');
       modal.classList.remove('hidden');
@@ -6304,11 +6130,10 @@
         const isCurrent = currentArt && currentArt.id === item.id;
         const usedCount = artworkReplacementCounts[item.id] || 0;
         const wrap = document.createElement('div');
-        wrap.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${
-          isCurrent
-            ? 'select-box-fill border-[#141414] text-[#141414] font-medium'
-            : 'bg-[#ffffff] border-[#d6d6d4] hover:border-[#141414] text-[#141414]'
-        }`;
+        wrap.className = `p-2.5 text-left border transition-colors flex flex-col justify-between gap-1.5 cursor-pointer ${isCurrent
+          ? 'select-box-fill border-[#141414] text-[#141414] font-medium'
+          : 'bg-[#ffffff] border-[#d6d6d4] hover:border-[#141414] text-[#141414]'
+          }`;
 
         const swatchDot = item.source === 'solid'
           ? `<span class="w-2.5 h-2.5 inline-block border border-[#141414]/40 mr-1" style="background-color: ${item.solidColor}"></span>`
@@ -6352,9 +6177,8 @@
         const isSelected = swatch.hex.toLowerCase() === String(activeHex || '').toLowerCase();
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `p-2 border text-left transition-colors flex items-center gap-2 bg-[#ffffff] ${
-          isSelected ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
-        }`;
+        btn.className = `p-2 border text-left transition-colors flex items-center gap-2 bg-[#ffffff] ${isSelected ? 'border-[#141414] font-medium' : 'border-[#d6d6d4] hover:border-[#141414]'
+          }`;
         btn.innerHTML = `
           <span class="w-4 h-4 shrink-0 border border-[#141414]/35" style="background-color: ${swatch.hex}"></span>
           <span class="font-mono text-[10px] truncate">${swatch.name}</span>
@@ -6850,6 +6674,104 @@
     }
 
     /**
+- FUNNY PASSCODE GUESS GATE (ACCEPTS ANY NON-EMPTY INPUT WITHOUT TELLING VISITOR)
+     */
+    const GATE_UNLOCKED_KEY = 'lifgp_gate_unlocked_v1';
+
+    function isPasswordGateOpen() {
+      const gate = document.getElementById('password-gate');
+      return Boolean(gate && !gate.classList.contains('hidden'));
+    }
+
+    function unlockPasswordGate(immediate = false) {
+      const gate = document.getElementById('password-gate');
+      try { sessionStorage.setItem(GATE_UNLOCKED_KEY, '1'); } catch (_) { }
+      if (!gate || gate.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+        return;
+      }
+
+      if (immediate) {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (typeof resizeCanvases === 'function') resizeCanvases();
+        return;
+      }
+
+      gate.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        gate.classList.add('hidden');
+        gate.classList.remove('flex', 'opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+        if (typeof resizeCanvases === 'function') resizeCanvases();
+      }, 300);
+    }
+
+    function initPasswordGate() {
+      const gate = document.getElementById('password-gate');
+      if (!gate) return;
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem(GATE_UNLOCKED_KEY) === '1'; } catch (_) { }
+      if (unlocked || isAdmin) {
+        unlockPasswordGate(true);
+      } else {
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        const inp = document.getElementById('gate-password-input');
+        if (inp) setTimeout(() => inp.focus(), 60);
+      }
+    }
+
+    let gateVerifying = false;
+    function handleGateSubmit(e) {
+      if (e) e.preventDefault();
+      if (gateVerifying) return;
+
+      const input = document.getElementById('gate-password-input');
+      const errEl = document.getElementById('gate-error-msg');
+      const btn = document.getElementById('gate-submit-btn');
+      const card = document.getElementById('gate-card');
+      const val = (input && input.value ? input.value : '').trim();
+
+      if (!val) {
+        if (errEl) errEl.classList.remove('hidden');
+        if (card) {
+          card.classList.remove('gate-shake');
+          void card.offsetWidth;
+          card.classList.add('gate-shake');
+        }
+        if (input) input.focus();
+        return;
+      }
+
+      gateVerifying = true;
+      if (errEl) errEl.classList.add('hidden');
+      if (input) input.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+      }
+
+      setTimeout(() => {
+        if (btn) btn.textContent = 'Access granted ✓';
+        setTimeout(() => {
+          unlockPasswordGate(false);
+          gateVerifying = false;
+          if (input) {
+            input.disabled = false;
+            input.value = '';
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Enter →';
+          }
+        }, 320);
+      }, 480);
+    }
+
+    /**
      * GLOBAL KEYBOARD SHORTCUTS ('/', 'Ctrl+.', 'ESC', 'ArrowLeft', 'ArrowRight')
      */
     document.addEventListener('keydown', (e) => {
@@ -6861,6 +6783,8 @@
         handleAuthToggleClick();
         return;
       }
+
+      if (isPasswordGateOpen()) return;
 
       if (e.key === '/' && !isTyping) {
         e.preventDefault();
@@ -7070,7 +6994,8 @@
       handleFeedNavClick,
       selectFeedDisplayMode,
       applyFeedPeriodFilter,
-      clearFeedPeriodDates
+      clearFeedPeriodDates,
+      handleGateSubmit
     });
 
     // Real-time Auth State Sync
@@ -7105,6 +7030,7 @@
       populateAspectSelects();
       applySelectBoxTheme(false);
       startLiveHeadbarClock();
+      initPasswordGate();
       requestAnimationFrame(animate);
 
       // Safety fallback if Firestore takes too long or client is offline
@@ -7163,7 +7089,7 @@
               };
               try {
                 localStorage.setItem(FEED_DISPLAY_KEY, JSON.stringify(feedDisplayConfig));
-              } catch (_) {}
+              } catch (_) { }
               syncFeedModeUI();
             }
             if (data.seededOnce === true) {
@@ -7240,4 +7166,5 @@
     }
   </script>
 </body>
+
 </html>
